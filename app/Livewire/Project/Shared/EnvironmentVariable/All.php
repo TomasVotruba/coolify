@@ -1334,7 +1334,7 @@ class All extends Component
         $this->dispatch('success', 'Environment variable added.');
     }
 
-    private function createEnvironmentVariable($data)
+    private function createEnvironmentVariable($data): EnvironmentVariable
     {
         $environment = new EnvironmentVariable;
         $environment->key = $data['key'];
