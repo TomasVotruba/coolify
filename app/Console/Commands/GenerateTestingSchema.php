@@ -27,6 +27,9 @@ class GenerateTestingSchema extends Command
         '/\bdate\b/' => 'TEXT',
     ];
 
+    /**
+     * @var string[]
+     */
     private array $castRemovals = [
         '::character varying',
         '::text',
