@@ -256,7 +256,7 @@ class CleanupStaleMultiplexedConnections implements ShouldQueue
         }
     }
 
-    private function extractServerUuidFromMuxFile($muxFile)
+    private function extractServerUuidFromMuxFile($muxFile): string
     {
         return substr($muxFile, 4);
     }
