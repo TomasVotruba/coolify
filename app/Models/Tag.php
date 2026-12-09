@@ -25,7 +25,7 @@ class Tag extends BaseModel
         'team_id',
     ];
 
-    protected function customizeName($value)
+    protected function customizeName($value): string
     {
         return strtolower($value);
     }
