@@ -10,7 +10,7 @@ class Seeder extends Command
 
     protected $description = 'Start Seeder';
 
-    public function handle()
+    public function handle(): never
     {
         if (config('constants.seeder.is_seeder_enabled')) {
             $this->info('Seeder is enabled on this server.');

@@ -13,7 +13,7 @@ class Migration extends Command
 
     private const DEADLOCK_ATTEMPTS = 3;
 
-    public function handle()
+    public function handle(): never
     {
         if (! config('constants.migration.is_migration_enabled')) {
             $this->info('Migration is disabled on this server.');
