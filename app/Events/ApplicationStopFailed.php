@@ -20,6 +20,9 @@ class ApplicationStopFailed implements ShouldBroadcastNow
         public string $message,
     ) {}
 
+    /**
+     * @return \Illuminate\Broadcasting\PrivateChannel[]
+     */
     public function broadcastOn(): array
     {
         return [new PrivateChannel("team.{$this->teamId}")];

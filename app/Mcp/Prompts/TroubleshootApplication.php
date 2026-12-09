@@ -53,6 +53,9 @@ MD;
         return Response::text($text);
     }
 
+    /**
+     * @return \Laravel\Mcp\Server\Prompts\Argument[]
+     */
     public function arguments(): array
     {
         return [

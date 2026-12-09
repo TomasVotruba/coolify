@@ -23,6 +23,9 @@ class DnsRecordConfigurationFinished implements ShouldBroadcastNow
         public ?array $conflict = null,
     ) {}
 
+    /**
+     * @return \Illuminate\Broadcasting\PrivateChannel[]
+     */
     public function broadcastOn(): array
     {
         return [new PrivateChannel("team.{$this->teamId}")];

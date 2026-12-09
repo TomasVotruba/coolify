@@ -50,6 +50,9 @@ class ExplainFailedDeploy extends Prompt
         return Response::text($body);
     }
 
+    /**
+     * @return \Laravel\Mcp\Server\Prompts\Argument[]
+     */
     public function arguments(): array
     {
         return [
