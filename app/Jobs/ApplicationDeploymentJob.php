@@ -3659,7 +3659,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
         }
     }
 
-    private function laravel_finetunes()
+    private function laravel_finetunes(): array
     {
         if ($this->pull_request_id === 0) {
             $envType = 'environment_variables';

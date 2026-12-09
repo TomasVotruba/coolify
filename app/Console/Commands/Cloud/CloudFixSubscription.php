@@ -843,7 +843,7 @@ class CloudFixSubscription extends Command
     /**
      * Handle found subscription update (only for active/past_due subscriptions)
      */
-    private function handleFoundSubscription($team, $subscription, $foundSub, $searchMethod, $isDryRun, $shouldFix, &$stats)
+    private function handleFoundSubscription($team, $subscription, $foundSub, $searchMethod, $isDryRun, $shouldFix, &$stats): array
     {
         $stripeStatus = $foundSub->status;
         $this->detail("  ✓ FOUND active/past_due subscription {$foundSub->id} (status: {$stripeStatus})");
@@ -886,7 +886,7 @@ class CloudFixSubscription extends Command
     /**
      * Handle missing subscription
      */
-    private function handleMissingSubscription($team, $subscription, $status, $isDryRun, $shouldFix, &$stats)
+    private function handleMissingSubscription($team, $subscription, $status, $isDryRun, $shouldFix, &$stats): array
     {
         $stats['missing']++;
 
