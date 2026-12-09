@@ -303,7 +303,7 @@ class RunRemoteProcess
         return intval($timeMs);
     }
 
-    public function encodeOutput($type, $output)
+    public function encodeOutput($type, $output): string|false
     {
         $outputStack = json_decode($this->activity->description, associative: true, flags: JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
         $outputStack[] = [
