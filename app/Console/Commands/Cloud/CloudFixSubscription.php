@@ -114,7 +114,7 @@ class CloudFixSubscription extends Command
     /**
      * Fix canceled subscriptions in the database
      */
-    private function fixCanceledSubscriptions(StripeClient $stripe)
+    private function fixCanceledSubscriptions(StripeClient $stripe): int
     {
         $isDryRun = $this->option('dry-run');
         $checkOne = $this->option('one');
@@ -329,7 +329,7 @@ class CloudFixSubscription extends Command
     /**
      * Verify all active subscriptions against Stripe API
      */
-    private function verifyAllActiveSubscriptions(StripeClient $stripe)
+    private function verifyAllActiveSubscriptions(StripeClient $stripe): int
     {
         $isDryRun = $this->option('dry-run');
         $shouldFix = $this->option('fix-verified');
