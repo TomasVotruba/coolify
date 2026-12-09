@@ -17,7 +17,7 @@ trait BuildsTrafficChartPayload
      */
     public function requestsSpark(): array
     {
-        return array_map(fn ($b) => (int) ($b['requests'] ?? 0), $this->series);
+        return array_map(fn (array $b) => (int) ($b['requests'] ?? 0), $this->series);
     }
 
     /**
@@ -38,7 +38,7 @@ trait BuildsTrafficChartPayload
     public function errorsSpark(): array
     {
         return array_map(
-            fn ($b) => (int) ($b['s4xx'] ?? 0) + (int) ($b['s5xx'] ?? 0),
+            fn (array $b) => (int) ($b['s4xx'] ?? 0) + (int) ($b['s5xx'] ?? 0),
             $this->series,
         );
     }
@@ -51,7 +51,7 @@ trait BuildsTrafficChartPayload
     public function bandwidthSpark(): array
     {
         return array_map(
-            fn ($b) => (int) ($b['bytesIn'] ?? 0) + (int) ($b['bytesOut'] ?? 0),
+            fn (array $b) => (int) ($b['bytesIn'] ?? 0) + (int) ($b['bytesOut'] ?? 0),
             $this->series,
         );
     }
@@ -63,7 +63,7 @@ trait BuildsTrafficChartPayload
      */
     public function uniquesSpark(): array
     {
-        return array_map(fn ($b) => (int) ($b['uniqueVisitors'] ?? 0), $this->series);
+        return array_map(fn (array $b) => (int) ($b['uniqueVisitors'] ?? 0), $this->series);
     }
 
     /**
@@ -73,7 +73,7 @@ trait BuildsTrafficChartPayload
      */
     public function latencySpark(): array
     {
-        return array_map(fn ($b) => round((float) ($b['p95'] ?? 0), 1), $this->series);
+        return array_map(fn (array $b) => round((float) ($b['p95'] ?? 0), 1), $this->series);
     }
 
     /**

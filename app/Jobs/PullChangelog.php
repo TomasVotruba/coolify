@@ -109,7 +109,7 @@ class PullChangelog implements ShouldBeEncrypted, ShouldQueue
         // Save each month's entries to separate files
         foreach ($groupedEntries as $month => $monthEntries) {
             // Sort entries by published date (newest first)
-            usort($monthEntries, function ($a, $b) {
+            usort($monthEntries, function (array $a, array $b) {
                 return Carbon::parse($b['published_at'])->timestamp - Carbon::parse($a['published_at'])->timestamp;
             });
 

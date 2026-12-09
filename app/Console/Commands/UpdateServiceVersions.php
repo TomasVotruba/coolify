@@ -385,7 +385,7 @@ class UpdateServiceVersions extends Command
                 }
 
                 $data = $response->json();
-                $tags = array_map(fn ($tag) => ['name' => $tag['name']], $data['tags'] ?? []);
+                $tags = array_map(fn (array $tag) => ['name' => $tag['name']], $data['tags'] ?? []);
 
                 // Cache the tags for this repository
                 $this->registryCache[$repository.'_tags'] = $tags;
@@ -497,7 +497,7 @@ class UpdateServiceVersions extends Command
         // If current tag is a major version (e.g., "8", "5", "16")
         if (preg_match('/^\d+$/', $currentTag)) {
             $majorVersion = (int) $currentTag;
-            $matchingTags = array_filter($tags, function ($tag) use ($majorVersion) {
+            $matchingTags = array_filter($tags, function (array $tag) use ($majorVersion) {
                 $name = $tag['name'];
 
                 // Match tags that start with the major version
@@ -516,7 +516,7 @@ class UpdateServiceVersions extends Command
         // If current tag is date-based version (e.g., "2025.06.02-sha-xxx")
         if (preg_match('/^\d{4}\.\d{2}\.\d{2}/', $currentTag)) {
             // Get all date-based tags
-            $dateTags = array_filter($tags, function ($tag) {
+            $dateTags = array_filter($tags, function (array $tag) {
                 return preg_match('/^\d{4}\.\d{2}\.\d{2}/', $tag['name']);
             });
 
@@ -539,7 +539,7 @@ class UpdateServiceVersions extends Command
             $parts = explode('.', $currentTag);
             $majorMinor = $parts[0].'.'.$parts[1];
 
-            $matchingTags = array_filter($tags, function ($tag) use ($majorMinor) {
+            $matchingTags = array_filter($tags, function (array $tag) use ($majorMinor) {
                 $name = $tag['name'];
 
                 return str_starts_with($name, $majorMinor);
@@ -560,7 +560,7 @@ class UpdateServiceVersions extends Command
         // If current tag is a named version (e.g., "stable")
         if (in_array($currentTag, ['stable', 'lts', 'edge'])) {
             // Check if the same tag exists in the list (it's up to date)
-            $exists = array_filter($tags, fn ($tag) => $tag['name'] === $currentTag);
+            $exists = array_filter($tags, fn (array $tag) => $tag['name'] === $currentTag);
             if (! empty($exists)) {
                 return null; // Tag exists and is current
             }
@@ -571,7 +571,7 @@ class UpdateServiceVersions extends Command
 
     protected function filterSemanticVersionTags(array $tags): array
     {
-        $semverTags = array_filter($tags, function ($tag) {
+        $semverTags = array_filter($tags, function (array $tag) {
             $name = $tag['name'];
 
             // Accept semantic versions (1.2.3, v1.2.3)

@@ -114,7 +114,7 @@ trait HasMetrics
 
         if (array_any($rows, fn ($row) => array_key_exists('mount', $row))) {
             $mount = SentinelMetricsClient::rootMountName($rows);
-            $rows = array_values(array_filter($rows, fn ($row) => ($row['mount'] ?? null) === $mount));
+            $rows = array_values(array_filter($rows, fn (array $row) => ($row['mount'] ?? null) === $mount));
         }
 
         return $this->mapRows($rows, 'usedPercent', $mins);

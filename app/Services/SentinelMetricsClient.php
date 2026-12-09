@@ -318,9 +318,9 @@ class SentinelMetricsClient
 
         // Sentinel keeps the last samples of a removed container until retention deletes them,
         // but only a container that Docker still lists has a status.
-        $running = array_filter($rows, fn ($c) => ($c['status']['state'] ?? null) === 'running');
+        $running = array_filter($rows, fn (array $c) => ($c['status']['state'] ?? null) === 'running');
 
-        return array_values(array_map(function ($c) {
+        return array_values(array_map(function (array $c) {
             $disk = ($c['disk']['writableLayer'] ?? 0) + ($c['disk']['volumesTotal'] ?? 0);
             $net = ($c['network']['rxBytesPerSec'] ?? 0) + ($c['network']['txBytesPerSec'] ?? 0);
 
@@ -381,7 +381,7 @@ class SentinelMetricsClient
         // Disk history interleaves every mount; keep the root filesystem only.
         if ($rootOnly && array_any($rows, fn ($row) => array_key_exists('mount', $row))) {
             $mount = self::rootMountName($rows);
-            $rows = array_filter($rows, fn ($row) => ($row['mount'] ?? null) === $mount);
+            $rows = array_filter($rows, fn (array $row) => ($row['mount'] ?? null) === $mount);
         }
 
         // Average samples into epoch-aligned buckets so every server shares the same

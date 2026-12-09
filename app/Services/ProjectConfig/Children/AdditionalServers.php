@@ -65,7 +65,7 @@ class AdditionalServers implements ChildRecords
 
             return $entry;
         }, $desired);
-        usort($entries, fn ($a, $b) => [$a['server'], $a['destination'] ?? ''] <=> [$b['server'], $b['destination'] ?? '']);
+        usort($entries, fn (array $a, array $b) => [$a['server'], $a['destination'] ?? ''] <=> [$b['server'], $b['destination'] ?? '']);
 
         return $entries;
     }
