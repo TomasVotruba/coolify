@@ -11,6 +11,9 @@ use Illuminate\Http\Request;
 
 class UpdateServiceApplicationFromApi
 {
+    /**
+     * @param array<string, mixed> $payload
+     */
     public function execute(ServiceApplication $serviceApplication, Request $request, string $teamId, array $payload): ?JsonResponse
     {
         $forceDomainOverride = $request->boolean('force_domain_override');

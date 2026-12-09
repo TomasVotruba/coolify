@@ -281,6 +281,7 @@ class ConfigPlanner
 
     /**
      * @return list<ConfigError>
+     * @param array<string, mixed> $desired
      */
     private function checkServer(string $key, array $desired, ApplyContext $ctx): array
     {
@@ -309,6 +310,7 @@ class ConfigPlanner
      * server, and team-wide write for team credentials (git sources, deploy keys, S3 storages, integration tokens).
      *
      * @return list<ConfigError>
+     * @param array<string, mixed> $desired
      */
     private function checkActor(string $key, array $desired, ApplyContext $ctx): array
     {
@@ -384,6 +386,7 @@ class ConfigPlanner
 
     /**
      * @return list<string>
+     * @param array<string, mixed> $desired
      */
     private function missingRequired(array $desired, ?Model $model): array
     {
@@ -408,6 +411,7 @@ class ConfigPlanner
 
     /**
      * @return list<ConfigError>
+     * @param array<string, mixed> $schema
      */
     private function unknownKeys(mixed $value, array $schema, string $path): array
     {

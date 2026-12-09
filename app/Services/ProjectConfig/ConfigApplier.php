@@ -253,6 +253,7 @@ class ConfigApplier
 
     /**
      * Whether a stored `resource.<key>.*` variable differs from the value the reference resolves to now.
+     * @param array<string, mixed> $desired
      */
     private function hasStaleRefs(Model $model, array $desired, ApplyContext $ctx): bool
     {

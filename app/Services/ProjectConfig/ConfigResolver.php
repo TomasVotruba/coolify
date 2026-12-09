@@ -105,6 +105,8 @@ class ConfigResolver
 
     /**
      * Objects merge by key, lists replace, null removes. A variable entry replaces the inherited one.
+     * @param array<string, mixed> $base
+     * @param array<string, mixed> $override
      */
     private function mergeResource(array $base, array $override): array
     {
@@ -202,6 +204,7 @@ class ConfigResolver
 
     /**
      * @return array<string, string> variable name => referenced resource key
+     * @param array<string, mixed> $resource
      */
     private function references(array $resource): array
     {

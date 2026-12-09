@@ -128,6 +128,9 @@ class ConfigParser
         }
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     private function checkVersion(array $data): void
     {
         if (! array_key_exists('version', $data)) {
@@ -156,6 +159,7 @@ class ConfigParser
 
     /**
      * "project" is an optional label for people. The link decides the project, so it is never compared with it.
+     * @param array<string, mixed> $data
      */
     private function checkProject(array $data): void
     {
@@ -196,6 +200,9 @@ class ConfigParser
         return $resources;
     }
 
+    /**
+     * @param array<string, mixed> $resource
+     */
     private function checkResource(array $resource, string $path, bool $isOverride): void
     {
         if (array_key_exists('type', $resource) || ! $isOverride) {

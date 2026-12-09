@@ -282,6 +282,7 @@ SH;
      * The security count is null when the package manager cannot tell (pacman, apk) or the advisory query failed.
      *
      * @param  list<string>|null  $securityPackages  Package names with a security advisory (dnf, zypper).
+     * @param array<string, mixed> $out
      */
     public function addUpdateDetails(array $out, string $packageManager, ?array $securityPackages = null): array
     {
@@ -683,6 +684,7 @@ SH;
      * Moves the updates that the package manager does not install to `held_updates`, with the reason in `held_reason`.
      *
      * @param  array<string, 'phased'|'held'>  $heldPackages  Package name => reason.
+     * @param array<string, mixed> $out
      */
     public function separateHeldUpdates(array $out, array $heldPackages): array
     {
@@ -722,6 +724,7 @@ SH;
     /**
      * @param  string  $simulation  Output of APK_SIMULATE_UPGRADE_COMMAND.
      * @return array<string, 'held'>
+     * @param array<string, mixed> $out
      */
     public function parseApkHeldPackages(array $out, string $simulation): array
     {

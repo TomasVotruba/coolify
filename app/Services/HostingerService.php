@@ -84,6 +84,9 @@ class HostingerService
         ]);
     }
 
+    /**
+     * @param array<string, mixed> $params
+     */
     public function purchaseVirtualMachine(array $params): array
     {
         // Hostinger accepts only a fully qualified hostname and uses its own default otherwise.
@@ -129,6 +132,9 @@ class HostingerService
         }
     }
 
+    /**
+     * @param array<string, mixed> $virtualMachine
+     */
     private function setupPurchasedVirtualMachine(array $virtualMachine, array $setup): array
     {
         if (($virtualMachine['state'] ?? null) !== 'initial') {

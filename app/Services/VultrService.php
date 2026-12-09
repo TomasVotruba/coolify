@@ -102,6 +102,9 @@ class VultrService
         return $response['ssh_key'] ?? [];
     }
 
+    /**
+     * @param array<string, mixed> $params
+     */
     public function createInstance(array $params): array
     {
         if (! empty($params['user_data'])) {
@@ -132,6 +135,9 @@ class VultrService
         return $instance;
     }
 
+    /**
+     * @param array<string, mixed> $instance
+     */
     public function getPublicIp(array $instance, bool $disablePublicIpv4 = false, bool $enableIpv6 = true): ?string
     {
         $ipv4 = $instance['main_ip'] ?? null;

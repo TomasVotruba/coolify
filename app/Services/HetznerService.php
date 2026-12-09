@@ -84,6 +84,9 @@ class HetznerService
         return $response->json();
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     private function requestPaginated(string $method, string $endpoint, string $resourceKey, array $data = []): array
     {
         $allResults = [];

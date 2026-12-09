@@ -110,6 +110,9 @@ class TransferFinishChecklist
         return array_values(array_filter((array) data_get($this->of($server), 'items', []), fn (array $item) => in_array($item['status'], self::OPEN_STATUSES, true)));
     }
 
+    /**
+     * @param array<string, mixed> $item
+     */
     public function groupOf(array $item): string
     {
         return self::GROUP_OF_TYPE[$item['type']] ?? 'server';
@@ -132,6 +135,9 @@ class TransferFinishChecklist
         CheckTransferFinishStepsJob::dispatch($server);
     }
 
+    /**
+     * @param array<string, mixed> $item
+     */
     public function canCheck(array $item): bool
     {
         return ! in_array($item['type'], self::MANUAL_TYPES, true);
@@ -142,6 +148,7 @@ class TransferFinishChecklist
      * the App, or before the link existed, still point to the right page.
      *
      * @return array{0: string, 1: string}|null
+     * @param array<string, mixed> $item
      */
     public function linkOf(array $item): ?array
     {
@@ -159,6 +166,9 @@ class TransferFinishChecklist
         return is_string($link) && preg_match('#^/(?![/\\\\])#', $link) ? [$link, $item['link_label'] ?? 'Open'] : null;
     }
 
+    /**
+     * @param array<string, mixed> $item
+     */
     public function fixLabel(array $item): ?string
     {
         return self::FIX_LABELS[$item['type']] ?? null;
@@ -332,6 +342,7 @@ class TransferFinishChecklist
 
     /**
      * @return array{0: string, 1: string, 2: string|null} status, short message, technical reason
+     * @param array<string, mixed> $item
      */
     private function runCheck(Server $server, array $item): array
     {
@@ -361,6 +372,9 @@ class TransferFinishChecklist
         };
     }
 
+    /**
+     * @param array<string, mixed> $item
+     */
     private function runFix(Server $server, array $item): void
     {
         match ($item['type']) {

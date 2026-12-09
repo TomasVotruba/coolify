@@ -97,6 +97,7 @@ class ConfigLinks
      * Source, repository, and server of a git link. Every record must belong to the team.
      *
      * @throws ValidationException
+     * @param array<string, mixed> $data
      */
     public function gitAttributes(User $user, int $teamId, array $data): array
     {
@@ -142,6 +143,7 @@ class ConfigLinks
      * @return array{read_server_id?: int, destination_type?: string, destination_id?: int}
      *
      * @throws ValidationException
+     * @param array<string, mixed> $data
      */
     public function placementAttributes(User $user, int $teamId, array $data): array
     {
