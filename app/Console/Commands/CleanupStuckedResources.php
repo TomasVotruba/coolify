@@ -56,7 +56,7 @@ class CleanupStuckedResources extends Command
                 return $server->isFunctional();
             });
             if (isCloud()) {
-                $servers = $servers->filter(function ($server) {
+                $servers = $servers->filter(function ($server): bool {
                     return data_get($server->team?->subscription, 'stripe_invoice_paid', false) === true;
                 });
             }

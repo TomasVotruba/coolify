@@ -199,7 +199,7 @@ class DockerRegistryLogins
             ->with(['settings', 'destination.server.settings'])
             ->orderBy('name')
             ->get()
-            ->filter(function (Application $application) use ($buildServer) {
+            ->filter(function (Application $application) use ($buildServer): bool {
                 $deploymentServer = $application->destination?->server;
                 if ($deploymentServer === null || $deploymentServer->is($buildServer)) {
                     return false;

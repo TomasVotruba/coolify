@@ -539,7 +539,7 @@ class UpdateServiceVersions extends Command
             $parts = explode('.', $currentTag);
             $majorMinor = $parts[0].'.'.$parts[1];
 
-            $matchingTags = array_filter($tags, function ($tag) use ($majorMinor) {
+            $matchingTags = array_filter($tags, function ($tag) use ($majorMinor): bool {
                 $name = $tag['name'];
 
                 return str_starts_with($name, $majorMinor);
@@ -571,7 +571,7 @@ class UpdateServiceVersions extends Command
 
     protected function filterSemanticVersionTags(array $tags): array
     {
-        $semverTags = array_filter($tags, function ($tag) {
+        $semverTags = array_filter($tags, function ($tag): bool {
             $name = $tag['name'];
 
             // Accept semantic versions (1.2.3, v1.2.3)

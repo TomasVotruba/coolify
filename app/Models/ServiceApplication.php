@@ -179,7 +179,7 @@ class ServiceApplication extends BaseModel
 
     public function serviceType()
     {
-        $found = str(collect(SPECIFIC_SERVICES)->filter(function ($service) {
+        $found = str(collect(SPECIFIC_SERVICES)->filter(function ($service): bool {
             return str($this->image)->before(':')->value() === $service;
         })->first());
         if ($found->isNotEmpty()) {

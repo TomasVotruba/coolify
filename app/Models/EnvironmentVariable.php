@@ -473,7 +473,7 @@ class EnvironmentVariable extends BaseModel
     protected function isCoolify(): Attribute
     {
         return Attribute::make(
-            get: function () {
+            get: function (): bool {
                 if (str($this->key)->startsWith('SERVICE_')) {
                     return true;
                 }

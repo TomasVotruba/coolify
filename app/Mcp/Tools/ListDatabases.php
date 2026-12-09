@@ -66,7 +66,7 @@ class ListDatabases extends Tool
             'name' => $name,
         ], fn ($v) => $v !== null);
 
-        [$total, $rows] = StandaloneDatabaseList::inSnapshot(function () use ($teamId, $projectUuid, $environmentUuid, $serverUuid, $status, $name, $args) {
+        [$total, $rows] = StandaloneDatabaseList::inSnapshot(function () use ($teamId, $projectUuid, $environmentUuid, $serverUuid, $status, $name, $args): array {
             $databases = StandaloneDatabaseList::query($teamId, [
                 'project_uuid' => $projectUuid,
                 'environment_uuid' => $environmentUuid,

@@ -382,7 +382,7 @@ class DatabasesController extends Controller
             ? ['destination.server.settings']
             : [];
 
-        [$databases, $headers] = StandaloneDatabaseList::inSnapshot(function () use ($teamId, $validated, $request, $databaseRelations) {
+        [$databases, $headers] = StandaloneDatabaseList::inSnapshot(function () use ($teamId, $validated, $request, $databaseRelations): array {
             $rows = StandaloneDatabaseList::query($teamId, Arr::only($validated, ['project_uuid', 'environment_uuid', 'server_uuid', 'status', 'name']));
             [$rows, $headers] = apiPaginate($rows, $request);
 
@@ -3514,7 +3514,7 @@ class DatabasesController extends Controller
         $request->validate(apiPaginationRules());
         [$executions, $headers] = apiPaginate($backup->executions()->orderBy('created_at', 'desc')->orderBy('id', 'desc'), $request);
         $executions = $executions
-            ->map(function ($execution) use ($database, &$messageSecrets) {
+            ->map(function ($execution) use ($database, &$messageSecrets): array {
                 $this->redactBackupExecutionMessage($execution, $database, $messageSecrets);
 
                 return [

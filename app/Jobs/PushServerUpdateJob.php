@@ -237,13 +237,13 @@ class PushServerUpdateJob implements ShouldBeEncrypted, ShouldQueue, Silenced
         $this->serviceApplicationsById = $this->services->flatMap(fn ($service) => $service->applications)->keyBy(fn ($application) => (string) $application->id);
         $this->serviceDatabasesById = $this->services->flatMap(fn ($service) => $service->databases)->keyBy(fn ($database) => (string) $database->id);
 
-        $this->allApplicationIds = $this->applications->filter(function ($application) {
+        $this->allApplicationIds = $this->applications->filter(function ($application): bool {
             return $application->additional_servers_count === 0;
         })->pluck('id');
-        $this->allApplicationsWithAdditionalServers = $this->applications->filter(function ($application) {
+        $this->allApplicationsWithAdditionalServers = $this->applications->filter(function ($application): bool {
             return $application->additional_servers_count > 0;
         });
-        $this->allApplicationPreviewsIds = $this->previews->map(function ($preview) {
+        $this->allApplicationPreviewsIds = $this->previews->map(function ($preview): string {
             return $preview->application_id.':'.$preview->pull_request_id;
         });
         $this->allDatabaseUuids = $this->databases->pluck('uuid');
@@ -660,7 +660,7 @@ class PushServerUpdateJob implements ShouldBeEncrypted, ShouldQueue, Silenced
             $excludedContainers = $this->getExcludedContainersFromDockerCompose($dockerComposeRaw);
 
             // Filter out excluded containers
-            $relevantStatuses = $containerStatuses->filter(function ($status, $containerName) use ($excludedContainers) {
+            $relevantStatuses = $containerStatuses->filter(function ($status, $containerName) use ($excludedContainers): bool {
                 return ! $excludedContainers->contains(Str::before((string) $containerName, '#'));
             });
 
@@ -733,7 +733,7 @@ class PushServerUpdateJob implements ShouldBeEncrypted, ShouldQueue, Silenced
             $excludedContainers = $this->getExcludedContainersFromDockerCompose($dockerComposeRaw);
 
             // Filter out excluded containers
-            $relevantStatuses = $containerStatuses->filter(function ($status, $containerName) use ($excludedContainers) {
+            $relevantStatuses = $containerStatuses->filter(function ($status, $containerName) use ($excludedContainers): bool {
                 return ! $excludedContainers->contains($containerName);
             });
 
@@ -878,7 +878,7 @@ class PushServerUpdateJob implements ShouldBeEncrypted, ShouldQueue, Silenced
             return;
         }
         if ($this->isRunning($containerStatus) && $tcpProxy) {
-            $tcpProxyContainerFound = $this->containers->filter(function ($value, $key) use ($databaseUuid) {
+            $tcpProxyContainerFound = $this->containers->filter(function ($value, $key) use ($databaseUuid): bool {
                 return data_get($value, 'name') === "$databaseUuid-proxy" && data_get($value, 'state') === 'running';
             })->first();
             if (! $tcpProxyContainerFound) {
@@ -889,7 +889,7 @@ class PushServerUpdateJob implements ShouldBeEncrypted, ShouldQueue, Silenced
             }
         } elseif ($this->isRunning($containerStatus) && ! $tcpProxy) {
             // Clean up orphaned proxy containers when is_public=false
-            $orphanedProxy = $this->containers->filter(function ($value, $key) use ($databaseUuid) {
+            $orphanedProxy = $this->containers->filter(function ($value, $key) use ($databaseUuid): bool {
                 return data_get($value, 'name') === "$databaseUuid-proxy" && data_get($value, 'state') === 'running';
             })->first();
             if ($orphanedProxy) {

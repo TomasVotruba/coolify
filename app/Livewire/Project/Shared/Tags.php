@@ -30,7 +30,7 @@ class Tags extends Component
     public function loadTags()
     {
         $this->tags = $this->resourceTags()->get();
-        $this->filteredTags = $this->tags->filter(function ($tag) {
+        $this->filteredTags = $this->tags->filter(function ($tag): bool {
             return ! $this->resource->tags->contains($tag);
         });
     }

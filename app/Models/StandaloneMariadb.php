@@ -226,7 +226,7 @@ class StandaloneMariadb extends BaseModel
     public function status(): Attribute
     {
         return Attribute::make(
-            set: function ($value) {
+            set: function ($value): string {
                 if (str($value)->contains('(')) {
                     $status = str($value)->before('(')->trim()->value();
                     $health = str($value)->after('(')->before(')')->trim()->value() ?? 'unhealthy';
@@ -240,7 +240,7 @@ class StandaloneMariadb extends BaseModel
 
                 return "$status:$health";
             },
-            get: function ($value) {
+            get: function ($value): string {
                 if (str($value)->contains('(')) {
                     $status = str($value)->before('(')->trim()->value();
                     $health = str($value)->after('(')->before(')')->trim()->value() ?? 'unhealthy';
@@ -322,7 +322,7 @@ class StandaloneMariadb extends BaseModel
     protected function internalDbUrl(): Attribute
     {
         return new Attribute(
-            get: function () {
+            get: function (): string {
                 $encodedUser = rawurlencode($this->mariadb_user);
                 $encodedPass = rawurlencode($this->mariadb_password);
 

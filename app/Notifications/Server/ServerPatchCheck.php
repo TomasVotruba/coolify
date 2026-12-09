@@ -310,7 +310,7 @@ class ServerPatchCheck extends CustomEmailNotification
             }
 
             // Check for critical packages
-            $criticalPackages = collect($updates)->filter(function ($update) {
+            $criticalPackages = collect($updates)->filter(function ($update): bool {
                 return str_contains(strtolower($update['package']), 'docker') ||
                     str_contains(strtolower($update['package']), 'kernel') ||
                     str_contains(strtolower($update['package']), 'openssh') ||

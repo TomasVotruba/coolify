@@ -120,7 +120,7 @@ class CleanupOrphanedPreviewContainersJob implements ShouldBeEncrypted, ShouldBe
             }
 
             return format_docker_command_output_to_json($output)
-                ->filter(function ($container) {
+                ->filter(function ($container): bool {
                     // Only include PR containers (pullRequestId > 0)
                     $prId = $this->extractPullRequestId($container);
 

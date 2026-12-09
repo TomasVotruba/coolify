@@ -143,7 +143,7 @@ class GetDeployment extends Tool
 
         $outputs = collect($entries)
             ->filter(fn ($e) => is_array($e) && ! ($e['hidden'] ?? false))
-            ->map(function ($e) {
+            ->map(function ($e): string {
                 $type = $e['type'] ?? 'stdout';
                 $output = (string) ($e['output'] ?? '');
                 $prefix = $type === 'stderr' || $type === 'error' ? '[err] ' : '';

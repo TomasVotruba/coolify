@@ -48,7 +48,7 @@ class ServerCanvas
         ]);
         $nodes = collect($graph['nodes'])
             ->filter(fn (array $node) => array_intersect([$node['zone'], ...$node['extra_zones']], $serverUuids) !== [])
-            ->map(function (array $node) use ($serverUuids, $context) {
+            ->map(function (array $node) use ($serverUuids, $context): array {
                 // A resource that also runs on a shown server (additional server) sits in that server's zone.
                 if (! in_array($node['zone'], $serverUuids, true)) {
                     $node['zone'] = collect($node['extra_zones'])->first(fn ($uuid) => in_array($uuid, $serverUuids, true));
@@ -140,7 +140,7 @@ class ServerCanvas
      */
     public function usage(Server $server): array
     {
-        return Cache::remember("server-canvas-usage:{$server->id}", 30, function () use ($server) {
+        return Cache::remember("server-canvas-usage:{$server->id}", 30, function () use ($server): array {
             $latest = function (callable $read): ?float {
                 try {
                     $value = data_get(last($read() ?: [null]), 1);
@@ -233,7 +233,7 @@ class ServerCanvas
 
         return $containers
             ->filter(fn ($container) => filled(data_get($container, 'ID')))
-            ->map(function ($container) use ($server) {
+            ->map(function ($container) use ($server): array {
                 $health = str((string) data_get($container, 'Status'))->match('/\((healthy|unhealthy)\)/')->value();
 
                 return [

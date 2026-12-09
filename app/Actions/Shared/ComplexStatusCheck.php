@@ -69,7 +69,7 @@ class ComplexStatusCheck
         $excludedContainers = $this->getExcludedContainersFromDockerCompose($dockerComposeRaw);
 
         // Filter non-excluded containers
-        $relevantContainers = collect($containers)->filter(function ($container) use ($excludedContainers) {
+        $relevantContainers = collect($containers)->filter(function ($container) use ($excludedContainers): bool {
             $labels = data_get($container, 'Config.Labels', []);
             $serviceName = data_get($labels, 'com.docker.compose.service');
 

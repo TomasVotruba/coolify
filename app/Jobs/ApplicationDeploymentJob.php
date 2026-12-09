@@ -489,7 +489,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
             }
         }
 
-        return $ips->map(function ($ip, $name) {
+        return $ips->map(function ($ip, $name): string {
             return "--add-host $name:$ip";
         })->implode(' ');
     }
@@ -2685,7 +2685,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
             });
 
             // Sort runtime environment variables: those referencing SERVICE_ variables come after others
-            $runtime_environment_variables = $runtime_environment_variables->sortBy(function ($env) {
+            $runtime_environment_variables = $runtime_environment_variables->sortBy(function ($env): int {
                 if (str($env->value)->startsWith('$SERVICE_') || str($env->value)->contains('${SERVICE_')) {
                     return 2;
                 }
@@ -2741,7 +2741,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
             });
 
             // Sort runtime environment variables: those referencing SERVICE_ variables come after others
-            $runtime_environment_variables_preview = $runtime_environment_variables_preview->sortBy(function ($env) {
+            $runtime_environment_variables_preview = $runtime_environment_variables_preview->sortBy(function ($env): int {
                 if (str($env->value)->startsWith('$SERVICE_') || str($env->value)->contains('${SERVICE_')) {
                     return 2;
                 }
@@ -5010,7 +5010,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
         $variables = $this->railpack_build_variables();
 
         $this->env_railpack_args = $variables
-            ->map(function ($value, $key) {
+            ->map(function ($value, $key): string {
                 return '--env '.escapeShellValue("{$key}={$value}");
             })
             ->implode(' ');
@@ -5059,7 +5059,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
             : $this->application->railpack_environment_variables_preview()->whereNotIn('id', $this->previewVariableIdsWithProductionValues())->get();
 
         $variables = $this->withoutLegacyEnvironmentVariableKeys($genericBuildVariables->merge($railpackVariables))
-            ->mapWithKeys(function (EnvironmentVariable $environmentVariable) {
+            ->mapWithKeys(function (EnvironmentVariable $environmentVariable): array {
                 $value = $this->normalize_resolved_build_variable_value($environmentVariable);
                 if (is_null($value) || $value === '') {
                     return [];
@@ -5133,7 +5133,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
         }
 
         return ' '.$variables
-            ->map(function ($value, $key) {
+            ->map(function ($value, $key): string {
                 $key = $this->validatedBuildtimeEnvironmentVariableKey((string) $key, 'the Railpack environment');
 
                 return '--secret '.escapeShellValue("id={$key},env={$key}");
@@ -5645,7 +5645,7 @@ COPY ./nginx.conf /etc/nginx/conf.d/default.conf");
         if (data_get($this->application, 'custom_labels')) {
             $this->application->parseContainerLabels();
             $labels = collect(preg_split("/\r\n|\n|\r/", base64_decode($this->application->custom_labels)));
-            $labels = $labels->filter(function ($value, $key) {
+            $labels = $labels->filter(function ($value, $key): bool {
                 return ! Str::startsWith($value, 'coolify.');
             });
             $this->application->custom_labels = base64_encode($labels->implode("\n"));
@@ -5828,7 +5828,7 @@ COPY ./nginx.conf /etc/nginx/conf.d/default.conf");
             if (! data_get($docker_compose, 'services.'.$this->container_name.'.volumes')) {
                 $docker_compose['services'][$this->container_name]['volumes'] = [];
             }
-            $docker_compose['services'][$this->container_name]['volumes'] = array_merge($docker_compose['services'][$this->container_name]['volumes'], $persistent_file_volumes->map(function ($item) {
+            $docker_compose['services'][$this->container_name]['volumes'] = array_merge($docker_compose['services'][$this->container_name]['volumes'], $persistent_file_volumes->map(function ($item): string {
                 return "$item->fs_path:$item->mount_path";
             })->toArray());
         }
@@ -6779,7 +6779,7 @@ COPY ./nginx.conf /etc/nginx/conf.d/default.conf");
                 : $this->application->environment_variables_preview()->where('is_buildtime', true)->get();
 
             // Map variables to include is_multiline flag
-            $vars_with_metadata = $variables->map(function ($value, $key) use ($env_vars) {
+            $vars_with_metadata = $variables->map(function ($value, $key) use ($env_vars): array {
                 $env = $env_vars->firstWhere('key', $key);
 
                 return [
@@ -6880,7 +6880,7 @@ COPY ./nginx.conf /etc/nginx/conf.d/default.conf");
         }
 
         $this->build_secrets = $variables
-            ->map(function ($value, $key) {
+            ->map(function ($value, $key): string {
                 $key = $this->validatedBuildtimeEnvironmentVariableKey((string) $key, 'the build secret environment');
 
                 return '--secret '.escapeshellarg("id={$key},env={$key}");
@@ -6901,17 +6901,17 @@ COPY ./nginx.conf /etc/nginx/conf.d/default.conf");
 
         if ($variables instanceof Collection) {
             $secrets_string = $variables
-                ->mapWithKeys(function ($value, $key) {
+                ->mapWithKeys(function ($value, $key): array {
                     return [$key => $value];
                 })
                 ->sortKeys()
-                ->map(function ($value, $key) {
+                ->map(function ($value, $key): string {
                     return "{$key}={$value}";
                 })
                 ->implode('|');
         } else {
             $secrets_string = $variables
-                ->map(function ($env) {
+                ->map(function ($env): string {
                     return "{$env->key}={$this->resolve_environment_variable($env)}";
                 })
                 ->sort()
@@ -7031,7 +7031,7 @@ COPY ./nginx.conf /etc/nginx/conf.d/default.conf");
             if ($this->coolify_variables) {
                 $coolify_vars = collect(explode(' ', trim($this->coolify_variables)))
                     ->filter()
-                    ->map(function ($var) {
+                    ->map(function ($var): string {
                         return 'ARG '.$this->shellAssignmentForDockerfileArg($var);
                     });
                 $argsToInsert = $argsToInsert->merge($coolify_vars);
@@ -7052,7 +7052,7 @@ COPY ./nginx.conf /etc/nginx/conf.d/default.conf");
             if ($this->coolify_variables) {
                 $coolify_vars = collect(explode(' ', trim($this->coolify_variables)))
                     ->filter()
-                    ->map(function ($var) {
+                    ->map(function ($var): string {
                         return 'ARG '.$this->shellAssignmentForDockerfileArg($var);
                     });
                 $argsToInsert = $argsToInsert->merge($coolify_vars);
@@ -7060,7 +7060,7 @@ COPY ./nginx.conf /etc/nginx/conf.d/default.conf");
         }
 
         if ($argsToInsert->isNotEmpty()) {
-            $environmentVariables = $envs->mapWithKeys(function ($environmentVariable) {
+            $environmentVariables = $envs->mapWithKeys(function ($environmentVariable): array {
                 return [$environmentVariable->key => escapeBashEnvValue($this->resolve_environment_variable_raw($environmentVariable))];
             });
             $secretsHash = $this->generate_secrets_hash($environmentVariables);
@@ -7169,7 +7169,7 @@ COPY ./nginx.conf /etc/nginx/conf.d/default.conf");
         }
 
         // Generate mount strings for all secrets
-        $mountStrings = $variables->map(function ($value, $key) {
+        $mountStrings = $variables->map(function ($value, $key): string {
             $key = $this->validatedBuildtimeEnvironmentVariableKey((string) $key, 'the generated Dockerfile');
 
             return "--mount=type=secret,id={$key},env={$key}";
@@ -7182,7 +7182,7 @@ COPY ./nginx.conf /etc/nginx/conf.d/default.conf");
         $this->warnAboutDockerfileBuildSecretsCompatibility($dockerfile, $variables);
 
         $modified = false;
-        $dockerfile = $dockerfile->flatMap(function ($line, $index) use ($mountStrings, $runLines, $fromEndLines, &$modified) {
+        $dockerfile = $dockerfile->flatMap(function ($line, $index) use ($mountStrings, $runLines, $fromEndLines, &$modified): array {
             // Add mount strings to RUN commands that do not have secret mounts yet
             if (in_array($index, $runLines, true) && ! str_contains($line, '--mount=type=secret')) {
                 $originalCommand = trim(substr(ltrim($line), 3));
@@ -7346,7 +7346,7 @@ COPY ./nginx.conf /etc/nginx/conf.d/default.conf");
                     }
                 }
 
-                $stageArgsToAdd = $argsToAdd->filter(function ($arg) use ($existingStageArgs) {
+                $stageArgsToAdd = $argsToAdd->filter(function ($arg) use ($existingStageArgs): bool {
                     $key = str($arg)->after('ARG ')->trim()->toString();
 
                     return ! $existingStageArgs->contains($key);

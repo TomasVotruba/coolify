@@ -145,7 +145,7 @@ class GetRollbackImages
             ->orderByDesc('deployed_at')
             ->limit(self::REGISTRY_DEPLOYMENTS_LIMIT)
             ->get()
-            ->map(function ($deployment) use ($current) {
+            ->map(function ($deployment) use ($current): array {
                 // The same tag as the deployment job builds in generate_image_names().
                 $tag = substr($deployment->commit, 0, 128);
 

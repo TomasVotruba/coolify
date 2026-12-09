@@ -65,7 +65,7 @@ class ServerTransferClaimer
             'schema_version' => ServerTransferBundle::SCHEMA_VERSION,
         ];
 
-        return DB::transaction(function () use ($server, $claim, $instanceUrl) {
+        return DB::transaction(function () use ($server, $claim, $instanceUrl): array {
             $server = Server::query()->with('settings')->lockForUpdate()->findOrFail($server->id);
 
             // A disabled server refuses SSH, so the owner marker could not be written.
@@ -119,7 +119,7 @@ class ServerTransferClaimer
             throw new RuntimeException('Cannot transfer the Coolify host itself.');
         }
 
-        $result = DB::transaction(function () use ($server, $exportId, $targetInstanceUrl, $fromOwnerMarker) {
+        $result = DB::transaction(function () use ($server, $exportId, $targetInstanceUrl, $fromOwnerMarker): array {
             $server = Server::query()->with('settings')->lockForUpdate()->findOrFail($server->id);
 
             if ($server->settings) {

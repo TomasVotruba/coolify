@@ -431,7 +431,7 @@ class ServerTransferExporter
             }
         }
 
-        $usesSystemWideGithub = $applications->contains(function (Application $app) {
+        $usesSystemWideGithub = $applications->contains(function (Application $app): bool {
             if ($app->source_type !== GithubApp::class || $app->source_id === null) {
                 return false;
             }
@@ -443,7 +443,7 @@ class ServerTransferExporter
             $warnings[] = 'Some applications use a system-wide GitHub App, which is not exported. On import, Coolify will re-link to a matching system-wide GitHub App on the target instance (by UUID) if one exists.';
         }
 
-        $usesSystemWideGitlab = $applications->contains(function (Application $app) {
+        $usesSystemWideGitlab = $applications->contains(function (Application $app): bool {
             if ($app->source_type !== GitlabApp::class || $app->source_id === null) {
                 return false;
             }
@@ -455,7 +455,7 @@ class ServerTransferExporter
             $warnings[] = 'Some applications use a system-wide GitLab App, which is not exported. On import, Coolify will re-link to a matching system-wide GitLab App on the target instance (by UUID) if one exists.';
         }
 
-        $usesSystemWideGitea = $applications->contains(function (Application $app) {
+        $usesSystemWideGitea = $applications->contains(function (Application $app): bool {
             if ($app->source_type !== GiteaApp::class || $app->source_id === null) {
                 return false;
             }
@@ -798,7 +798,7 @@ class ServerTransferExporter
                     ->where('project_id', $project->id)
                     ->get()
             ),
-            'environments' => $environments->map(function (Environment $environment) use ($destinationUuidByKey, $applications, $databases, $services, &$leftOutLinks) {
+            'environments' => $environments->map(function (Environment $environment) use ($destinationUuidByKey, $applications, $databases, $services, &$leftOutLinks): array {
                 $envApps = $applications->where('environment_id', $environment->id)->values();
                 $envDbs = $databases->where('environment_id', $environment->id)->values();
                 $envServices = $services->where('environment_id', $environment->id)->values();

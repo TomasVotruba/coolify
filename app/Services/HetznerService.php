@@ -45,7 +45,7 @@ class HetznerService
 
                 // Exponential backoff for other retriable errors: 100ms, 200ms, 400ms
                 return $attempt * 100;
-            }, function (\Exception $exception) use ($method) {
+            }, function (\Exception $exception) use ($method): bool {
                 if ($exception instanceof RequestException && $exception->response->status() === 429) {
                     return true;
                 }

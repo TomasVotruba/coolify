@@ -1886,7 +1886,7 @@ class Domains extends Component
             fn ($fqdn) => str_starts_with(strtolower((string) $this->domainHost((string) $fqdn)), 'www.')
         )->count();
         $hasNonWww = $domains->filter(
-            function ($fqdn) {
+            function ($fqdn): bool {
                 $host = strtolower((string) $this->domainHost((string) $fqdn));
 
                 return $host !== '' && ! str_starts_with($host, 'www.');

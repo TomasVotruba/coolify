@@ -960,7 +960,7 @@ class All extends Component
         );
 
         // Filter out magic variables (SERVICE_FQDN_*, SERVICE_URL_*, SERVICE_NAME_*)
-        $hardcodedVars = $hardcodedVars->filter(function ($var) {
+        $hardcodedVars = $hardcodedVars->filter(function ($var): bool {
             $key = $var['key'];
 
             return ! str($key)->startsWith(['SERVICE_FQDN_', 'SERVICE_URL_', 'SERVICE_NAME_'])

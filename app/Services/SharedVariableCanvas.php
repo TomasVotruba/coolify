@@ -114,7 +114,7 @@ class SharedVariableCanvas
     {
         $graph = $this->canvas->graph($resources, collect(), false);
 
-        return collect($graph['nodes'])->map(function (array $node) use ($resources) {
+        return collect($graph['nodes'])->map(function (array $node) use ($resources): array {
             $environment = $resources->get($node['id'])->environment;
 
             return [
@@ -188,7 +188,7 @@ class SharedVariableCanvas
         }
 
         return collect($links)
-            ->map(function (array $link) {
+            ->map(function (array $link): array {
                 $keys = array_values(array_unique($link['keys']));
 
                 // Label the link when the resource uses another name for the variable.
@@ -267,7 +267,7 @@ class SharedVariableCanvas
             // Built-in server variables; the server variables page hides them too.
             ->reject(fn (SharedEnvironmentVariable $variable) => $variable->type === 'server' && in_array($variable->key, self::BUILT_IN_SERVER_KEYS, true));
 
-        $scopes = collect(self::SCOPES)->mapWithKeys(function (string $scope) use ($variables) {
+        $scopes = collect(self::SCOPES)->mapWithKeys(function (string $scope) use ($variables): array {
             $ofScope = $variables->where('type', $scope);
             $ownerColumn = $scope === 'team' ? 'team_id' : $scope.'_id';
 

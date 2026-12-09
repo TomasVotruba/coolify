@@ -1800,7 +1800,7 @@ class Service extends BaseModel
         if ($envs_from_coolify->where('key', 'COOLIFY_RESOURCE_UUID')->isEmpty()) {
             $envs->push("COOLIFY_RESOURCE_UUID={$this->uuid}");
         }
-        $sorted = $envs_from_coolify->sortBy(function ($env) {
+        $sorted = $envs_from_coolify->sortBy(function ($env): int {
             if (str($env->key)->startsWith('SERVICE_')) {
                 return 1;
             }

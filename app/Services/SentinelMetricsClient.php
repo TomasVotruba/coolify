@@ -320,7 +320,7 @@ class SentinelMetricsClient
         // but only a container that Docker still lists has a status.
         $running = array_filter($rows, fn ($c) => ($c['status']['state'] ?? null) === 'running');
 
-        return array_values(array_map(function ($c) {
+        return array_values(array_map(function ($c): array {
             $disk = ($c['disk']['writableLayer'] ?? 0) + ($c['disk']['volumesTotal'] ?? 0);
             $net = ($c['network']['rxBytesPerSec'] ?? 0) + ($c['network']['txBytesPerSec'] ?? 0);
 

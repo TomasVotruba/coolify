@@ -355,7 +355,7 @@ class CleanupDocker implements ShouldBeUnique
 
         $serverImages = collect(explode("\n", $this->runRemoteCommand("docker images --format '{{.Repository}}#{{.Tag}}#{{.CreatedAt}}' 2>/dev/null || true", $server) ?? ''))
             ->filter()
-            ->map(function (string $line) {
+            ->map(function (string $line): array {
                 [$repository, $tag, $createdAt] = array_pad(explode('#', $line, 3), 3, '');
 
                 return [

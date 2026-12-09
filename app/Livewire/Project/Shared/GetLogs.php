@@ -515,7 +515,7 @@ class GetLogs extends Component
         $logs = $fetched['logs'];
         if ($timestamped) {
             // Docker writes stdout and stderr separately, so sort timestamped lines back into order.
-            $logs = str($logs)->split('/\n/')->sort(function ($a, $b) {
+            $logs = str($logs)->split('/\n/')->sort(function ($a, $b): int {
                 return explode(' ', $a)[0] <=> explode(' ', $b)[0];
             })->join("\n");
         }

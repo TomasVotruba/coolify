@@ -45,7 +45,7 @@ class TraefikVersionOutdated extends CustomEmailNotification
         $count = $this->servers->count();
 
         // Transform servers to include URLs
-        $serversWithUrls = $this->servers->map(function ($server) {
+        $serversWithUrls = $this->servers->map(function ($server): array {
             return [
                 'name' => $server->name,
                 'uuid' => $server->uuid,
@@ -280,7 +280,7 @@ class TraefikVersionOutdated extends CustomEmailNotification
 
     public function toWebhook(): array
     {
-        $servers = $this->servers->map(function ($server) {
+        $servers = $this->servers->map(function ($server): array {
             $info = $server->outdatedInfo ?? [];
 
             $webhookData = [

@@ -86,12 +86,12 @@ class GetContainersStatus implements ShouldBeUnique
             if ($application->additional_servers->count() > 0) {
                 $skip_these_applications->push($application);
                 ComplexStatusCheck::run($application);
-                $this->applications = $this->applications->filter(function ($value, $key) use ($application) {
+                $this->applications = $this->applications->filter(function ($value, $key) use ($application): bool {
                     return $value->id !== $application->id;
                 });
             }
         }
-        $this->applications = $this->applications->filter(function ($value, $key) use ($skip_these_applications) {
+        $this->applications = $this->applications->filter(function ($value, $key) use ($skip_these_applications): bool {
             return ! $skip_these_applications->pluck('id')->contains($value->id);
         });
         if ($this->containers === null) {
@@ -239,7 +239,7 @@ class GetContainersStatus implements ShouldBeUnique
                                 $proxyUuid = $service_db->uuid;
                                 $isPublic = data_get($service_db, 'is_public');
                                 if ($isPublic) {
-                                    $foundTcpProxy = $this->containers->filter(function ($value, $key) use ($proxyUuid) {
+                                    $foundTcpProxy = $this->containers->filter(function ($value, $key) use ($proxyUuid): bool {
                                         if ($this->server->isSwarm()) {
                                             return data_get($value, 'Spec.Name') === "coolify-proxy_$proxyUuid";
                                         } else {
@@ -253,7 +253,7 @@ class GetContainersStatus implements ShouldBeUnique
                                     }
                                 } else {
                                     // Clean up orphaned proxy when is_public=false
-                                    $orphanedProxy = $this->containers->filter(function ($value, $key) use ($proxyUuid) {
+                                    $orphanedProxy = $this->containers->filter(function ($value, $key) use ($proxyUuid): bool {
                                         if ($this->server->isSwarm()) {
                                             return data_get($value, 'Spec.Name') === "coolify-proxy_$proxyUuid";
                                         } else {
@@ -292,7 +292,7 @@ class GetContainersStatus implements ShouldBeUnique
                             }
 
                             if ($isPublic) {
-                                $foundTcpProxy = $this->containers->filter(function ($value, $key) use ($uuid) {
+                                $foundTcpProxy = $this->containers->filter(function ($value, $key) use ($uuid): bool {
                                     if ($this->server->isSwarm()) {
                                         return data_get($value, 'Spec.Name') === "coolify-proxy_$uuid";
                                     } else {
@@ -306,7 +306,7 @@ class GetContainersStatus implements ShouldBeUnique
                                 }
                             } else {
                                 // Clean up orphaned proxy when is_public=false
-                                $orphanedProxy = $this->containers->filter(function ($value, $key) use ($uuid) {
+                                $orphanedProxy = $this->containers->filter(function ($value, $key) use ($uuid): bool {
                                     if ($this->server->isSwarm()) {
                                         return data_get($value, 'Spec.Name') === "coolify-proxy_$uuid";
                                     } else {

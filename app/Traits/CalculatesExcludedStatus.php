@@ -22,7 +22,7 @@ trait CalculatesExcludedStatus
     protected function calculateExcludedStatus(Collection $containers, Collection $excludedContainers): string
     {
         // Filter to only excluded containers
-        $excludedOnly = $containers->filter(function ($container) use ($excludedContainers) {
+        $excludedOnly = $containers->filter(function ($container) use ($excludedContainers): bool {
             $labels = data_get($container, 'Config.Labels', []);
             $serviceName = data_get($labels, 'com.docker.compose.service');
 

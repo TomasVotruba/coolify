@@ -58,7 +58,7 @@ class ListUnhealthyResources extends Tool
             ->orderBy('name')
             ->orderBy('id')
             ->get()
-            ->map(function ($server) {
+            ->map(function ($server): array {
                 $reachable = (bool) $server->settings?->is_reachable;
                 $usable = (bool) $server->settings?->is_usable;
 
@@ -355,7 +355,7 @@ class ListUnhealthyResources extends Tool
 
         // Walk model types in alphabetical type() order to match global sortBy(['type','name']).
         $models = collect(STANDALONE_DATABASE_MODELS)
-            ->mapWithKeys(function ($modelClass, $typeKey) {
+            ->mapWithKeys(function ($modelClass, $typeKey): array {
                 /** @var class-string $modelClass */
                 $model = new $modelClass;
                 $type = method_exists($model, 'type') ? $model->type() : 'standalone-'.$typeKey;

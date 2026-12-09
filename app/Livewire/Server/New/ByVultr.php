@@ -271,7 +271,7 @@ class ByVultr extends Component
         }
 
         return collect($this->plans)
-            ->filter(function ($plan) {
+            ->filter(function ($plan): bool {
                 $locations = $plan['locations'] ?? [];
 
                 return empty($locations) || in_array($this->selected_region, $locations);

@@ -281,7 +281,7 @@ class Source extends Component
             return;
         }
 
-        $this->privateKeys = PrivateKey::where('team_id', $this->application->team()->id)->get()->reject(function ($key) {
+        $this->privateKeys = PrivateKey::where('team_id', $this->application->team()->id)->get()->reject(function ($key): bool {
             return $key->id == $this->privateKeyId;
         });
     }

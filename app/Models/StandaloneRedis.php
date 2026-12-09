@@ -224,7 +224,7 @@ class StandaloneRedis extends BaseModel
     public function status(): Attribute
     {
         return Attribute::make(
-            set: function ($value) {
+            set: function ($value): string {
                 if (str($value)->contains('(')) {
                     $status = str($value)->before('(')->trim()->value();
                     $health = str($value)->after('(')->before(')')->trim()->value() ?? 'unhealthy';
@@ -238,7 +238,7 @@ class StandaloneRedis extends BaseModel
 
                 return "$status:$health";
             },
-            get: function ($value) {
+            get: function ($value): string {
                 if (str($value)->contains('(')) {
                     $status = str($value)->before('(')->trim()->value();
                     $health = str($value)->after('(')->before(')')->trim()->value() ?? 'unhealthy';

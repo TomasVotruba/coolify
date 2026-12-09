@@ -3419,7 +3419,7 @@ class ApplicationsController extends Controller
 
         $serviceName = $request->query('service_name');
         if (filled($serviceName)) {
-            $matchingContainer = $containers->first(function ($container) use ($serviceName) {
+            $matchingContainer = $containers->first(function ($container) use ($serviceName): bool {
                 $labels = data_get($container, 'Labels');
 
                 return filled($labels) && format_docker_labels_to_json($labels)->get('com.docker.compose.service') === $serviceName;

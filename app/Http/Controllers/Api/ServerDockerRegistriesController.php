@@ -259,7 +259,7 @@ class ServerDockerRegistriesController extends Controller
     )]
     public function check(Request $request, string $uuid, string $registry): JsonResponse
     {
-        return $this->runOnRegistry($uuid, $registry, null, function (Server $server, string $registry) {
+        return $this->runOnRegistry($uuid, $registry, null, function (Server $server, string $registry): string {
             DockerRegistryLogins::checkLogin($server, $registry);
 
             return "The login for {$registry} works.";
@@ -296,7 +296,7 @@ class ServerDockerRegistriesController extends Controller
     )]
     public function logout(Request $request, string $uuid, string $registry): JsonResponse
     {
-        return $this->runOnRegistry($uuid, $registry, 'logout', function (Server $server, string $registry) {
+        return $this->runOnRegistry($uuid, $registry, 'logout', function (Server $server, string $registry): string {
             DockerRegistryLogins::logout($server, $registry);
 
             return "Logged out from {$registry}.";

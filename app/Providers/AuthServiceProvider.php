@@ -159,7 +159,7 @@ class AuthServiceProvider extends ServiceProvider
         Gate::define('useTeamCredentials', [ResourceCreatePolicy::class, 'useTeamCredentials']);
 
         // Register gate for terminal access
-        Gate::define('canAccessTerminal', function ($user) {
+        Gate::define('canAccessTerminal', function ($user): bool {
             return $user->isAdmin() || $user->isOwner();
         });
     }

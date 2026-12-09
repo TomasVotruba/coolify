@@ -74,9 +74,9 @@ class Destinations extends Component
             $alreadyAddedNetworks = $this->server->standaloneDockers;
         }
         $networks = instant_remote_process(['docker network ls --format "{{json .}}"'], $this->server, false);
-        $this->networks = format_docker_command_output_to_json($networks)->filter(function ($network) {
+        $this->networks = format_docker_command_output_to_json($networks)->filter(function ($network): bool {
             return $network['Name'] !== 'bridge' && $network['Name'] !== 'host' && $network['Name'] !== 'none';
-        })->filter(function ($network) use ($alreadyAddedNetworks) {
+        })->filter(function ($network) use ($alreadyAddedNetworks): bool {
             return ! $alreadyAddedNetworks->contains('network', $network['Name']);
         });
         if ($this->networks->count() === 0) {

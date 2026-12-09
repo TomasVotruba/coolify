@@ -78,7 +78,7 @@ class SslHelper
                 );
 
                 $formattedSubjectAltNames = array_map(
-                    function ($index, $san) {
+                    function ($index, $san): string {
                         [$type, $value] = explode(':', $san, 2);
 
                         return "{$type}.".($index + 1)." = $value";
@@ -180,7 +180,7 @@ class SslHelper
                     ->where('resource_type', $model->getMorphClass())
                     ->where('resource_id', $model->id)
                     ->get()
-                    ->filter(function ($storage) use ($mountPath) {
+                    ->filter(function ($storage) use ($mountPath): bool {
                         return in_array($storage->mount_path, [
                             $mountPath.'/server.crt',
                             $mountPath.'/server.key',

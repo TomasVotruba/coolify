@@ -233,7 +233,7 @@ trait HasMetrics
             return null;
         }
 
-        $metrics = collect($rows)->map(function ($metric) use ($valueField) {
+        $metrics = collect($rows)->map(function ($metric) use ($valueField): array {
             return [(int) $metric['time'], (float) ($metric[$valueField] ?? 0.0)];
         })->toArray();
 

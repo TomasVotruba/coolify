@@ -369,7 +369,7 @@ class HetznerController extends Controller
             $images = $hetznerService->getImages();
 
             // Filter out deprecated images (same as UI)
-            $filtered = array_filter($images, function ($image) {
+            $filtered = array_filter($images, function ($image): bool {
                 if (isset($image['type']) && $image['type'] !== 'system') {
                     return false;
                 }

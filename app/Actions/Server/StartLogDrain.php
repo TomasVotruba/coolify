@@ -125,7 +125,7 @@ Files:
     private function envFile(array $env): string
     {
         return collect($env)
-            ->map(function (string $value, string $name) {
+            ->map(function (string $value, string $name): string {
                 if (preg_match('/[\r\n\x00]/', $value)) {
                     throw new \RuntimeException("The log drain value {$name} must be on one line.");
                 }

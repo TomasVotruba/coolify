@@ -332,7 +332,7 @@ class ComposeIncludeFlattener
     protected function runComposeConfig(string $composeFile, string $projectDirectory, array $envFiles): string
     {
         $script = collect($envFiles)
-            ->map(function (string $envFile) {
+            ->map(function (string $envFile): string {
                 $path = escapeshellarg("{$this->flatDirectory}/{$envFile}");
 
                 return 'mkdir -p '.escapeshellarg(dirname("{$this->flatDirectory}/{$envFile}"))." && touch {$path}";

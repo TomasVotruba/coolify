@@ -14,7 +14,7 @@ class IsHorizonQueueEmpty
         $hostname = gethostname();
         $recent = app(JobRepository::class)->getRecent();
         if ($recent) {
-            $running = $recent->filter(function ($job) use ($hostname) {
+            $running = $recent->filter(function ($job) use ($hostname): bool {
                 $payload = json_decode($job->payload);
                 $tags = data_get($payload, 'tags');
 

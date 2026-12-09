@@ -125,7 +125,7 @@ class StackForm extends Component
         $this->fields = $this->fields->groupBy('serviceName')->map(function ($group) {
             return $group->sortBy(function ($field) {
                 return data_get($field, 'sortOrder') ?? (data_get($field, 'isPassword') ? 1 : 0);
-            })->mapWithKeys(function ($field) {
+            })->mapWithKeys(function ($field): array {
                 return [$field['key'] => $field];
             });
         })->flatMap(function ($group) {

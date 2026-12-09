@@ -334,7 +334,7 @@ class All extends Component
         } catch (\Throwable) {
             return;
         }
-        $containers = collect(preg_split('/\R/', trim($output)))->filter()->mapWithKeys(function (string $line) {
+        $containers = collect(preg_split('/\R/', trim($output)))->filter()->mapWithKeys(function (string $line): array {
             [$name, $mounts] = array_pad(explode(' ', $line, 2), 2, '');
 
             return [$name => explode(',', $mounts)];

@@ -142,7 +142,7 @@ class AppServiceProvider extends ServiceProvider
             return;
         }
 
-        $this->app->make(SocialiteFactory::class)->extend('oidc', function ($app) {
+        $this->app->make(SocialiteFactory::class)->extend('oidc', function ($app): OidcProvider {
             return new OidcProvider(
                 $app['request'],
                 $app->make(OidcDiscoveryService::class),

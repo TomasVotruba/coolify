@@ -486,7 +486,7 @@ class AdminDeleteUser extends Command
             $this->warn("Applications to be deleted ({$resources['applications']->count()}):");
             $this->table(
                 ['Name', 'UUID', 'Server', 'Status'],
-                $resources['applications']->map(function ($app) {
+                $resources['applications']->map(function ($app): array {
                     return [
                         $app->name,
                         $app->uuid,
@@ -502,7 +502,7 @@ class AdminDeleteUser extends Command
             $this->warn("Databases to be deleted ({$resources['databases']->count()}):");
             $this->table(
                 ['Name', 'Type', 'UUID', 'Server'],
-                $resources['databases']->map(function ($db) {
+                $resources['databases']->map(function ($db): array {
                     return [
                         $db->name,
                         class_basename($db),
@@ -518,7 +518,7 @@ class AdminDeleteUser extends Command
             $this->warn("Services to be deleted ({$resources['services']->count()}):");
             $this->table(
                 ['Name', 'UUID', 'Server'],
-                $resources['services']->map(function ($service) {
+                $resources['services']->map(function ($service): array {
                     return [
                         $service->name,
                         $service->uuid,
@@ -578,7 +578,7 @@ class AdminDeleteUser extends Command
         $this->warn("Servers to be deleted ({$servers->count()}):");
         $this->table(
             ['ID', 'Name', 'IP', 'Description', 'Resources Count'],
-            $servers->map(function ($server) {
+            $servers->map(function ($server): array {
                 $resourceCount = $server->definedResources()->count();
 
                 return [
@@ -672,7 +672,7 @@ class AdminDeleteUser extends Command
                     // Show other owners who could potentially take over
                     $otherOwners = $team->members
                         ->where('id', '!=', $this->user->id)
-                        ->filter(function ($member) {
+                        ->filter(function ($member): bool {
                             return $member->pivot->role === 'owner';
                         });
 
@@ -690,7 +690,7 @@ class AdminDeleteUser extends Command
             $this->error('Please resolve these issues manually before retrying:');
 
             // Check if any edge case involves subscription payment issues
-            $hasSubscriptionIssue = $preview['edge_cases']->contains(function ($edgeCase) {
+            $hasSubscriptionIssue = $preview['edge_cases']->contains(function ($edgeCase): bool {
                 return str_contains($edgeCase['reason'], 'Stripe subscription');
             });
 
@@ -702,7 +702,7 @@ class AdminDeleteUser extends Command
                 $this->newLine();
             }
 
-            $hasNoOwnerReplacement = $preview['edge_cases']->contains(function ($edgeCase) {
+            $hasNoOwnerReplacement = $preview['edge_cases']->contains(function ($edgeCase): bool {
                 return str_contains($edgeCase['reason'], 'No suitable owner replacement');
             });
 
@@ -733,7 +733,7 @@ class AdminDeleteUser extends Command
             $this->warn('Teams to be DELETED (user is the only member):');
             $this->table(
                 ['ID', 'Name', 'Resources', 'Subscription'],
-                $preview['to_delete']->map(function ($team) {
+                $preview['to_delete']->map(function ($team): array {
                     $resourceCount = 0;
                     foreach ($team->servers()->get() as $server) {
                         $resourceCount += $server->definedResources()->count();
@@ -757,7 +757,7 @@ class AdminDeleteUser extends Command
             $this->warn('Teams where ownership will be TRANSFERRED:');
             $this->table(
                 ['Team ID', 'Team Name', 'New Owner', 'New Owner Email'],
-                $preview['to_transfer']->map(function ($item) {
+                $preview['to_transfer']->map(function ($item): array {
                     return [
                         $item['team']->id,
                         $item['team']->name,
@@ -774,7 +774,7 @@ class AdminDeleteUser extends Command
             $userId = $this->user->id;
             $this->table(
                 ['ID', 'Name', 'User Role', 'Other Members'],
-                $preview['to_leave']->map(function ($team) use ($userId) {
+                $preview['to_leave']->map(function ($team) use ($userId): array {
                     $userRole = $team->members->where('id', $userId)->first()->pivot->role;
                     $otherMembers = $team->members->count() - 1;
 

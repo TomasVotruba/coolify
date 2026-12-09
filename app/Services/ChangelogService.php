@@ -24,7 +24,7 @@ class ChangelogService
 
             return collect($data['entries'])
                 ->filter(fn ($entry) => $this->validateEntryData($entry))
-                ->map(function ($entry) {
+                ->map(function ($entry): object {
                     $entry['published_at'] = Carbon::parse($entry['published_at']);
                     $entry['content_html'] = $this->parseMarkdown($entry['content']);
 
@@ -141,7 +141,7 @@ class ChangelogService
 
         return collect($data['entries'])
             ->filter(fn ($entry) => $this->validateEntryData($entry))
-            ->map(function ($entry) {
+            ->map(function ($entry): object {
                 $entry['published_at'] = Carbon::parse($entry['published_at']);
                 $entry['content_html'] = $this->parseMarkdown($entry['content']);
 

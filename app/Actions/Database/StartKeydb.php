@@ -49,7 +49,7 @@ class StartKeydb
                 ->where('resource_type', $this->database->getMorphClass())
                 ->where('resource_id', $this->database->id)
                 ->get()
-                ->filter(function ($storage) {
+                ->filter(function ($storage): bool {
                     return in_array($storage->mount_path, [
                         '/etc/keydb/certs/server.crt',
                         '/etc/keydb/certs/server.key',
@@ -154,7 +154,7 @@ class StartKeydb
         if (count($persistent_file_volumes) > 0) {
             $docker_compose['services'][$container_name]['volumes'] = array_merge(
                 $docker_compose['services'][$container_name]['volumes'] ?? [],
-                $persistent_file_volumes->map(function ($item) {
+                $persistent_file_volumes->map(function ($item): string {
                     return "$item->fs_path:$item->mount_path";
                 })->toArray()
             );

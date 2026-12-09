@@ -160,7 +160,7 @@ class User extends Authenticatable implements PasskeyUser, SendsEmail
                     $userRole = $team->members->where('id', $user->id)->first()?->pivot?->role;
 
                     if ($userRole === 'owner') {
-                        $found_other_owner_or_admin = $team->members->filter(function ($member) use ($user) {
+                        $found_other_owner_or_admin = $team->members->filter(function ($member) use ($user): bool {
                             return ($member->pivot->role === 'owner' || $member->pivot->role === 'admin') && $member->id !== $user->id;
                         })->first();
 
@@ -169,7 +169,7 @@ class User extends Authenticatable implements PasskeyUser, SendsEmail
 
                             continue;
                         } else {
-                            $found_other_member_who_is_not_owner = $team->members->filter(function ($member) {
+                            $found_other_member_who_is_not_owner = $team->members->filter(function ($member): bool {
                                 return $member->pivot->role === 'member';
                             })->first();
 
@@ -406,7 +406,7 @@ class User extends Authenticatable implements PasskeyUser, SendsEmail
 
     public function isInstanceAdmin()
     {
-        $found_root_team = $this->teams->filter(function ($team) {
+        $found_root_team = $this->teams->filter(function ($team): bool {
             if ($team->id == 0) {
                 $role = $team->pivot->role;
                 if ($role !== 'admin' && $role !== 'owner') {

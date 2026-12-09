@@ -72,7 +72,7 @@ class RouteServiceProvider extends ServiceProvider
             return Limit::perMinute(3)->by($request->user()?->id ?: client_ip($request));
         });
 
-        RateLimiter::for('login', function (Request $request) {
+        RateLimiter::for('login', function (Request $request): array {
             $email = $request->input('email');
             $emailIdentity = normalize_email_identity(is_string($email) ? $email : null);
             $limits = [Limit::perMinute(5)->by((is_string($email) ? $email : '').'|'.client_ip($request))];
@@ -91,7 +91,7 @@ class RouteServiceProvider extends ServiceProvider
             return Limit::perMinute(30)->by('passkeys:'.client_ip($request));
         });
 
-        RateLimiter::for('forgot-password', function (Request $request) {
+        RateLimiter::for('forgot-password', function (Request $request): array {
             $limits = [
                 Limit::perMinutes(10, 3)->by('forgot-password:ip:'.sha1(client_ip($request))),
             ];

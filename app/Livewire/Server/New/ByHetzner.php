@@ -333,7 +333,7 @@ class ByHetzner extends Component
             $images = $hetznerService->getImages();
 
             $this->images = collect($images)
-                ->filter(function ($image) {
+                ->filter(function ($image): bool {
                     // Only system images
                     if (! isset($image['type']) || $image['type'] !== 'system') {
                         return false;
@@ -393,7 +393,7 @@ class ByHetzner extends Component
         }
 
         $filtered = collect($this->serverTypes)
-            ->filter(function ($type) {
+            ->filter(function ($type): bool {
                 if (! isset($type['locations'])) {
                     return false;
                 }
@@ -450,7 +450,7 @@ class ByHetzner extends Component
     {
         $attachableNetworks = collect($this->hetznerNetworks)
             ->filter(function (array $network) {
-                return collect($network['subnets'] ?? [])->contains(function (array $subnet) {
+                return collect($network['subnets'] ?? [])->contains(function (array $subnet): bool {
                     return in_array($subnet['type'] ?? null, ['cloud', 'server'], true);
                 });
             });
@@ -468,7 +468,7 @@ class ByHetzner extends Component
 
         return $attachableNetworks
             ->filter(function (array $network) use ($networkZone) {
-                return collect($network['subnets'] ?? [])->contains(function (array $subnet) use ($networkZone) {
+                return collect($network['subnets'] ?? [])->contains(function (array $subnet) use ($networkZone): bool {
                     return in_array($subnet['type'] ?? null, ['cloud', 'server'], true)
                         && ($subnet['network_zone'] ?? null) === $networkZone;
                 });

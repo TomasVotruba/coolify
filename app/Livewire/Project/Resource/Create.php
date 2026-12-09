@@ -130,7 +130,7 @@ class Create extends Component
         $oneClickService = data_get($services, "$oneClickServiceName.compose");
         $oneClickDotEnvs = data_get($services, "$oneClickServiceName.envs", null);
         if ($oneClickDotEnvs) {
-            $oneClickDotEnvs = str(base64_decode($oneClickDotEnvs))->split('/\r\n|\r|\n/')->filter(function ($value) {
+            $oneClickDotEnvs = str(base64_decode($oneClickDotEnvs))->split('/\r\n|\r|\n/')->filter(function ($value): bool {
                 return ! empty($value);
             });
         }

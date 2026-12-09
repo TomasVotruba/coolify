@@ -674,7 +674,7 @@ class ServerSetting extends Model
     {
         return collect(explode("\n", (string) $keys))
             ->filter()
-            ->map(function (string $line) {
+            ->map(function (string $line): string {
                 [$type, $blob] = explode(' ', $line, 2);
 
                 return 'SHA256:'.rtrim(base64_encode(hash('sha256', base64_decode($blob), true)), '=')." ({$type})";

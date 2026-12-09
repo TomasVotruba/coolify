@@ -42,7 +42,7 @@ class DeleteUserTeams
                 // Check if there are other owners
                 $otherOwners = $team->members
                     ->where('id', '!=', $this->user->id)
-                    ->filter(function ($member) {
+                    ->filter(function ($member): bool {
                         return $member->pivot->role === 'owner';
                     });
 
@@ -170,7 +170,7 @@ class DeleteUserTeams
         // We don't promote regular members automatically
         $otherAdmin = $team->members
             ->where('id', '!=', $this->user->id)
-            ->filter(function ($member) {
+            ->filter(function ($member): bool {
                 return $member->pivot->role === 'admin';
             })
             ->first();

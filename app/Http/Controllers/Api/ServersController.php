@@ -228,7 +228,7 @@ class ServersController extends Controller
         }
         $this->authorize('view', $server);
         if ($with_resources) {
-            $server['resources'] = $server->definedResources()->map(function ($resource) {
+            $server['resources'] = $server->definedResources()->map(function ($resource): array {
                 $payload = [
                     'id' => $resource->id,
                     'uuid' => $resource->uuid,
@@ -308,7 +308,7 @@ class ServersController extends Controller
         if (is_null($server)) {
             return response()->json(['message' => 'Server not found.'], 404);
         }
-        $server['resources'] = $server->definedResources()->map(function ($resource) {
+        $server['resources'] = $server->definedResources()->map(function ($resource): array {
             $payload = [
                 'id' => $resource->id,
                 'uuid' => $resource->uuid,
@@ -387,7 +387,7 @@ class ServersController extends Controller
         }
         $projects = Project::where('team_id', $teamId)->get();
         $domains = collect();
-        $applications = $projects->pluck('applications')->flatten()->filter(function ($application) use ($server) {
+        $applications = $projects->pluck('applications')->flatten()->filter(function ($application) use ($server): bool {
             return $application->destination?->server?->id === $server->id;
         });
         $settings = instanceSettings();
@@ -425,7 +425,7 @@ class ServersController extends Controller
                 }
             }
         }
-        $services = $projects->pluck('services')->flatten()->filter(function ($service) use ($server) {
+        $services = $projects->pluck('services')->flatten()->filter(function ($service) use ($server): bool {
             return $service->server_id === $server->id;
         });
         if ($services->count() > 0) {
@@ -468,7 +468,7 @@ class ServersController extends Controller
         }
         $domains = $domains->groupBy('ip')->map(function ($domain) {
             return $domain->pluck('domain')->flatten();
-        })->map(function ($domain, $ip) {
+        })->map(function ($domain, $ip): array {
             return [
                 'ip' => $ip,
                 'domains' => $domain,

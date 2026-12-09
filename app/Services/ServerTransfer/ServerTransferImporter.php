@@ -298,7 +298,7 @@ class ServerTransferImporter
             ];
         }
 
-        $result = DB::transaction(function () use ($bundle, $teamId, $preserveUuids, $adoptMode, $warnings, $archive, &$created) {
+        $result = DB::transaction(function () use ($bundle, $teamId, $preserveUuids, $adoptMode, $warnings, $archive, &$created): array {
             // Removed in the same transaction as the import, so a failed import keeps the archive.
             if ($archive) {
                 app(ServerTransferClaimer::class)->deleteArchive($archive);

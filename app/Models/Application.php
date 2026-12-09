@@ -807,7 +807,7 @@ class Application extends BaseModel
 
         return collect(preg_split("/\r\n|\n|\r/", $labels))
             ->map(fn (string $label) => trim($label))
-            ->filter(function (string $label) {
+            ->filter(function (string $label): bool {
                 $key = str($label)->before('=')->trim()->lower()->value();
 
                 return $key !== ''
@@ -1274,7 +1274,7 @@ class Application extends BaseModel
     protected function serverStatus(): Attribute
     {
         return Attribute::make(
-            get: function () {
+            get: function (): bool {
                 // Check main server infrastructure health
                 $main_server_functional = $this->destination?->server?->isFunctional() ?? false;
 
@@ -1299,7 +1299,7 @@ class Application extends BaseModel
     public function status(): Attribute
     {
         return Attribute::make(
-            set: function ($value) {
+            set: function ($value): string {
                 if ($this->additional_servers->count() === 0) {
                     if (str($value)->contains('(')) {
                         $status = str($value)->before('(')->trim()->value();
@@ -1328,7 +1328,7 @@ class Application extends BaseModel
                     return "$status:$health";
                 }
             },
-            get: function ($value) {
+            get: function ($value): string {
                 if ($this->additional_servers->count() === 0) {
                     // running (healthy)
                     if (str($value)->contains('(')) {
@@ -1477,7 +1477,7 @@ class Application extends BaseModel
 
     public function serviceType()
     {
-        $found = str(collect(SPECIFIC_SERVICES)->filter(function ($service) {
+        $found = str(collect(SPECIFIC_SERVICES)->filter(function ($service): bool {
             return str($this->image)->before(':')->value() === $service;
         })->first());
         if ($found->isNotEmpty()) {

@@ -79,7 +79,7 @@ class ServerCheckJob implements ShouldBeEncrypted, ShouldQueue
 
                 if ($this->server->proxySet() && ! $this->server->proxy->force_stop && ! $this->server->isProxyTransitionInProgress()) {
                     $this->server->proxyType();
-                    $foundProxyContainer = $this->containers->filter(function ($value, $key) {
+                    $foundProxyContainer = $this->containers->filter(function ($value, $key): bool {
                         if ($this->server->isSwarm()) {
                             return data_get($value, 'Spec.Name') === 'coolify-proxy_traefik';
                         } else {
@@ -111,7 +111,7 @@ class ServerCheckJob implements ShouldBeEncrypted, ShouldQueue
 
     private function checkLogDrainContainer()
     {
-        $foundLogDrainContainer = $this->containers->filter(function ($value, $key) {
+        $foundLogDrainContainer = $this->containers->filter(function ($value, $key): bool {
             return data_get($value, 'Name') === '/coolify-log-drain';
         })->first();
         if ($foundLogDrainContainer) {

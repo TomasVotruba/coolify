@@ -238,7 +238,7 @@ class HorizonNodeDrainer
             ->with('scheduledTask')
             ->get()
             ->unique('scheduled_task_id')
-            ->map(function (ScheduledTaskExecution $execution) {
+            ->map(function (ScheduledTaskExecution $execution): array {
                 $task = $execution->scheduledTask;
 
                 return [
@@ -266,7 +266,7 @@ class HorizonNodeDrainer
             ->with('scheduledDatabaseBackup')
             ->get()
             ->unique('scheduled_database_backup_id')
-            ->map(function (ScheduledDatabaseBackupExecution $execution) {
+            ->map(function (ScheduledDatabaseBackupExecution $execution): array {
                 $backup = $execution->scheduledDatabaseBackup;
 
                 return [
@@ -297,7 +297,7 @@ class HorizonNodeDrainer
             ->with('scheduledVolumeBackup')
             ->get()
             ->unique('scheduled_volume_backup_id')
-            ->map(function (ScheduledVolumeBackupExecution $execution) {
+            ->map(function (ScheduledVolumeBackupExecution $execution): array {
                 $backup = $execution->scheduledVolumeBackup;
 
                 return [
@@ -410,7 +410,7 @@ class HorizonNodeDrainer
     {
         $targets = $servers->map(fn (Server $server) => "{$server->user}@{$server->ip}")->unique()->all();
         $parents = $this->processParents();
-        $cronWorkers = array_filter(array_keys($parents), function (int $pid) {
+        $cronWorkers = array_filter(array_keys($parents), function (int $pid): bool {
             $arguments = $this->arguments($pid);
 
             return in_array('horizon:work', $arguments, true) && in_array('--queue='.crons_queue(), $arguments, true);

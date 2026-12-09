@@ -156,7 +156,7 @@ class ConfigurationGenerator
     {
         $removedKeys = ['id', 'application_id', 'created_at', 'updated_at'];
         $settings = $this->resource->settings->attributesToArray();
-        $settings = collect($settings)->filter(function ($value, $key) use ($removedKeys) {
+        $settings = collect($settings)->filter(function ($value, $key) use ($removedKeys): bool {
             return ! in_array($key, $removedKeys);
         })->sortBy(function ($value, $key) {
             return $key;

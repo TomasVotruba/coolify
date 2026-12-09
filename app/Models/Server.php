@@ -644,7 +644,7 @@ class Server extends BaseModel
     protected function isCoolifyHost(): Attribute
     {
         return Attribute::make(
-            get: function () {
+            get: function (): bool {
                 return $this->id === 0;
             }
         );
@@ -2131,14 +2131,14 @@ $siteAddress {
 
     public function dockerComposeBasedApplications()
     {
-        return $this->applications()->filter(function ($application) {
+        return $this->applications()->filter(function ($application): bool {
             return data_get($application, 'build_pack') === 'dockercompose';
         });
     }
 
     public function dockerComposeBasedPreviewDeployments()
     {
-        return $this->previews()->filter(function ($preview) {
+        return $this->previews()->filter(function ($preview): bool {
             $applicationId = data_get($preview, 'application_id');
             $application = Application::find($applicationId);
             if (! $application) {
@@ -2157,10 +2157,10 @@ $siteAddress {
     public function port(): Attribute
     {
         return Attribute::make(
-            get: function ($value) {
+            get: function ($value): int {
                 return (int) preg_replace('/[^0-9]/', '', $value);
             },
-            set: function ($value) {
+            set: function ($value): int {
                 return (int) preg_replace('/[^0-9]/', '', (string) $value);
             }
         );
@@ -2443,7 +2443,7 @@ $siteAddress {
     public static function supportedOsFromOsRelease(?string $osRelease): bool|Stringable
     {
         $collectedData = collect(explode("\n", (string) $osRelease))
-            ->mapWithKeys(function ($line) {
+            ->mapWithKeys(function ($line): array {
                 $item = str($line)->trim();
 
                 return [$item->before('=')->value() => $item->after('=')->lower()->replace(['"', "'"], '')->value()];

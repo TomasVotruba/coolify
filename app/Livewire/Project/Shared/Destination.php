@@ -56,7 +56,7 @@ class Destination extends Component
         $this->networks = $this->networks->reject(function ($network) use ($all_networks) {
             return $all_networks->pluck('id')->contains($network->id);
         });
-        $this->networks = $this->networks->reject(function ($network) {
+        $this->networks = $this->networks->reject(function ($network): bool {
             return $this->resource->destination->server->id == $network->server->id;
         });
         if ($this->resource?->additional_servers?->count() > 0) {

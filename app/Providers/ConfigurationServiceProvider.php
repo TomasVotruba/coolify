@@ -9,7 +9,7 @@ class ConfigurationServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        $this->app->singleton(ConfigurationRepository::class, function ($app) {
+        $this->app->singleton(ConfigurationRepository::class, function ($app): ConfigurationRepository {
             return new ConfigurationRepository($app['config']);
         });
     }

@@ -326,7 +326,7 @@ class Advanced extends Component
             $server = $this->application->destination->server;
             $allApplications = $server->applications();
 
-            $foundSameInternalName = $allApplications->filter(function ($application) {
+            $foundSameInternalName = $allApplications->filter(function ($application): bool {
                 return $application->id !== $this->application->id && $application->settings->custom_internal_name === $this->customInternalName;
             });
             if ($foundSameInternalName->isNotEmpty()) {

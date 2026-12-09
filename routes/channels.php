@@ -14,7 +14,7 @@
 use App\Models\User;
 use Illuminate\Support\Facades\Broadcast;
 
-Broadcast::channel('team.{teamId}', function (User $user, int $teamId) {
+Broadcast::channel('team.{teamId}', function (User $user, int $teamId): bool {
     if ($user->teams->pluck('id')->contains($teamId)) {
         return true;
     }
@@ -22,6 +22,6 @@ Broadcast::channel('team.{teamId}', function (User $user, int $teamId) {
     return false;
 });
 
-Broadcast::channel('user.{userId}', function (User $user, int $userId) {
+Broadcast::channel('user.{userId}', function (User $user, int $userId): bool {
     return (int) $user->id === $userId;
 });

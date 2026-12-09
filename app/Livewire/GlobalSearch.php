@@ -295,7 +295,7 @@ class GlobalSearch extends Component
         $applications = Application::ownedByCurrentTeam()
             ->with(['environment.project', 'previews:id,application_id,pull_request_id'])
             ->get()
-            ->map(function ($app) {
+            ->map(function ($app): array {
                 // Collect all FQDNs from the application
                 $fqdns = collect([]);
 
@@ -350,7 +350,7 @@ class GlobalSearch extends Component
         $services = Service::ownedByCurrentTeam()
             ->with(['environment.project', 'applications', 'databases'])
             ->get()
-            ->map(function ($service) {
+            ->map(function ($service): array {
                 // Collect all FQDNs from service applications
                 $fqdns = collect([]);
                 foreach ($service->applications as $app) {
@@ -387,7 +387,7 @@ class GlobalSearch extends Component
             StandalonePostgresql::ownedByCurrentTeam()
                 ->with(['environment.project'])
                 ->get()
-                ->map(function ($db) {
+                ->map(function ($db): array {
                     return [
                         'id' => $db->id,
                         'name' => $db->name,
@@ -408,7 +408,7 @@ class GlobalSearch extends Component
             StandaloneMysql::ownedByCurrentTeam()
                 ->with(['environment.project'])
                 ->get()
-                ->map(function ($db) {
+                ->map(function ($db): array {
                     return [
                         'id' => $db->id,
                         'name' => $db->name,
@@ -429,7 +429,7 @@ class GlobalSearch extends Component
             StandaloneMariadb::ownedByCurrentTeam()
                 ->with(['environment.project'])
                 ->get()
-                ->map(function ($db) {
+                ->map(function ($db): array {
                     return [
                         'id' => $db->id,
                         'name' => $db->name,
@@ -450,7 +450,7 @@ class GlobalSearch extends Component
             StandaloneMongodb::ownedByCurrentTeam()
                 ->with(['environment.project'])
                 ->get()
-                ->map(function ($db) {
+                ->map(function ($db): array {
                     return [
                         'id' => $db->id,
                         'name' => $db->name,
@@ -471,7 +471,7 @@ class GlobalSearch extends Component
             StandaloneRedis::ownedByCurrentTeam()
                 ->with(['environment.project'])
                 ->get()
-                ->map(function ($db) {
+                ->map(function ($db): array {
                     return [
                         'id' => $db->id,
                         'name' => $db->name,
@@ -492,7 +492,7 @@ class GlobalSearch extends Component
             StandaloneKeydb::ownedByCurrentTeam()
                 ->with(['environment.project'])
                 ->get()
-                ->map(function ($db) {
+                ->map(function ($db): array {
                     return [
                         'id' => $db->id,
                         'name' => $db->name,
@@ -513,7 +513,7 @@ class GlobalSearch extends Component
             StandaloneDragonfly::ownedByCurrentTeam()
                 ->with(['environment.project'])
                 ->get()
-                ->map(function ($db) {
+                ->map(function ($db): array {
                     return [
                         'id' => $db->id,
                         'name' => $db->name,
@@ -534,7 +534,7 @@ class GlobalSearch extends Component
             StandaloneClickhouse::ownedByCurrentTeam()
                 ->with(['environment.project'])
                 ->get()
-                ->map(function ($db) {
+                ->map(function ($db): array {
                     return [
                         'id' => $db->id,
                         'name' => $db->name,
@@ -555,7 +555,7 @@ class GlobalSearch extends Component
             StandaloneInfluxdb::ownedByCurrentTeam()
                 ->with(['environment.project'])
                 ->get()
-                ->map(function ($db) {
+                ->map(function ($db): array {
                     return [
                         'id' => $db->id,
                         'name' => $db->name,
@@ -576,7 +576,7 @@ class GlobalSearch extends Component
             StandaloneSqlite::ownedByCurrentTeam()
                 ->with(['environment.project'])
                 ->get()
-                ->map(function ($db) {
+                ->map(function ($db): array {
                     return [
                         'id' => $db->id,
                         'name' => $db->name,
@@ -594,7 +594,7 @@ class GlobalSearch extends Component
 
         // Get all servers
         $servers = ($includeServers ? Server::ownedByCurrentTeam()->get() : collect())
-            ->map(function ($server) {
+            ->map(function ($server): array {
                 return [
                     'id' => $server->id,
                     'name' => $server->name,
@@ -611,7 +611,7 @@ class GlobalSearch extends Component
         $projects = Project::ownedByCurrentTeam()
             ->withCount(['environments', 'applications', 'services'])
             ->get()
-            ->map(function ($project) {
+            ->map(function ($project): array {
                 $resourceCount = $project->applications_count + $project->services_count;
                 $resourceSummary = $resourceCount > 0
                     ? "{$resourceCount} resource".($resourceCount !== 1 ? 's' : '')
@@ -637,7 +637,7 @@ class GlobalSearch extends Component
             ->with('project')
             ->withCount(['applications', 'services'])
             ->get()
-            ->map(function ($environment) {
+            ->map(function ($environment): array {
                 $resourceCount = $environment->applications_count + $environment->services_count;
                 $resourceSummary = $resourceCount > 0
                     ? "{$resourceCount} resource".($resourceCount !== 1 ? 's' : '')
@@ -1059,7 +1059,7 @@ class GlobalSearch extends Component
 
             // Find the matching creatable item
             $priorityCreatableItem = collect($this->creatableItems)
-                ->first(function ($item) use ($mapping) {
+                ->first(function ($item) use ($mapping): bool {
                     if (isset($mapping['type'])) {
                         return $item['type'] === $mapping['type'];
                     }
@@ -1753,7 +1753,7 @@ class GlobalSearch extends Component
             }
 
             // Filter items by name or description
-            return collect($this->creatableItems)->filter(function ($item) use ($searchTerm) {
+            return collect($this->creatableItems)->filter(function ($item) use ($searchTerm): bool {
                 $searchText = strtolower($item['name'].' '.$item['description'].' '.$item['category']);
 
                 return str_contains($searchText, $searchTerm);
