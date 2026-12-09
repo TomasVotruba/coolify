@@ -1763,7 +1763,7 @@ class GlobalSearch extends Component
         return $this->creatableItems;
     }
 
-    private function filterCreatableItemsByCategory($categoryKeyword)
+    private function filterCreatableItemsByCategory(string $categoryKeyword)
     {
         // Map keywords to category names
         $categoryMap = [
