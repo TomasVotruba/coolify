@@ -63,7 +63,7 @@ class ComplexStatusCheck
         }
     }
 
-    private function aggregateContainerStatuses($application, $containers)
+    private function aggregateContainerStatuses(Application $application, $containers)
     {
         $dockerComposeRaw = data_get($application, 'docker_compose_raw');
         $excludedContainers = $this->getExcludedContainersFromDockerCompose($dockerComposeRaw);
