@@ -49,7 +49,7 @@ class GetEnvironment extends Tool
         }
 
         $environment = Environment::where('project_id', $project->id)
-            ->where(function ($q) use ($envKey) {
+            ->where(function ($q) use ($envKey): void {
                 $q->where('uuid', $envKey)->orWhere('name', $envKey);
             })
             ->first();

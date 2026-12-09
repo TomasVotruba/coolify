@@ -174,7 +174,7 @@ class GetInfrastructureOverview extends Tool
             ])
             ->select(['id', 'uuid'])
             ->orderBy('id')
-            ->chunkById(100, function ($chunk) use (&$count) {
+            ->chunkById(100, function ($chunk) use (&$count): void {
                 foreach ($chunk as $service) {
                     if (! $this->looksHealthy($service->status ?? null)) {
                         $count++;

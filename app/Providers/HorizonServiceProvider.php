@@ -32,7 +32,7 @@ class HorizonServiceProvider extends HorizonApplicationServiceProvider
     public function boot(): void
     {
         parent::boot();
-        Event::listen(function (JobReserved $event) {
+        Event::listen(function (JobReserved $event): void {
             $payload = $event->payload->decoded;
             $jobName = $payload['displayName'];
             if ($jobName === 'App\Jobs\ApplicationDeploymentJob') {
@@ -52,7 +52,7 @@ class HorizonServiceProvider extends HorizonApplicationServiceProvider
             }
         });
 
-        Event::listen(function (JobFailed $event) {
+        Event::listen(function (JobFailed $event): void {
             if (! isCloud()) {
                 return;
             }

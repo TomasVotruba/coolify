@@ -513,8 +513,8 @@ class ServerTransferExporter
             }
         }
         $records = ManagedDnsRecord::query()
-            ->whereHas('references', function ($query) use ($resourceKeys) {
-                $query->where(function ($query) use ($resourceKeys) {
+            ->whereHas('references', function ($query) use ($resourceKeys): void {
+                $query->where(function ($query) use ($resourceKeys): void {
                     foreach (array_keys($resourceKeys) as $key) {
                         [$type, $id] = explode(':', $key, 2);
                         $query->orWhere(fn ($query) => $query->where('resource_type', $type)->where('resource_id', $id));
@@ -1842,7 +1842,7 @@ class ServerTransferExporter
         $out = [];
         $seen = [];
 
-        $collectFrom = function ($resource) use (&$out, &$seen) {
+        $collectFrom = function ($resource) use (&$out, &$seen): void {
             $storages = collect();
             if (method_exists($resource, 'persistentStorages')) {
                 $storages = $storages->merge($resource->persistentStorages);

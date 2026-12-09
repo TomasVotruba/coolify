@@ -159,7 +159,7 @@ class Executions extends Component
             return;
         }
 
-        return response()->streamDownload(function () use ($execution) {
+        return response()->streamDownload(function () use ($execution): void {
             echo $execution->message;
         }, 'task-execution-'.$execution->id.'.log');
     }

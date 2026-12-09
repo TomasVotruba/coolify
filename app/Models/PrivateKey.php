@@ -65,7 +65,7 @@ class PrivateKey extends BaseModel
 
     protected static function booted()
     {
-        static::saving(function ($key) {
+        static::saving(function ($key): void {
             $storedPrivateKey = $key->exists ? $key->getOriginal('private_key') : null;
             $key->private_key = formatPrivateKey($key->private_key);
 
@@ -87,7 +87,7 @@ class PrivateKey extends BaseModel
             }
         });
 
-        static::saved(function ($key) {
+        static::saved(function ($key): void {
             if ($key->wasChanged('private_key')) {
                 try {
                     $key->storeInFileSystem();
@@ -101,7 +101,7 @@ class PrivateKey extends BaseModel
             }
         });
 
-        static::deleted(function ($key) {
+        static::deleted(function ($key): void {
             self::deleteFromStorage($key);
         });
     }
@@ -456,7 +456,7 @@ class PrivateKey extends BaseModel
 
     public static function cleanupUnusedKeys()
     {
-        self::ownedByCurrentTeam()->each(function ($privateKey) {
+        self::ownedByCurrentTeam()->each(function ($privateKey): void {
             $privateKey->safeDelete();
         });
     }

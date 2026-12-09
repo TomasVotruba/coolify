@@ -91,7 +91,7 @@ class Subscription extends Model
             }
             $subscriptionConfigs = collect(config('subscription'));
             $stripePlanId = null;
-            $subscriptionConfigs->map(function ($value, $key) use ($subscriptionPlanId, &$stripePlanId) {
+            $subscriptionConfigs->map(function ($value, $key) use ($subscriptionPlanId, &$stripePlanId): void {
                 if ($value === $subscriptionPlanId) {
                     $stripePlanId = $key;
                 }

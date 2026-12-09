@@ -55,7 +55,7 @@ class StartDragonfly
                         '/etc/dragonfly/certs/server.key',
                     ]);
                 })
-                ->each(function ($storage) {
+                ->each(function ($storage): void {
                     $storage->delete();
                 });
         } else {

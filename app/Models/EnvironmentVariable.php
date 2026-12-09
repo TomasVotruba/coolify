@@ -160,10 +160,10 @@ class EnvironmentVariable extends BaseModel
     protected static function booted()
     {
         static::deleting(fn (ModelsEnvironmentVariable $environmentVariable) => ManagedResources::guardVariable($environmentVariable, deleting: true));
-        static::creating(function (ModelsEnvironmentVariable $environment_variable) {
+        static::creating(function (ModelsEnvironmentVariable $environment_variable): void {
             $environment_variable->version = config('constants.coolify.version');
         });
-        static::created(function (ModelsEnvironmentVariable $environment_variable) {
+        static::created(function (ModelsEnvironmentVariable $environment_variable): void {
             if ($environment_variable->resourceable_type === Application::class && ! $environment_variable->is_preview) {
                 $found = ModelsEnvironmentVariable::where('key', $environment_variable->key)
                     ->where('resourceable_type', Application::class)
@@ -202,7 +202,7 @@ class EnvironmentVariable extends BaseModel
             }
         });
 
-        static::updated(function (ModelsEnvironmentVariable $environmentVariable) {
+        static::updated(function (ModelsEnvironmentVariable $environmentVariable): void {
             // The Domains page owns the endpoint URLs, so a changed endpoint variable changes its domain.
             if (
                 $environmentVariable->resourceable_type === Service::class
@@ -215,7 +215,7 @@ class EnvironmentVariable extends BaseModel
             }
         });
 
-        static::saving(function (ModelsEnvironmentVariable $environmentVariable) {
+        static::saving(function (ModelsEnvironmentVariable $environmentVariable): void {
             ManagedResources::guardVariable($environmentVariable);
             // A lock is permanent: no UI, API, or MCP path can unlock a variable and show its value again.
             if ($environmentVariable->exists && $environmentVariable->getOriginal('is_shown_once')) {
@@ -321,7 +321,7 @@ class EnvironmentVariable extends BaseModel
 
     public function scopeWithoutBuildOnlyBuildpackControlVariables(Builder $query): Builder
     {
-        return $query->where(function (Builder $query) {
+        return $query->where(function (Builder $query): void {
             $query->whereIn('key', self::RUNTIME_BUILDPACK_CONTROL_VARIABLES)
                 ->orWhere(fn (Builder $query) => $query->withoutBuildpackControlVariables());
         });

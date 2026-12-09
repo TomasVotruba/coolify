@@ -92,7 +92,7 @@ class GithubController extends Controller
             return invalidTokenResponse();
         }
 
-        $githubApps = GithubApp::where(function ($query) use ($teamId) {
+        $githubApps = GithubApp::where(function ($query) use ($teamId): void {
             $query->where('team_id', $teamId)
                 ->orWhere('is_system_wide', true);
         })->get();

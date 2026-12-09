@@ -302,7 +302,7 @@ class ServerSetting extends Model
 
     protected static function booted()
     {
-        static::creating(function ($setting) {
+        static::creating(function ($setting): void {
             try {
                 if (str($setting->sentinel_token)->isEmpty()) {
                     $setting->generateSentinelToken(save: false, ignoreEvent: true);
@@ -314,7 +314,7 @@ class ServerSetting extends Model
                 Log::error('Error creating server setting: '.$e->getMessage());
             }
         });
-        static::updated(function ($settings) {
+        static::updated(function ($settings): void {
             // A save that sets the key too (a transfer import) already has the key of the new address.
             if ($settings->wasChanged('is_cloudflare_tunnel') && ! $settings->wasChanged('ssh_host_key')) {
                 $settings->forgetSshHostKey('cloudflare_tunnel_changed');
@@ -489,7 +489,7 @@ class ServerSetting extends Model
         self::query()
             ->where('sentinel_custom_url', $oldUrl)
             ->where('server_id', '!=', 0)
-            ->each(function (ServerSetting $setting) use ($newUrl) {
+            ->each(function (ServerSetting $setting) use ($newUrl): void {
                 $setting->sentinel_custom_url = $newUrl;
                 $setting->save();
             });

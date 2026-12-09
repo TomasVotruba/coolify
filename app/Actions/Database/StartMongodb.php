@@ -60,7 +60,7 @@ class StartMongodb
                         '/etc/mongo/certs/server.pem',
                     ]);
                 })
-                ->each(function ($storage) {
+                ->each(function ($storage): void {
                     $storage->delete();
                 });
         } else {

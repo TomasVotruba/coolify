@@ -100,7 +100,7 @@ class ApplicationPreview extends BaseModel
             // Clean up persistent storage records
             $preview->persistentStorages()->delete();
         });
-        static::saving(function ($preview) {
+        static::saving(function ($preview): void {
             if ($preview->isDirty('status')) {
                 $preview->last_online_at = now();
             }

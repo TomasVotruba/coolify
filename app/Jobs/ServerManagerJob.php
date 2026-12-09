@@ -141,7 +141,7 @@ class ServerManagerJob implements ShouldBeEncrypted, ShouldQueue
 
     private function dispatchCloudProviderStatusChecks(Collection $servers): void
     {
-        $servers->each(function (Server $server) {
+        $servers->each(function (Server $server): void {
             $hasCloudResource = $server->hetzner_server_id
                 || $server->vultr_instance_id
                 || $server->digitalocean_droplet_id
@@ -155,7 +155,7 @@ class ServerManagerJob implements ShouldBeEncrypted, ShouldQueue
 
     private function dispatchConnectionChecks(Collection $servers): void
     {
-        $servers->each(function (Server $server) {
+        $servers->each(function (Server $server): void {
             try {
                 if ($server->hasPlaceholderIp()) {
                     return;

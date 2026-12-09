@@ -563,12 +563,12 @@ class FileBrowser extends Component
     {
         if ($this->type === 'service') {
             $names = [];
-            $this->resource->applications()->get()->each(function ($application) use (&$names) {
+            $this->resource->applications()->get()->each(function ($application) use (&$names): void {
                 if ($application->isRunning()) {
                     $names[] = $application->name.'-'.$this->resource->uuid;
                 }
             });
-            $this->resource->databases()->get()->each(function ($database) use (&$names) {
+            $this->resource->databases()->get()->each(function ($database) use (&$names): void {
                 if ($database->isRunning()) {
                     $names[] = $database->name.'-'.$this->resource->uuid;
                 }

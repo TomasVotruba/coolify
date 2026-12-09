@@ -100,7 +100,7 @@ class GitlabApp extends BaseModel
 
     protected static function booted(): void
     {
-        static::deleting(function (GitlabApp $gitlabApp) {
+        static::deleting(function (GitlabApp $gitlabApp): void {
             if ($gitlabApp->applications()->count() > 0) {
                 throw new \RuntimeException('This source is being used by an application. Please delete all applications first.');
             }
@@ -110,7 +110,7 @@ class GitlabApp extends BaseModel
 
     public static function ownedByCurrentTeam()
     {
-        return GitlabApp::where(function ($query) {
+        return GitlabApp::where(function ($query): void {
             $query->where('team_id', currentTeam()->id)
                 ->orWhere('is_system_wide', true);
         });
@@ -118,14 +118,14 @@ class GitlabApp extends BaseModel
 
     public static function public()
     {
-        return GitlabApp::where(function ($query) {
+        return GitlabApp::where(function ($query): void {
             $query->where('team_id', currentTeam()->id)->orWhere('is_system_wide', true);
         })->where('is_public', true);
     }
 
     public static function private()
     {
-        return GitlabApp::where(function ($query) {
+        return GitlabApp::where(function ($query): void {
             $query->where('team_id', currentTeam()->id)->orWhere('is_system_wide', true);
         })->where('is_public', false)->whereNotNull('access_token');
     }

@@ -13,7 +13,7 @@ trait McpStatusFilters
      */
     protected function scopeNotHealthyRunning(Builder $query, string $column = 'status'): Builder
     {
-        return $query->where(function (Builder $q) use ($column) {
+        return $query->where(function (Builder $q) use ($column): void {
             $q->whereNull($column)
                 ->orWhere($column, '')
                 ->orWhereRaw("LOWER({$column}) NOT LIKE ?", ['running%'])

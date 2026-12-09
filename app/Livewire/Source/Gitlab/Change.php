@@ -138,7 +138,7 @@ class Change extends Component
     {
         try {
             $gitlab_app_uuid = request()->gitlab_app_uuid;
-            $this->gitlab_app = GitlabApp::where(function ($query) {
+            $this->gitlab_app = GitlabApp::where(function ($query): void {
                 $query->where('team_id', currentTeam()->id)->orWhere('is_system_wide', true);
             })->whereUuid($gitlab_app_uuid)->firstOrFail();
 

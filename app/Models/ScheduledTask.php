@@ -61,14 +61,14 @@ class ScheduledTask extends BaseModel
     protected static function booted(): void
     {
         // A task that is enabled again starts a new failure streak, and its next failure notifies at once.
-        static::saving(function (ScheduledTask $task) {
+        static::saving(function (ScheduledTask $task): void {
             if ($task->isDirty('enabled') && $task->enabled) {
                 $task->consecutive_failures = 0;
                 $task->failing_since = null;
                 $task->disabled_reason = null;
             }
         });
-        static::saved(function (ScheduledTask $task) {
+        static::saved(function (ScheduledTask $task): void {
             if ($task->wasChanged('enabled') && $task->enabled) {
                 NotificationThrottle::release($task, TaskFailed::class);
             }

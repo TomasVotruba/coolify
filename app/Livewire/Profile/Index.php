@@ -132,7 +132,7 @@ class Index extends Component
             if (! isDev()) {
                 // Rate limit by current user's email (1 request per 2 minutes)
                 $userEmailKey = 'email-change:user:'.Auth::id();
-                if (! RateLimiter::attempt($userEmailKey, 1, function () {}, 120)) {
+                if (! RateLimiter::attempt($userEmailKey, 1, function (): void {}, 120)) {
                     $seconds = RateLimiter::availableIn($userEmailKey);
                     $this->dispatch('error', 'Too many requests. Please wait '.$seconds.' seconds before trying again.');
 
@@ -141,7 +141,7 @@ class Index extends Component
 
                 // Rate limit by new email address (3 requests per hour per email)
                 $newEmailKey = 'email-change:email:'.md5($this->new_email);
-                if (! RateLimiter::attempt($newEmailKey, 3, function () {}, 3600)) {
+                if (! RateLimiter::attempt($newEmailKey, 3, function (): void {}, 3600)) {
                     $this->dispatch('error', 'This email address has received too many verification requests. Please try again later.');
 
                     return;
@@ -149,7 +149,7 @@ class Index extends Component
 
                 // Additional rate limit by IP address (5 requests per hour)
                 $ipKey = 'email-change:ip:'.client_ip(request());
-                if (! RateLimiter::attempt($ipKey, 5, function () {}, 3600)) {
+                if (! RateLimiter::attempt($ipKey, 5, function (): void {}, 3600)) {
                     $this->dispatch('error', 'Too many requests from your IP address. Please try again later.');
 
                     return;
@@ -183,7 +183,7 @@ class Index extends Component
             if (! isDev()) {
                 // Rate limit verification attempts (5 attempts per 10 minutes)
                 $verifyKey = 'email-verify:user:'.Auth::id();
-                if (! RateLimiter::attempt($verifyKey, 5, function () {}, 600)) {
+                if (! RateLimiter::attempt($verifyKey, 5, function (): void {}, 600)) {
                     $seconds = RateLimiter::availableIn($verifyKey);
                     $minutes = ceil($seconds / 60);
                     $this->dispatch('error', 'Too many verification attempts. Please wait '.$minutes.' minutes before trying again.');
@@ -263,7 +263,7 @@ class Index extends Component
             if (! isDev()) {
                 // Rate limit by email address
                 $newEmailKey = 'email-change:email:'.md5(strtolower($pendingEmail));
-                if (! RateLimiter::attempt($newEmailKey, 3, function () {}, 3600)) {
+                if (! RateLimiter::attempt($newEmailKey, 3, function (): void {}, 3600)) {
                     $this->dispatch('error', 'This email address has received too many verification requests. Please try again later.');
 
                     return;

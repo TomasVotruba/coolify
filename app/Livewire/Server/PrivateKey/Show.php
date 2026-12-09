@@ -57,7 +57,7 @@ class Show extends Component
             return handleError($e, $this);
         }
         try {
-            DB::transaction(function () use ($ownedPrivateKey) {
+            DB::transaction(function () use ($ownedPrivateKey): void {
                 $this->server->privateKey()->associate($ownedPrivateKey);
                 $this->server->save();
                 ['uptime' => $uptime, 'error' => $error] = $this->server->validateConnection(justCheckingNewKey: true);

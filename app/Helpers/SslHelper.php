@@ -187,7 +187,7 @@ class SslHelper
                             $mountPath.'/server.pem',
                         ]);
                     })
-                    ->each(function ($storage) {
+                    ->each(function ($storage): void {
                         $storage->delete();
                     });
 

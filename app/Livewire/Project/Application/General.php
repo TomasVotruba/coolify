@@ -569,7 +569,7 @@ class General extends Component
             }
             if ($oldIsPreserveRepositoryEnabled !== $this->isPreserveRepositoryEnabled) {
                 if ($this->isPreserveRepositoryEnabled === false) {
-                    $this->application->fileStorages->each(function ($storage) {
+                    $this->application->fileStorages->each(function ($storage): void {
                         $storage->is_based_on_git = $this->isPreserveRepositoryEnabled;
                         $storage->save();
                     });

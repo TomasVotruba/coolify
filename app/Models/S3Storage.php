@@ -157,7 +157,7 @@ class S3Storage extends BaseModel
         // Note: We use the saving event instead of Attribute mutators because key/secret
         // use Laravel's 'encrypted' cast. Attribute mutators fire before casts, which
         // would cause issues with the encryption/decryption cycle.
-        static::saving(function (S3Storage $storage) {
+        static::saving(function (S3Storage $storage): void {
             if ($storage->key !== null) {
                 $storage->key = trim($storage->key);
             }
@@ -165,7 +165,7 @@ class S3Storage extends BaseModel
             $storage->secret = trim((string) $storage->secret);
         });
 
-        static::deleting(function (S3Storage $storage) {
+        static::deleting(function (S3Storage $storage): void {
             $storage->detachFromBackups();
         });
     }
@@ -589,7 +589,7 @@ class S3Storage extends BaseModel
                     $mail->view('emails.s3-connection-error', ['name' => $this->name, 'reason' => $e->getMessage(), 'url' => base_url().'/storages/'.$this->uuid]);
 
                     // Load the team with its members and their roles explicitly
-                    $team = $this->team()->with(['members' => function ($query) {
+                    $team = $this->team()->with(['members' => function ($query): void {
                         $query->withPivot('role');
                     }])->first();
 
@@ -917,7 +917,7 @@ class S3Storage extends BaseModel
         $timeout = (int) config('constants.ssh.command_timeout');
 
         SshRetryHandler::retry(
-            function () use ($server, $remoteCommand, $config, $timeout) {
+            function () use ($server, $remoteCommand, $config, $timeout): void {
                 $sshCommand = SshMultiplexingHelper::generateSshStdinCommand($server, $remoteCommand, disableMultiplexing: true, commandTimeout: $timeout);
                 $process = runSshProcess($sshCommand, $timeout, $config);
 

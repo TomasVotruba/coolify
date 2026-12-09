@@ -110,10 +110,10 @@ class Heading extends Component
         $this->authorizeService('view');
 
         try {
-            $this->service->applications->each(function ($application) {
+            $this->service->applications->each(function ($application): void {
                 $application->refresh();
             });
-            $this->service->databases->each(function ($database) {
+            $this->service->databases->each(function ($database): void {
                 $database->refresh();
             });
             if (is_null($this->service->config_hash)) {
@@ -183,7 +183,7 @@ class Heading extends Component
         try {
             $this->authorizeService('deploy');
             $activities = Activity::where('properties->type_uuid', $this->service->uuid)
-                ->where(function ($q) {
+                ->where(function ($q): void {
                     $q->where('properties->status', ProcessStatus::IN_PROGRESS->value)
                         ->orWhere('properties->status', ProcessStatus::QUEUED->value);
                 })->get();

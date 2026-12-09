@@ -396,7 +396,7 @@ class ApplicationsController extends Controller
 
             $containers
                 ->filter(fn ($container) => data_get($container, 'State') === 'running')
-                ->each(function ($container) use ($runningContainers, $server) {
+                ->each(function ($container) use ($runningContainers, $server): void {
                     $runningContainers->push([
                         'server' => $server,
                         'container' => data_get($container, 'Names'),
@@ -2146,7 +2146,7 @@ class ApplicationsController extends Controller
                     }
                 }
 
-                $dockerComposeDomains->each(function ($domain) use ($dockerComposeDomainsJson) {
+                $dockerComposeDomains->each(function ($domain) use ($dockerComposeDomainsJson): void {
                     $entry = ['domain' => data_get($domain, 'domain')];
                     $redirect = data_get($domain, 'redirect');
                     if (in_array($redirect, ['www', 'non-www', 'both'], true)) {
@@ -2408,7 +2408,7 @@ class ApplicationsController extends Controller
                     }
                 }
 
-                $dockerComposeDomains->each(function ($domain) use ($dockerComposeDomainsJson) {
+                $dockerComposeDomains->each(function ($domain) use ($dockerComposeDomainsJson): void {
                     $entry = ['domain' => data_get($domain, 'domain')];
                     $redirect = data_get($domain, 'redirect');
                     if (in_array($redirect, ['www', 'non-www', 'both'], true)) {
@@ -2646,7 +2646,7 @@ class ApplicationsController extends Controller
                     }
                 }
 
-                $dockerComposeDomains->each(function ($domain) use ($dockerComposeDomainsJson) {
+                $dockerComposeDomains->each(function ($domain) use ($dockerComposeDomainsJson): void {
                     $entry = ['domain' => data_get($domain, 'domain')];
                     $redirect = data_get($domain, 'redirect');
                     if (in_array($redirect, ['www', 'non-www', 'both'], true)) {
@@ -4393,7 +4393,7 @@ class ApplicationsController extends Controller
             $yaml = parseDockerComposeYaml($application->docker_compose_raw);
             $services = data_get($yaml, 'services', []);
             $existingDockerComposeDomains = json_decode($application->docker_compose_domains ?? '[]', true) ?? [];
-            $dockerComposeDomains->each(function ($domain) use ($services, $dockerComposeDomainsJson, $existingDockerComposeDomains) {
+            $dockerComposeDomains->each(function ($domain) use ($services, $dockerComposeDomainsJson, $existingDockerComposeDomains): void {
                 $name = data_get($domain, 'name');
                 if ($name && is_array($services) && isset($services[$name])) {
                     $entry = ['domain' => data_get($domain, 'domain')];

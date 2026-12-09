@@ -65,7 +65,7 @@ class SearchResources extends Tool
 
         if (in_array('project', $typesList, true)) {
             Project::where('team_id', $teamId)
-                ->where(function ($q) use ($like, $needle) {
+                ->where(function ($q) use ($like, $needle): void {
                     $q->whereRaw('LOWER(name) LIKE ?', [$like])
                         ->orWhere('uuid', $needle)
                         ->orWhereRaw('LOWER(COALESCE(description, \'\')) LIKE ?', [$like]);
@@ -82,7 +82,7 @@ class SearchResources extends Tool
 
         if (in_array('server', $typesList, true)) {
             $this->visibleServers($request, $teamId)
-                ->where(function ($q) use ($like, $needle) {
+                ->where(function ($q) use ($like, $needle): void {
                     $q->whereRaw('LOWER(name) LIKE ?', [$like])
                         ->orWhere('uuid', $needle)
                         ->orWhereRaw('LOWER(ip) LIKE ?', [$like]);
@@ -101,7 +101,7 @@ class SearchResources extends Tool
         if (in_array('application', $typesList, true)) {
             Application::ownedByCurrentTeamAPI($teamId)
                 ->with(['environment.project:id,uuid,name,team_id'])
-                ->where(function ($q) use ($like, $needle) {
+                ->where(function ($q) use ($like, $needle): void {
                     $q->whereRaw('LOWER(name) LIKE ?', [$like])
                         ->orWhere('uuid', $needle)
                         ->orWhereRaw('LOWER(COALESCE(fqdn, \'\')) LIKE ?', [$like])
@@ -124,7 +124,7 @@ class SearchResources extends Tool
         if (in_array('service', $typesList, true)) {
             Service::whereHas('environment.project', fn ($q) => $q->where('team_id', $teamId))
                 ->with(['environment.project:id,uuid,name,team_id'])
-                ->where(function ($q) use ($like, $needle) {
+                ->where(function ($q) use ($like, $needle): void {
                     $q->whereRaw('LOWER(name) LIKE ?', [$like])
                         ->orWhere('uuid', $needle);
                 })
@@ -152,7 +152,7 @@ class SearchResources extends Tool
                 foreach (STANDALONE_DATABASE_MODELS as $modelClass) {
                     $rows = $modelClass::query()
                         ->whereIn('environment_id', $envIds)
-                        ->where(function ($q) use ($like, $needle) {
+                        ->where(function ($q) use ($like, $needle): void {
                             $q->whereRaw('LOWER(name) LIKE ?', [$like])
                                 ->orWhere('uuid', $needle);
                         })

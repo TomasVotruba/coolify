@@ -82,7 +82,7 @@ class GiteaController extends Controller
             return invalidTokenResponse();
         }
 
-        $giteaApps = GiteaApp::where(function ($query) use ($teamId) {
+        $giteaApps = GiteaApp::where(function ($query) use ($teamId): void {
             $query->where('team_id', $teamId)
                 ->orWhere('is_system_wide', true);
         })->get();

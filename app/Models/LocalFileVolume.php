@@ -116,7 +116,7 @@ class LocalFileVolume extends BaseModel
 
     protected static function booted()
     {
-        static::created(function (LocalFileVolume $fileVolume) {
+        static::created(function (LocalFileVolume $fileVolume): void {
             if ($fileVolume->is_host_file) {
                 return;
             }

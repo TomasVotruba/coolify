@@ -107,7 +107,7 @@ class ServerTransferMigrator
         if ($failed !== []) {
             $error = count($failed).' of '.count($checks).' checks failed: '.implode(' ', array_column($failed, 'message'));
             $log[] = $this->logEntry('The transfer did not start, because '.count($failed).' check(s) failed. Fix them, then transfer again.', 'error');
-            DB::transaction(function () use ($server, $targetUrl, $startedAt, $error, $log) {
+            DB::transaction(function () use ($server, $targetUrl, $startedAt, $error, $log): void {
                 $this->writeMigration(Server::query()->lockForUpdate()->findOrFail($server->id), [
                     'status' => 'failed',
                     'phase' => 'checks',
@@ -123,7 +123,7 @@ class ServerTransferMigrator
         }
 
         $log[] = $this->logEntry('All checks passed. The transfer is queued.');
-        DB::transaction(function () use ($server, $targetUrl, $startedAt, $log) {
+        DB::transaction(function () use ($server, $targetUrl, $startedAt, $log): void {
             $locked = Server::query()->lockForUpdate()->findOrFail($server->id);
             if ($this->hasRunningMigration($locked)) {
                 throw new RuntimeException('A transfer of this server is already running.');
@@ -152,7 +152,7 @@ class ServerTransferMigrator
             default => $this->logEntry('Transfer failed: '.data_get($details, 'error', 'unknown error'), 'error'),
         };
 
-        DB::transaction(function () use ($server, $status, $details, $entry) {
+        DB::transaction(function () use ($server, $status, $details, $entry): void {
             $locked = Server::query()->lockForUpdate()->find($server->id);
             if (! $locked) {
                 return;
@@ -220,7 +220,7 @@ class ServerTransferMigrator
     {
         $entry = $this->logEntry($message, $level);
 
-        DB::transaction(function () use ($server, $entry, $fields) {
+        DB::transaction(function () use ($server, $entry, $fields): void {
             $locked = Server::query()->lockForUpdate()->find($server->id);
             if (! $locked) {
                 return;
@@ -581,7 +581,7 @@ class ServerTransferMigrator
             });
         }
 
-        DB::transaction(function () use ($archive, $managerUrl) {
+        DB::transaction(function () use ($archive, $managerUrl): void {
             $locked = Server::query()->lockForUpdate()->findOrFail($archive->id);
             $metadata = $locked->server_metadata ?? [];
             $metadata['transfer']['transfer_back'] = ['requested_at' => now()->toIso8601String(), 'from' => $managerUrl];

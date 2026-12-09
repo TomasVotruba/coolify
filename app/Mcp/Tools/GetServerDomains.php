@@ -49,11 +49,11 @@ class GetServerDomains extends Tool
         $swarmDockerIds = $server->swarmDockers()->pluck('id');
 
         $applications = Application::ownedByCurrentTeamAPI($teamId)
-            ->where(function ($query) use ($standaloneDockerIds, $swarmDockerIds) {
-                $query->where(function ($q) use ($standaloneDockerIds) {
+            ->where(function ($query) use ($standaloneDockerIds, $swarmDockerIds): void {
+                $query->where(function ($q) use ($standaloneDockerIds): void {
                     $q->where('destination_type', StandaloneDocker::class)
                         ->whereIn('destination_id', $standaloneDockerIds);
-                })->orWhere(function ($q) use ($swarmDockerIds) {
+                })->orWhere(function ($q) use ($swarmDockerIds): void {
                     $q->where('destination_type', SwarmDocker::class)
                         ->whereIn('destination_id', $swarmDockerIds);
                 });

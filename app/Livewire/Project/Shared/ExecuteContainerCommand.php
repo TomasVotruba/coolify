@@ -128,7 +128,7 @@ class ExecuteContainerCommand extends Component
                     ]);
                 }
             } elseif (data_get($this->parameters, 'service_uuid')) {
-                $this->resource->applications()->get()->each(function ($application) {
+                $this->resource->applications()->get()->each(function ($application): void {
                     if ($application->isRunning() && $this->resource->server->isTerminalEnabled()) {
                         $this->containers->push([
                             'server' => $this->resource->server,
@@ -138,7 +138,7 @@ class ExecuteContainerCommand extends Component
                         ]);
                     }
                 });
-                $this->resource->databases()->get()->each(function ($database) {
+                $this->resource->databases()->get()->each(function ($database): void {
                     if ($database->isRunning() && $this->resource->server->isTerminalEnabled()) {
                         $this->containers->push([
                             'server' => $this->resource->server,

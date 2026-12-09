@@ -80,12 +80,12 @@ class ServiceApplication extends BaseModel
 
     protected static function booted()
     {
-        static::deleting(function ($service) {
+        static::deleting(function ($service): void {
             $service->update(['fqdn' => null]);
             $service->persistentStorages()->delete();
             $service->fileStorages()->delete();
         });
-        static::saving(function ($service) {
+        static::saving(function ($service): void {
             if ($service->isDirty('status')) {
                 $service->last_online_at = now();
             }

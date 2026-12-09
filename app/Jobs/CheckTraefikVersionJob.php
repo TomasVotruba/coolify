@@ -20,11 +20,11 @@ class CheckTraefikVersionJob implements ShouldBeEncrypted, ShouldQueue
     public function handle(): void
     {
         Server::query()
-            ->where(function ($query) {
+            ->where(function ($query): void {
                 $query->whereNull('proxy')
                     ->orWhere('proxy->type', '!=', ProxyTypes::TRAEFIK->value);
             })
-            ->where(function ($query) {
+            ->where(function ($query): void {
                 $query->whereNotNull('detected_traefik_version')
                     ->orWhereNotNull('traefik_outdated_info');
             })

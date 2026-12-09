@@ -29,7 +29,7 @@ trait DeletesUserSessions
      */
     protected static function bootDeletesUserSessions()
     {
-        static::updated(function ($user) {
+        static::updated(function ($user): void {
             // Check if password was changed
             if ($user->wasChanged('password')) {
                 $user->deleteAllSessions();

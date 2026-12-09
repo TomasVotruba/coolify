@@ -748,7 +748,7 @@ class SshMultiplexingHelper
             return;
         }
 
-        $learn = function () use ($server) {
+        $learn = function () use ($server): void {
             if (self::loadPinnedHostKey($server)) {
                 return;
             }

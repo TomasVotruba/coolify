@@ -35,7 +35,7 @@ class ValidServerIp implements ValidationRule
         // Delegate hostname validation to ValidHostname
         $hostnameRule = new ValidHostname;
         $failed = false;
-        $hostnameRule->validate($attribute, $trimmed, function () use (&$failed) {
+        $hostnameRule->validate($attribute, $trimmed, function () use (&$failed): void {
             $failed = true;
         });
 

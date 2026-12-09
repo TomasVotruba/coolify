@@ -499,7 +499,7 @@ class TransferFinishChecklist
     private function dnsRecords(Collection $applications, Collection $serviceApplications): Collection
     {
         $ids = ManagedDnsRecordReference::query()
-            ->where(function ($query) use ($applications, $serviceApplications) {
+            ->where(function ($query) use ($applications, $serviceApplications): void {
                 $query->where(fn ($q) => $q->where('resource_type', (new Application)->getMorphClass())->whereIn('resource_id', $applications->pluck('id')))
                     ->orWhere(fn ($q) => $q->where('resource_type', (new ServiceApplication)->getMorphClass())->whereIn('resource_id', $serviceApplications->pluck('id')));
             })
@@ -556,7 +556,7 @@ class TransferFinishChecklist
      */
     private function save(Server $server, array $finish): void
     {
-        DB::transaction(function () use ($server, $finish) {
+        DB::transaction(function () use ($server, $finish): void {
             $locked = Server::query()->lockForUpdate()->findOrFail($server->id);
             $metadata = $locked->server_metadata ?? [];
             $metadata['transfer']['finish'] = $finish;

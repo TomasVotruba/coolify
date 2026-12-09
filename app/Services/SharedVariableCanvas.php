@@ -212,7 +212,7 @@ class SharedVariableCanvas
 
         return EnvironmentVariable::query()
             ->where('is_preview', false)
-            ->where(function ($query) use ($resources) {
+            ->where(function ($query) use ($resources): void {
                 foreach ($resources->groupBy(fn (Model $resource) => $resource->getMorphClass()) as $type => $group) {
                     $query->orWhere(fn ($query) => $query->where('resourceable_type', $type)->whereIn('resourceable_id', $group->map->getKey()->all()));
                 }

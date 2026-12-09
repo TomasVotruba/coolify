@@ -138,17 +138,17 @@ class InstanceSettings extends Model
 
     protected static function booted(): void
     {
-        static::creating(function ($settings) {
+        static::creating(function ($settings): void {
             if (blank($settings->getAttributes()['auto_update_frequency'] ?? null)) {
                 $settings->auto_update_frequency = self::randomAutoUpdateFrequency();
             }
         });
 
-        static::created(function () {
+        static::created(function (): void {
             Once::flush();
         });
 
-        static::updated(function ($settings) {
+        static::updated(function ($settings): void {
             // Clear once() cache so subsequent calls get fresh data
             Once::flush();
 

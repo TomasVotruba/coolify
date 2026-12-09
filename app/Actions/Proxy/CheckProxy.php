@@ -114,7 +114,7 @@ class CheckProxy
 
         try {
             // Build concurrent port check commands
-            $results = Process::concurrently(function ($pool) use ($server, $hostAddressesByPort, $proxyContainerName) {
+            $results = Process::concurrently(function ($pool) use ($server, $hostAddressesByPort, $proxyContainerName): void {
                 foreach ($hostAddressesByPort as $port => $hostAddresses) {
                     $commands = $this->buildPortCheckCommands($server, $port, $proxyContainerName, $hostAddresses);
                     $pool->command($commands['ssh_command'])->input($commands['input'])->timeout(10);

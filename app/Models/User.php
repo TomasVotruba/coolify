@@ -104,7 +104,7 @@ class User extends Authenticatable implements PasskeyUser, SendsEmail
     {
         parent::boot();
 
-        static::created(function (User $user) {
+        static::created(function (User $user): void {
             $team = [
                 'name' => $user->name."'s Team",
                 'personal_team' => true,
@@ -135,8 +135,8 @@ class User extends Authenticatable implements PasskeyUser, SendsEmail
             $user->teams()->attach($new_team, ['role' => 'owner']);
         });
 
-        static::deleting(function (User $user) {
-            \DB::transaction(function () use ($user) {
+        static::deleting(function (User $user): void {
+            \DB::transaction(function () use ($user): void {
                 RevokeUserTeamTokens::forUser($user);
 
                 $teams = $user->teams;
@@ -264,7 +264,7 @@ class User extends Authenticatable implements PasskeyUser, SendsEmail
     private function belongsToNonPersonalTeam(): bool
     {
         return $this->teams()
-            ->where(function ($query) {
+            ->where(function ($query): void {
                 $query->where('personal_team', false)
                     ->orWhereHas('members', fn ($members) => $members->where('users.id', '!=', $this->id));
             })

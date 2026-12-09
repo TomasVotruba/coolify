@@ -11,7 +11,7 @@ abstract class BaseModel extends Model
     {
         parent::boot();
 
-        static::creating(function (Model $model) {
+        static::creating(function (Model $model): void {
             // Generate a UUID if one isn't set
             if (! $model->uuid) {
                 $model->uuid = new_public_id();

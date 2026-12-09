@@ -86,21 +86,21 @@ class Team extends Model implements SendsDiscord, SendsEmail, SendsNtfy, SendsPu
 
     protected static function booted()
     {
-        static::created(function (Team $team) {
+        static::created(function (Team $team): void {
             $team->createDefaultNotificationSettings();
         });
 
-        static::updating(function ($team) {
+        static::updating(function ($team): void {
             if (auth()->user()?->roleInTeam($team->id) === 'member') {
                 throw new \Exception('You are not allowed to update this team.');
             }
         });
 
-        static::deleting(function (Team $team) {
+        static::deleting(function (Team $team): void {
             $team->deleteOwnedRecords();
         });
 
-        static::deleted(function (Team $team) {
+        static::deleted(function (Team $team): void {
             app(TeamAvatarStorageService::class)->deleteTeamFile($team);
         });
     }
@@ -433,8 +433,8 @@ class Team extends Model implements SendsDiscord, SendsEmail, SendsNtfy, SendsPu
     public function usesSwarm(): bool
     {
         return $this->servers()
-            ->where(function ($query) {
-                $query->whereHas('settings', function ($settings) {
+            ->where(function ($query): void {
+                $query->whereHas('settings', function ($settings): void {
                     $settings->where('is_swarm_manager', true)
                         ->orWhere('is_swarm_worker', true);
                 })->orWhereHas('swarmDockers');
@@ -460,22 +460,22 @@ class Team extends Model implements SendsDiscord, SendsEmail, SendsNtfy, SendsPu
     public function sources()
     {
         $sources = collect([]);
-        $github_apps = GithubApp::where(function ($query) {
-            $query->where(function ($q) {
+        $github_apps = GithubApp::where(function ($query): void {
+            $query->where(function ($q): void {
                 $q->where('team_id', $this->id)
                     ->orWhere('is_system_wide', true);
             })->where('is_public', false);
         })->get();
 
-        $gitlab_apps = GitlabApp::where(function ($query) {
-            $query->where(function ($q) {
+        $gitlab_apps = GitlabApp::where(function ($query): void {
+            $query->where(function ($q): void {
                 $q->where('team_id', $this->id)
                     ->orWhere('is_system_wide', true);
             })->where('is_public', false);
         })->get();
 
-        $gitea_apps = GiteaApp::where(function ($query) {
-            $query->where(function ($q) {
+        $gitea_apps = GiteaApp::where(function ($query): void {
+            $query->where(function ($q): void {
                 $q->where('team_id', $this->id)
                     ->orWhere('is_system_wide', true);
             })->where('is_public', false);

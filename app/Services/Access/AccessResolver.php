@@ -287,7 +287,7 @@ class AccessResolver
         foreach (self::RESOURCE_MODELS as $modelClass) {
             $resources = $modelClass::withoutGlobalScope(VisibleThroughAccessGrants::class)
                 ->whereIn('environment_id', array_keys($environmentProjects))
-                ->where(function (Builder $query) use ($modelClass, $server) {
+                ->where(function (Builder $query) use ($modelClass, $server): void {
                     $query->whereHasMorph('destination', [StandaloneDocker::class, SwarmDocker::class], fn (Builder $destination) => $destination->where('server_id', $server->id));
                     if ($modelClass === Application::class) {
                         $query->orWhereHas('additional_servers', fn (Builder $servers) => $servers->whereKey($server->id));

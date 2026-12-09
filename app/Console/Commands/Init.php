@@ -272,7 +272,7 @@ class Init extends Command
     private function updateUserEmails()
     {
         try {
-            User::whereRaw('email ~ \'[A-Z]\'')->get()->each(function (User $user) {
+            User::whereRaw('email ~ \'[A-Z]\'')->get()->each(function (User $user): void {
                 $user->update(['email' => $user->email]);
             });
         } catch (\Throwable $e) {

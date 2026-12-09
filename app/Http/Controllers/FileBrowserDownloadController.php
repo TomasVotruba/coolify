@@ -35,9 +35,9 @@ class FileBrowserDownloadController extends Controller
 
         $filesystem = new ContainerFilesystemService(Server::findOrFail($download['server_id']), $download['container'], $download['use_helper'] ?? false);
 
-        return response()->streamDownload(function () use ($filesystem, $download) {
+        return response()->streamDownload(function () use ($filesystem, $download): void {
             set_time_limit(0);
-            $filesystem->streamDownload($download['path'], $download['is_dir'], function (string $chunk) {
+            $filesystem->streamDownload($download['path'], $download['is_dir'], function (string $chunk): void {
                 echo $chunk;
                 if (ob_get_level() > 0) {
                     ob_flush();

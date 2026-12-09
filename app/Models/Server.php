@@ -194,12 +194,12 @@ class Server extends BaseModel
 
     protected static function booted()
     {
-        static::creating(function ($server) {
+        static::creating(function ($server): void {
             if ($server->proxy->get('unknown_host_status') === null) {
                 $server->proxy->set('unknown_host_status', 404);
             }
         });
-        static::saving(function ($server) {
+        static::saving(function ($server): void {
             $payload = [];
             if ($server->user) {
                 $payload['user'] = trim($server->user);
@@ -214,7 +214,7 @@ class Server extends BaseModel
             }
             $server->fill($payload);
         });
-        static::saved(function ($server) {
+        static::saved(function ($server): void {
             if ($server->wasChanged(['ip', 'port'])) {
                 $server->settings?->forgetSshHostKey('address_changed');
             }
@@ -225,7 +225,7 @@ class Server extends BaseModel
                 SshMultiplexingHelper::removeMuxFile($server);
             }
         });
-        static::created(function ($server) {
+        static::created(function ($server): void {
             ServerSetting::create([
                 'server_id' => $server->id,
             ]);
@@ -275,14 +275,14 @@ class Server extends BaseModel
                 'is_literal' => true,
             ]);
         });
-        static::retrieved(function ($server) {
+        static::retrieved(function ($server): void {
             if (! isset($server->proxy->redirect_enabled)) {
                 $server->proxy->redirect_enabled = true;
             }
         });
 
-        static::forceDeleting(function ($server) {
-            $server->destinations()->each(function ($destination) {
+        static::forceDeleting(function ($server): void {
+            $server->destinations()->each(function ($destination): void {
                 $destination->delete();
             });
             // Leftover active runner rows would block deleting the GitHub App.
@@ -301,11 +301,11 @@ class Server extends BaseModel
             ImageScanPolicy::query()->where('scope_type', $server->getMorphClass())->where('scope_id', $server->id)->delete();
         });
 
-        static::deleted(function (Server $server) {
+        static::deleted(function (Server $server): void {
             $server->failQueuedDeployments();
         });
 
-        static::updated(function () {
+        static::updated(function (): void {
             static::flushIdentityMap();
         });
     }
@@ -318,7 +318,7 @@ class Server extends BaseModel
         ApplicationDeploymentQueue::query()
             ->where('server_id', $this->id)
             ->where('status', ApplicationDeploymentStatus::QUEUED->value)
-            ->eachById(function (ApplicationDeploymentQueue $deployment) {
+            ->eachById(function (ApplicationDeploymentQueue $deployment): void {
                 $updated = ApplicationDeploymentQueue::query()
                     ->whereKey($deployment->id)
                     ->where('status', ApplicationDeploymentStatus::QUEUED->value)
@@ -2034,11 +2034,11 @@ $siteAddress {
         $standaloneDockerIds = StandaloneDocker::where('server_id', $this->id)->pluck('id');
         $swarmDockerIds = SwarmDocker::where('server_id', $this->id)->pluck('id');
 
-        $destinationCondition = function ($query) use ($standaloneDockerIds, $swarmDockerIds) {
-            $query->where(function ($q) use ($standaloneDockerIds) {
+        $destinationCondition = function ($query) use ($standaloneDockerIds, $swarmDockerIds): void {
+            $query->where(function ($q) use ($standaloneDockerIds): void {
                 $q->where('destination_type', StandaloneDocker::class)
                     ->whereIn('destination_id', $standaloneDockerIds);
-            })->orWhere(function ($q) use ($swarmDockerIds) {
+            })->orWhere(function ($q) use ($swarmDockerIds): void {
                 $q->where('destination_type', SwarmDocker::class)
                     ->whereIn('destination_id', $swarmDockerIds);
             });
@@ -2102,11 +2102,11 @@ $siteAddress {
         $swarmDockerIds = SwarmDocker::where('server_id', $this->id)->pluck('id');
 
         // Query all applications in a single query using polymorphic conditions
-        return Application::where(function ($query) use ($standaloneDockerIds, $swarmDockerIds) {
-            $query->where(function ($q) use ($standaloneDockerIds) {
+        return Application::where(function ($query) use ($standaloneDockerIds, $swarmDockerIds): void {
+            $query->where(function ($q) use ($standaloneDockerIds): void {
                 $q->where('destination_type', StandaloneDocker::class)
                     ->whereIn('destination_id', $standaloneDockerIds);
-            })->orWhere(function ($q) use ($swarmDockerIds) {
+            })->orWhere(function ($q) use ($swarmDockerIds): void {
                 $q->where('destination_type', SwarmDocker::class)
                     ->whereIn('destination_id', $swarmDockerIds);
             });
@@ -2510,7 +2510,7 @@ $siteAddress {
             ];
 
             // Merge into the saved row: server_metadata also holds the transfer and migration state.
-            DB::transaction(function () use ($metadata) {
+            DB::transaction(function () use ($metadata): void {
                 $locked = self::query()->lockForUpdate()->findOrFail($this->id);
                 $locked->update(['server_metadata' => array_merge($locked->server_metadata ?? [], $metadata)]);
                 $this->server_metadata = $locked->server_metadata;

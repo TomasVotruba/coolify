@@ -25,7 +25,7 @@ class CustomJobRepository extends RedisJobRepository implements CustomJobReposit
     {
         $jobs = new Collection;
 
-        $this->getRecent()->each(function ($job) use ($jobs, $status) {
+        $this->getRecent()->each(function ($job) use ($jobs, $status): void {
             if ($job->status === $status) {
                 $jobs->push($job);
             }

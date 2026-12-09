@@ -381,20 +381,20 @@ class Application extends BaseModel
 
     protected static function booted()
     {
-        static::creating(function ($application) {
+        static::creating(function ($application): void {
             $application->manual_webhook_secret_github ??= Str::random(40);
             $application->manual_webhook_secret_gitlab ??= Str::random(40);
             $application->manual_webhook_secret_bitbucket ??= Str::random(40);
             $application->manual_webhook_secret_gitea ??= Str::random(40);
             $application->compose_parsing_version = self::$parserVersion;
         });
-        static::addGlobalScope('withRelations', function ($builder) {
+        static::addGlobalScope('withRelations', function ($builder): void {
             $builder->withCount([
                 'additional_servers',
                 'additional_networks',
             ]);
         });
-        static::saving(function ($application) {
+        static::saving(function ($application): void {
             if ($application->isDirty('docker_compose_raw')) {
                 EnvironmentVariable::authorizeAddedSharedVariableReferencesIn($application, $application->getOriginal('docker_compose_raw'), $application->docker_compose_raw, 'docker_compose_raw');
             }
@@ -458,13 +458,13 @@ class Application extends BaseModel
 
                     // Remove SERVICE_FQDN_* and SERVICE_URL_* environment variables
                     $application->environment_variables()
-                        ->where(function ($q) {
+                        ->where(function ($q): void {
                             $q->where('key', 'LIKE', 'SERVICE_FQDN_%')
                                 ->orWhere('key', 'LIKE', 'SERVICE_URL_%');
                         })
                         ->delete();
                     $application->environment_variables_preview()
-                        ->where(function ($q) {
+                        ->where(function ($q): void {
                             $q->where('key', 'LIKE', 'SERVICE_FQDN_%')
                                 ->orWhere('key', 'LIKE', 'SERVICE_URL_%');
                         })
@@ -480,7 +480,7 @@ class Application extends BaseModel
                 }
             }
         });
-        static::created(function ($application) {
+        static::created(function ($application): void {
             // New applications keep build-time values out of image layers. Clones and server transfer
             // imports overwrite this row with the settings of their source application.
             ApplicationSetting::create([
@@ -503,7 +503,7 @@ class Application extends BaseModel
                 ]);
             }
         });
-        static::forceDeleting(function ($application) {
+        static::forceDeleting(function ($application): void {
             $application->update(['fqdn' => null]);
             Storage::deleteDirectory(StaticSiteArchive::storageDirectory($application));
             $application->settings()->delete();
@@ -629,7 +629,7 @@ class Application extends BaseModel
 
         return $query
             ->when($tag !== null, fn (Builder $query) => $query->whereHas('tags', fn (Builder $q) => $q->where('name', $tag)))
-            ->when($projectUuid !== null, function (Builder $query) use ($projectUuid, $teamId) {
+            ->when($projectUuid !== null, function (Builder $query) use ($projectUuid, $teamId): void {
                 $project = Project::where('team_id', $teamId)->where('uuid', $projectUuid)->first();
                 if (! $project) {
                     $query->whereRaw('1 = 0');
@@ -638,7 +638,7 @@ class Application extends BaseModel
                 }
                 $query->whereHas('environment', fn (Builder $q) => $q->where('project_id', $project->id));
             })
-            ->when($environmentUuid !== null, function (Builder $query) use ($environmentUuid, $teamId) {
+            ->when($environmentUuid !== null, function (Builder $query) use ($environmentUuid, $teamId): void {
                 $environment = Environment::ownedByCurrentTeamAPI($teamId)->where('uuid', $environmentUuid)->first();
                 if (! $environment) {
                     $query->whereRaw('1 = 0');
@@ -647,7 +647,7 @@ class Application extends BaseModel
                 }
                 $query->where('environment_id', $environment->id);
             })
-            ->when($serverUuid !== null, function (Builder $query) use ($serverUuid, $teamId) {
+            ->when($serverUuid !== null, function (Builder $query) use ($serverUuid, $teamId): void {
                 $server = Server::whereTeamId($teamId)->where('uuid', $serverUuid)->first();
                 if (! $server) {
                     $query->whereRaw('1 = 0');
@@ -656,7 +656,7 @@ class Application extends BaseModel
                 }
                 $standaloneDockerIds = $server->standaloneDockers()->pluck('id');
                 $swarmDockerIds = $server->swarmDockers()->pluck('id');
-                $query->where(function (Builder $q) use ($standaloneDockerIds, $swarmDockerIds, $server) {
+                $query->where(function (Builder $q) use ($standaloneDockerIds, $swarmDockerIds, $server): void {
                     $q->where(fn (Builder $inner) => $inner->where('destination_type', StandaloneDocker::class)->whereIn('destination_id', $standaloneDockerIds))
                         ->orWhere(fn (Builder $inner) => $inner->where('destination_type', SwarmDocker::class)->whereIn('destination_id', $swarmDockerIds))
                         ->orWhereHas('additional_servers', fn (Builder $inner) => $inner->where('servers.id', $server->id));
@@ -1730,7 +1730,7 @@ class Application extends BaseModel
                 'cancelled' => ApplicationDeploymentStatus::CANCELLED_BY_USER->value,
             ];
 
-            $deployments->where(function ($query) use ($search, $normalizedSearch, $statusAliases) {
+            $deployments->where(function ($query) use ($search, $normalizedSearch, $statusAliases): void {
                 $query
                     ->whereLike('deployment_uuid', "%{$search}%")
                     ->orWhereLike('commit', "%{$search}%")
@@ -1752,7 +1752,7 @@ class Application extends BaseModel
                     'rollback', 'rollbacks' => $query->orWhere('rollback', true),
                     'api' => $query->orWhere('is_api', true),
                     'mcp' => $query->orWhere('is_mcp', true),
-                    'manual' => $query->orWhere(function ($sourceQuery) {
+                    'manual' => $query->orWhere(function ($sourceQuery): void {
                         $sourceQuery
                             ->where('pull_request_id', '<=', 0)
                             ->where('is_webhook', false)
@@ -1776,9 +1776,9 @@ class Application extends BaseModel
             ->filter(fn (string $filter) => Str::startsWith($filter, 'source:'))
             ->map(fn (string $filter) => Str::after($filter, 'source:'));
         if ($sourceFilters->isNotEmpty()) {
-            $deployments->where(function ($query) use ($sourceFilters) {
+            $deployments->where(function ($query) use ($sourceFilters): void {
                 foreach ($sourceFilters as $source) {
-                    $query->orWhere(function ($sourceQuery) use ($source) {
+                    $query->orWhere(function ($sourceQuery) use ($source): void {
                         match ($source) {
                             'pull-request' => $sourceQuery->where('pull_request_id', '>', 0),
                             'webhook' => $sourceQuery->where('pull_request_id', '<=', 0)->where('is_webhook', true),

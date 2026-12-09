@@ -1133,7 +1133,7 @@ class DatabaseBackupJob implements ShouldBeEncrypted, ShouldQueue
         $timeout = (int) config('constants.ssh.command_timeout');
 
         SshRetryHandler::retry(
-            function () use ($server, $remoteCommand, $s3, $timeout) {
+            function () use ($server, $remoteCommand, $s3, $timeout): void {
                 $sshCommand = SshMultiplexingHelper::generateSshStdinCommand($server, $remoteCommand, disableMultiplexing: true, commandTimeout: $timeout);
                 $process = runSshProcess($sshCommand, $timeout, $s3->key."\n".$s3->secret."\n");
 

@@ -269,7 +269,7 @@ class Form extends Component
             $this->authorize('update', $this->storage);
             $this->composeEndpoint();
 
-            DB::transaction(function () {
+            DB::transaction(function (): void {
                 $this->validate();
 
                 // Sync properties to model before saving

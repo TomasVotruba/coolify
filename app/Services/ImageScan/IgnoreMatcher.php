@@ -61,9 +61,9 @@ final class IgnoreMatcher
         $ignores = ImageScanIgnore::query()
             ->active()
             ->where('team_id', $teamId)
-            ->where(function (Builder $query) use ($resource) {
+            ->where(function (Builder $query) use ($resource): void {
                 $query->whereNull('resource_type')
-                    ->orWhere(function (Builder $query) use ($resource) {
+                    ->orWhere(function (Builder $query) use ($resource): void {
                         $query->where('resource_type', $resource->getMorphClass())
                             ->where('resource_id', $resource->getKey());
                     });

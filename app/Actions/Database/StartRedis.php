@@ -57,7 +57,7 @@ class StartRedis
                         '/etc/redis/certs/server.key',
                     ]);
                 })
-                ->each(function ($storage) {
+                ->each(function ($storage): void {
                     $storage->delete();
                 });
         } else {

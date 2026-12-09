@@ -1563,7 +1563,7 @@ class ServerTransferImporter
             ->keyBy(fn (array $variable): string => ((bool) data_get($variable, 'is_preview', false) || $isPreview ? 'preview:' : 'production:').data_get($variable, 'key'));
 
         foreach ($variables as $variable) {
-            EnvironmentVariable::withoutEvents(function () use ($variable, $resource, $isPreview) {
+            EnvironmentVariable::withoutEvents(function () use ($variable, $resource, $isPreview): void {
                 $uuid = filled(data_get($variable, 'uuid')) ? (string) data_get($variable, 'uuid') : new_public_id();
                 if (EnvironmentVariable::where('uuid', $uuid)->exists()) {
                     $uuid = new_public_id();
@@ -1669,7 +1669,7 @@ class ServerTransferImporter
     private function importFileStorages(array $storages, object $resource): void
     {
         foreach ($storages as $storage) {
-            LocalFileVolume::withoutEvents(function () use ($storage, $resource) {
+            LocalFileVolume::withoutEvents(function () use ($storage, $resource): void {
                 $isHostFile = (bool) data_get($storage, 'is_host_file', false);
                 $fsPath = data_get($storage, 'fs_path');
                 if (! is_string($fsPath)) {
@@ -2406,8 +2406,8 @@ class ServerTransferImporter
                         ]);
                     }
                 }
-                ApplicationPreview::withoutEvents(function () use ($conflicts) {
-                    $conflicts->each(function (ApplicationPreview $conflict) {
+                ApplicationPreview::withoutEvents(function () use ($conflicts): void {
+                    $conflicts->each(function (ApplicationPreview $conflict): void {
                         $conflict->fqdn = null;
                         $conflict->saveQuietly();
                     });

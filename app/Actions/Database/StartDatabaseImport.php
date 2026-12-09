@@ -421,7 +421,7 @@ class StartDatabaseImport
         $timeout = (int) config('constants.ssh.command_timeout');
 
         SshRetryHandler::retry(
-            function () use ($server, $remoteCommand, $storage, $timeout) {
+            function () use ($server, $remoteCommand, $storage, $timeout): void {
                 $sshCommand = SshMultiplexingHelper::generateSshStdinCommand($server, $remoteCommand, disableMultiplexing: true, commandTimeout: $timeout);
                 $process = runSshProcess($sshCommand, $timeout, $storage->key."\n".$storage->secret."\n");
 

@@ -323,7 +323,7 @@ class All extends Component
     {
         $hideValues = ! $this->canViewEnvironmentValues();
 
-        $envs->each(function ($env) use ($hideValues) {
+        $envs->each(function ($env) use ($hideValues): void {
             if ($env->is_shown_once || $hideValues) {
                 $env->value = null;
                 $env->real_value = null;
@@ -860,7 +860,7 @@ class All extends Component
             $query->take($limit);
         }
 
-        $variables = $query->get()->each(function (EnvironmentVariable $environmentVariable) {
+        $variables = $query->get()->each(function (EnvironmentVariable $environmentVariable): void {
             // Prevent accidental real_value / is_shared accessor work during Livewire hydration.
             $environmentVariable->setAppends([]);
         });

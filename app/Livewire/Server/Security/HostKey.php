@@ -38,7 +38,7 @@ class HostKey extends Component
      */
     public function trustPendingKey(string $pendingKeyHash, ?string $password): bool|string|Event
     {
-        return $this->changeHostKey($password, 'trusted', function (ServerSetting $settings) use ($pendingKeyHash) {
+        return $this->changeHostKey($password, 'trusted', function (ServerSetting $settings) use ($pendingKeyHash): void {
             if (blank($settings->ssh_host_key_pending)) {
                 throw new \RuntimeException('There is no new host key to trust.');
             }
@@ -87,7 +87,7 @@ class HostKey extends Component
         }
         $enforced = $mode === 'enforce';
 
-        return $this->changeHostKey(null, $enforced ? 'check_enforced' : 'check_not_enforced', function (ServerSetting $settings) use ($enforced) {
+        return $this->changeHostKey(null, $enforced ? 'check_enforced' : 'check_not_enforced', function (ServerSetting $settings) use ($enforced): void {
             if ($settings->is_ssh_host_key_check_disabled) {
                 throw new \RuntimeException('The host key check is disabled for this server. Reload the page and enable the check first.');
             }

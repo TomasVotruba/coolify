@@ -58,7 +58,7 @@ class GithubRunnerExecutions extends Component
     {
         $githubAppId = $this->server->githubRunnerConfig()->value('github_app_id');
 
-        return GithubRunnerExecution::query()->where(function (Builder $query) use ($githubAppId) {
+        return GithubRunnerExecution::query()->where(function (Builder $query) use ($githubAppId): void {
             $query->where('server_id', $this->server->id);
             if ($githubAppId) {
                 $query->orWhere(fn (Builder $queued) => $queued

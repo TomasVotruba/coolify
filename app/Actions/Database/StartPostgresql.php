@@ -60,7 +60,7 @@ class StartPostgresql
                         '/var/lib/postgresql/certs/server.key',
                     ]);
                 })
-                ->each(function ($storage) {
+                ->each(function ($storage): void {
                     $storage->delete();
                 });
         } else {

@@ -91,7 +91,7 @@ class GithubApp extends BaseModel
 
     protected static function booted(): void
     {
-        static::deleting(function (GithubApp $github_app) {
+        static::deleting(function (GithubApp $github_app): void {
             $applications_count = $github_app->applications()->count();
             if ($applications_count > 0) {
                 throw new \Exception('You cannot delete this GitHub App because it is in use by '.$applications_count.' application(s). Delete them first.');
@@ -125,7 +125,7 @@ class GithubApp extends BaseModel
 
     public static function ownedByCurrentTeam()
     {
-        return GithubApp::where(function ($query) {
+        return GithubApp::where(function ($query): void {
             $query->where('team_id', currentTeam()->id)
                 ->orWhere('is_system_wide', true);
         });

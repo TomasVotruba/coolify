@@ -551,7 +551,7 @@ class ImageRescanJob implements ShouldBeEncrypted, ShouldBeUnique, ShouldQueue
             ->select(['resource_type', 'resource_id'])
             ->distinct()
             ->get()
-            ->each(function (ImageScan $group) use ($server, $running, $runningRefs) {
+            ->each(function (ImageScan $group) use ($server, $running, $runningRefs): void {
                 $scans = ImageScan::query()
                     ->where('server_id', $server->id)
                     ->where('resource_type', $group->resource_type)

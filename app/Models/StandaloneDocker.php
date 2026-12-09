@@ -36,7 +36,7 @@ class StandaloneDocker extends BaseModel
     protected static function boot()
     {
         parent::boot();
-        static::created(function ($newStandaloneDocker) {
+        static::created(function ($newStandaloneDocker): void {
             if (app()->runningUnitTests()) {
                 return;
             }

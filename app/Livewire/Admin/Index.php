@@ -45,7 +45,7 @@ class Index extends Component
     {
         $this->authorizeAdminAccess();
         if ($this->search !== '') {
-            $this->foundUsers = User::where(function ($query) {
+            $this->foundUsers = User::where(function ($query): void {
                 $query->where('name', 'like', "%{$this->search}%")
                     ->orWhere('email', 'like', "%{$this->search}%");
             })->get();

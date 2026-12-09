@@ -138,7 +138,7 @@ class Change extends Component
     {
         try {
             $gitea_app_uuid = request()->gitea_app_uuid;
-            $this->gitea_app = GiteaApp::where(function ($query) {
+            $this->gitea_app = GiteaApp::where(function ($query): void {
                 $query->where('team_id', currentTeam()->id)->orWhere('is_system_wide', true);
             })->whereUuid($gitea_app_uuid)->firstOrFail();
 

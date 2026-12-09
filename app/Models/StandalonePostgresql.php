@@ -105,7 +105,7 @@ class StandalonePostgresql extends BaseModel
 
     protected static function booted()
     {
-        static::created(function ($database) {
+        static::created(function ($database): void {
             // This is really stupid and it took me 1h to figure out why the image was not loading properly. This is exactly the reason why we need to use the action pattern because Model events and Accessors are a fragile mess!
             $image = (string) ($database->getAttributes()['image'] ?? '');
             $majorVersion = 0;
@@ -128,13 +128,13 @@ class StandalonePostgresql extends BaseModel
                 'resource_type' => $database->getMorphClass(),
             ]);
         });
-        static::forceDeleting(function ($database) {
+        static::forceDeleting(function ($database): void {
             $database->persistentStorages()->delete();
             $database->scheduledBackups()->delete();
             $database->environment_variables()->delete();
             $database->tags()->detach();
         });
-        static::saving(function ($database) {
+        static::saving(function ($database): void {
             if ($database->isDirty('status')) {
                 $database->last_online_at = now();
             }

@@ -73,7 +73,7 @@ class SubscriptionInvoiceFailedJob implements ShouldBeEncrypted, ShouldQueue
                 'stripeCustomerPortal' => $session->url,
             ]);
             $mail->subject('Your last payment was failed for Coolify Cloud.');
-            $this->team->members()->each(function ($member) use ($mail) {
+            $this->team->members()->each(function ($member) use ($mail): void {
                 if ($member->isAdmin()) {
                     send_user_an_email($mail, $member->email);
                 }

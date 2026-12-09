@@ -33,7 +33,7 @@ trait TracksDeliveryFailures
 
     public static function bootTracksDeliveryFailures(): void
     {
-        static::saving(function (self $settings) {
+        static::saving(function (self $settings): void {
             if ($settings->exists && array_diff(array_keys($settings->getDirty()), ['failure_count']) !== []) {
                 $settings->failure_count = 0;
             }

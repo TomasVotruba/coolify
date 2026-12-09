@@ -55,7 +55,7 @@ class RunScheduledJobsManually extends Command
         $query = ScheduledDatabaseBackup::where('enabled', true);
 
         if ($frequency) {
-            $query->where(function ($q) use ($frequency) {
+            $query->where(function ($q) use ($frequency): void {
                 // Handle human-readable frequency strings
                 if (in_array($frequency, ['daily', 'hourly', 'weekly', 'monthly', 'yearly', 'every_minute'])) {
                     $q->where('frequency', $frequency);
@@ -146,7 +146,7 @@ class RunScheduledJobsManually extends Command
         $query = ScheduledTask::where('enabled', true);
 
         if ($frequency) {
-            $query->where(function ($q) use ($frequency) {
+            $query->where(function ($q) use ($frequency): void {
                 // Handle human-readable frequency strings
                 if (in_array($frequency, ['daily', 'hourly', 'weekly', 'monthly', 'yearly', 'every_minute'])) {
                     $q->where('frequency', $frequency);

@@ -583,10 +583,10 @@ class PushServerUpdateJob implements ShouldBeEncrypted, ShouldQueue, Silenced
 
     private function scopeDestination($query, Collection $standaloneDockerIds, Collection $swarmDockerIds): void
     {
-        $query->where(function ($query) use ($standaloneDockerIds) {
+        $query->where(function ($query) use ($standaloneDockerIds): void {
             $query->where('destination_type', StandaloneDocker::class)
                 ->whereIn('destination_id', $standaloneDockerIds);
-        })->orWhere(function ($query) use ($swarmDockerIds) {
+        })->orWhere(function ($query) use ($swarmDockerIds): void {
             $query->where('destination_type', SwarmDocker::class)
                 ->whereIn('destination_id', $swarmDockerIds);
         });
@@ -929,7 +929,7 @@ class PushServerUpdateJob implements ShouldBeEncrypted, ShouldQueue, Silenced
             return;
         }
 
-        $notFoundDatabaseUuids->each(function ($databaseUuid) {
+        $notFoundDatabaseUuids->each(function ($databaseUuid): void {
             $database = $this->databasesByUuid->get($databaseUuid);
             if ($database) {
                 if (! str($database->status)->startsWith('exited')) {
@@ -970,7 +970,7 @@ class PushServerUpdateJob implements ShouldBeEncrypted, ShouldQueue, Silenced
 
     private function updateAdditionalServersStatus()
     {
-        $this->allApplicationsWithAdditionalServers->each(function ($application) {
+        $this->allApplicationsWithAdditionalServers->each(function ($application): void {
             ComplexStatusCheck::run($application);
         });
     }

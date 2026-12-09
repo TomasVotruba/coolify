@@ -63,7 +63,7 @@ class Project extends BaseModel
 
     protected static function booted()
     {
-        static::created(function ($project) {
+        static::created(function ($project): void {
             ProjectSetting::create([
                 'project_id' => $project->id,
             ]);
@@ -73,7 +73,7 @@ class Project extends BaseModel
                 'uuid' => new_public_id(),
             ]);
         });
-        static::deleting(function ($project) {
+        static::deleting(function ($project): void {
             foreach ($project->environments()->get() as $environment) {
                 $environment->delete();
             }

@@ -14,7 +14,7 @@ trait ClearsGlobalSearchCache
 {
     protected static function bootClearsGlobalSearchCache()
     {
-        static::saving(function ($model) {
+        static::saving(function ($model): void {
             try {
                 // Only clear cache if searchable fields are being changed
                 if ($model->hasSearchableChanges()) {
@@ -28,7 +28,7 @@ trait ClearsGlobalSearchCache
             }
         });
 
-        static::created(function ($model) {
+        static::created(function ($model): void {
             try {
                 // Always clear cache when model is created
                 $teamId = $model->getTeamIdForCache();
@@ -40,7 +40,7 @@ trait ClearsGlobalSearchCache
             }
         });
 
-        static::deleted(function ($model) {
+        static::deleted(function ($model): void {
             try {
                 // Always clear cache when model is deleted
                 $teamId = $model->getTeamIdForCache();

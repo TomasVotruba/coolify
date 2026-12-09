@@ -122,7 +122,7 @@ class ServerMetricsController extends Controller
         $this->authorize('view', $server);
 
         [$minutes, $to] = $this->metricsWindow($request, $server, [
-            'types' => ['bail', 'sometimes', 'string', function (string $attribute, mixed $value, \Closure $fail) {
+            'types' => ['bail', 'sometimes', 'string', function (string $attribute, mixed $value, \Closure $fail): void {
                 $unknown = array_diff(explode(',', (string) $value), array_keys(Server::SERVER_METRIC_TYPES));
                 if ($unknown !== []) {
                     $fail('Unknown metric types: '.implode(', ', $unknown).'. Use cpu, memory, disk, network, or load.');

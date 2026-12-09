@@ -61,7 +61,7 @@ class PlanEnvironmentConfigJob implements ShouldBeEncrypted, ShouldQueue
         }
 
         // The read can take long. Publish one plan of the link at a time, and only when no newer push came in meanwhile.
-        Cache::lock("project-config:plan:{$link->id}", 120)->block(60, function () use ($link, $file, $revisions, $links, $heldDeployments) {
+        Cache::lock("project-config:plan:{$link->id}", 120)->block(60, function () use ($link, $file, $revisions, $links, $heldDeployments): void {
             $link->refresh();
             if ($this->replacedByNewerPush($link)) {
                 return;

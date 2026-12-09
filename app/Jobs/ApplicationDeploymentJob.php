@@ -2657,7 +2657,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
         }
         $ports = $this->application->main_port();
         $coolify_envs = $this->generate_coolify_env_variables();
-        $coolify_envs->each(function ($item, $key) use ($envs) {
+        $coolify_envs->each(function ($item, $key) use ($envs): void {
             $envs->push($key.'='.escapeComposeEnvFileValue($item));
         });
         if ($this->pull_request_id === 0) {
@@ -4981,7 +4981,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
 
         // Add COOLIFY_* environment variables to Nixpacks build context
         $coolify_envs = $this->generate_coolify_env_variables(forBuildTime: true);
-        $coolify_envs->each(function ($value, $key) {
+        $coolify_envs->each(function ($value, $key): void {
             // Only add environment variables with non-null and non-empty values
             if (! is_null($value) && $value !== '') {
                 $this->env_nixpacks_args->push('--env '.escapeShellValue("{$key}={$value}"));
@@ -5577,7 +5577,7 @@ COPY ./nginx.conf /etc/nginx/conf.d/default.conf");
         }
 
         $coolify_envs = $this->generate_coolify_env_variables(forBuildTime: true);
-        $coolify_envs->each(function ($value, $key) {
+        $coolify_envs->each(function ($value, $key): void {
             if (! is_null($value) && $value !== '') {
                 $this->env_args->put($key, $value);
             }
@@ -6195,7 +6195,7 @@ COPY ./nginx.conf /etc/nginx/conf.d/default.conf");
         if (! $this->dockerSecretsSupported) {
             // Traditional build args approach - generate COOLIFY_ variables locally
             $coolify_envs = $this->generate_coolify_env_variables(forBuildTime: true);
-            $coolify_envs->each(function ($value, $key) {
+            $coolify_envs->each(function ($value, $key): void {
                 $key = $this->validatedBuildtimeEnvironmentVariableKey((string) $key, 'the Coolify build environment');
                 $this->build_args->push('--build-arg '.escapeshellarg($key));
             });
@@ -6573,12 +6573,12 @@ COPY ./nginx.conf /etc/nginx/conf.d/default.conf");
                 $timeout = $stopImmediately ? 0 : null;
                 if ($this->application->settings->is_consistent_container_name_enabled) {
                     $containers = getCurrentApplicationContainerStatus($this->server, $this->application, $this->pull_request_id);
-                    $this->containerNamesToRemove($containers)->each(function (string $containerName) use ($timeout) {
+                    $this->containerNamesToRemove($containers)->each(function (string $containerName) use ($timeout): void {
                         $this->graceful_shutdown_container($containerName, timeout: $timeout);
                     });
                 } else {
                     $containers = getCurrentApplicationContainerStatus($this->server, $this->application, $this->pull_request_id);
-                    $this->oldGeneratedContainerNames($containers)->each(function (string $containerName) use ($timeout) {
+                    $this->oldGeneratedContainerNames($containers)->each(function (string $containerName) use ($timeout): void {
                         $this->graceful_shutdown_container($containerName, timeout: $timeout);
                     });
                 }

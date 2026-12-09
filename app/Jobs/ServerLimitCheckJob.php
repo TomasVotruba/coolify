@@ -37,12 +37,12 @@ class ServerLimitCheckJob implements ShouldBeEncrypted, ShouldQueue
             if ($number_of_servers_to_disable > 0) {
                 $servers = $servers->sortbyDesc('created_at');
                 $servers_to_disable = $servers->take($number_of_servers_to_disable);
-                $servers_to_disable->each(function ($server) {
+                $servers_to_disable->each(function ($server): void {
                     $server->forceDisableServer();
                     $this->team->notify(new ForceDisabled($server));
                 });
             } elseif ($number_of_servers_to_disable <= 0) {
-                $servers->each(function ($server) {
+                $servers->each(function ($server): void {
                     if ($server->isForceDisabled()) {
                         $server->forceEnableServer();
                         $this->team->notify(new ForceEnabled($server));

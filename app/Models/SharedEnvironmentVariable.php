@@ -54,7 +54,7 @@ class SharedEnvironmentVariable extends Model
     protected static function booted(): void
     {
         // A lock is permanent: no UI, API, or MCP path can unlock a variable and show its value again.
-        static::saving(function (SharedEnvironmentVariable $sharedVariable) {
+        static::saving(function (SharedEnvironmentVariable $sharedVariable): void {
             if ($sharedVariable->exists && $sharedVariable->getOriginal('is_shown_once')) {
                 $sharedVariable->is_shown_once = true;
             }

@@ -154,7 +154,7 @@ class Create extends Component
         $service->name = "$oneClickServiceName-".$service->uuid;
         $service->save();
         if ($oneClickDotEnvs?->count() > 0) {
-            $oneClickDotEnvs->each(function ($value) use ($service) {
+            $oneClickDotEnvs->each(function ($value) use ($service): void {
                 $key = str()->before($value, '=');
                 $value = str(str()->after($value, '='));
                 if ($value) {

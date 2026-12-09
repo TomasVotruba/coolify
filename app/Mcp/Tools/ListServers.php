@@ -47,7 +47,7 @@ class ListServers extends Tool
 
         $query = $this->visibleServers($request, $teamId)
             ->with('settings:id,server_id,is_reachable,is_usable')
-            ->when($reachableFilter !== null, function ($query) use ($reachableFilter) {
+            ->when($reachableFilter !== null, function ($query) use ($reachableFilter): void {
                 $query->whereHas('settings', fn ($q) => $q->where('is_reachable', $reachableFilter));
             });
 

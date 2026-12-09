@@ -67,7 +67,7 @@ class CleanupUnverifiedUsers extends Command
             ->whereDoesntHave('teams', fn (Builder $query) => $query->whereKey(0))
             ->whereDoesntHave('teams.subscription')
             ->whereDoesntHave('teams.servers')
-            ->whereDoesntHave('teams', function (Builder $query) {
+            ->whereDoesntHave('teams', function (Builder $query): void {
                 $query->whereHas('projects.applications')
                     ->orWhereHas('projects.postgresqls')
                     ->orWhereHas('projects.redis')

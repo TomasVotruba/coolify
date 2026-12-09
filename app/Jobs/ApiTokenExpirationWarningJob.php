@@ -32,7 +32,7 @@ class ApiTokenExpirationWarningJob implements ShouldBeEncrypted, ShouldQueue, Si
             ->where('expires_at', '<=', now()->addDays(self::WARNING_DAYS))
             ->whereNull('api_token_expiration_warning_sent_at')
             ->where('tokenable_type', User::class)
-            ->chunkById(100, function ($tokens) {
+            ->chunkById(100, function ($tokens): void {
                 foreach ($tokens as $token) {
                     if (! $token->team_id || ! $this->isDue($token)) {
                         continue;

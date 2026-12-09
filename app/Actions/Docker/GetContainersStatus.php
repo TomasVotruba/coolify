@@ -504,7 +504,7 @@ class GetContainersStatus implements ShouldBeUnique
                 // Wrap all database updates in a transaction to ensure consistency
                 $restartLimitReached = false;
 
-                DB::transaction(function () use ($application, $maxRestartCount, $containerStatuses, &$restartLimitReached) {
+                DB::transaction(function () use ($application, $maxRestartCount, $containerStatuses, &$restartLimitReached): void {
                     $previousRestartCount = $application->restart_count ?? 0;
                     $restartState = (new RestartCountTracker)->evaluate(
                         previousRestartCount: $previousRestartCount,

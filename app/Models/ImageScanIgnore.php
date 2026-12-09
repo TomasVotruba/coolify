@@ -59,7 +59,7 @@ class ImageScanIgnore extends BaseModel
 
     public function scopeActive(Builder $query): Builder
     {
-        return $query->where(function (Builder $query) {
+        return $query->where(function (Builder $query): void {
             $query->whereNull('expires_at')->orWhere('expires_at', '>', now());
         });
     }

@@ -798,7 +798,7 @@ class DatabasesController extends Controller
                 ]);
                 // InfluxDB applies these values only on the first start.
                 if ($database->started_at) {
-                    $validator->after(function ($validator) use ($request) {
+                    $validator->after(function ($validator) use ($request): void {
                         foreach (['influxdb_admin_user', 'influxdb_admin_password', 'influxdb_admin_token', 'influxdb_org', 'influxdb_bucket'] as $field) {
                             if ($request->has($field)) {
                                 $validator->errors()->add($field, 'This value can only be changed before the first start.');

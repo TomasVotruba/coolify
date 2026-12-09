@@ -215,11 +215,11 @@ class StartService
     private function contentFileStorages(Service $service): Collection
     {
         return LocalFileVolume::query()
-            ->where(function ($query) use ($service) {
+            ->where(function ($query) use ($service): void {
                 $query->where('resource_type', (new ServiceApplication)->getMorphClass())
                     ->whereIn('resource_id', $service->applications()->select('id'));
             })
-            ->orWhere(function ($query) use ($service) {
+            ->orWhere(function ($query) use ($service): void {
                 $query->where('resource_type', (new ServiceDatabase)->getMorphClass())
                     ->whereIn('resource_id', $service->databases()->select('id'));
             })

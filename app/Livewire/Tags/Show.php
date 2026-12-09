@@ -141,18 +141,18 @@ class Show extends Component
     public function redeployAll()
     {
         try {
-            $this->applications->each(function ($resource) {
+            $this->applications->each(function ($resource): void {
                 $this->authorize('deploy', $resource);
             });
-            $this->services->each(function ($resource) {
+            $this->services->each(function ($resource): void {
                 $this->authorize('deploy', $resource);
             });
             $message = collect([]);
-            $this->applications->each(function ($resource) use ($message) {
+            $this->applications->each(function ($resource) use ($message): void {
                 $deploy = new DeployController;
                 $message->push($deploy->deploy_resource($resource));
             });
-            $this->services->each(function ($resource) use ($message) {
+            $this->services->each(function ($resource) use ($message): void {
                 $deploy = new DeployController;
                 $message->push($deploy->deploy_resource($resource));
             });

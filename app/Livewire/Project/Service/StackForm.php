@@ -190,7 +190,7 @@ class StackForm extends Component
             validateDockerComposeForInjection($this->service->docker_compose_raw);
 
             // Use transaction to ensure atomicity - if parse or the Compose check fails, save is rolled back
-            DB::transaction(function () use ($isComposeChanged) {
+            DB::transaction(function () use ($isComposeChanged): void {
                 $this->service->save();
                 if (auth()->user()->can('manageEnvironment', $this->service)) {
                     $lockedKeys = $this->lockedFieldKeys();

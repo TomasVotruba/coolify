@@ -416,7 +416,7 @@ class SettingsEmail extends Component
             $executed = RateLimiter::attempt(
                 'test-email:'.$this->team->id,
                 $perMinute = 0,
-                function () {
+                function (): void {
                     $this->team?->notifyNow(new Test(
                         $this->testEmailAddress,
                         usesNotificationSender: $this->testUsesNotificationSender,

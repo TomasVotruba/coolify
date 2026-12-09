@@ -16,7 +16,7 @@ class Links extends Component
     public function __construct(public Service $service, public bool $fullWidth = false, public bool $compact = false)
     {
         $this->links = collect([]);
-        $service->applications()->get()->map(function ($application) {
+        $service->applications()->get()->map(function ($application): void {
             if ($application->hasLegacyServiceSpecificRouting() || (ServiceEndpoints::for($application) !== [] && $application->serviceEndpoints() !== [] && $application->domain_endpoints === null)) {
                 $links = generateServiceSpecificFqdns($application);
                 $links = $links->map(function ($link) {
@@ -26,13 +26,13 @@ class Links extends Component
             } else {
                 if ($application->fqdn) {
                     $fqdns = collect(str($application->fqdn)->explode(','));
-                    $fqdns->map(function ($fqdn) {
+                    $fqdns->map(function ($fqdn): void {
                         $this->links->push(getFqdnWithoutPort($fqdn));
                     });
                 }
                 if ($application->ports) {
                     $portsCollection = collect(str($application->ports)->explode(','));
-                    $portsCollection->map(function ($port) {
+                    $portsCollection->map(function ($port): void {
                         if (str($port)->contains(':')) {
                             $hostPort = str($port)->before(':');
                         } else {

@@ -175,16 +175,16 @@ class ScheduledTaskJob implements ShouldBeEncrypted, ShouldQueue
                 } elseif (! $namesExactly) {
                     $containers = oneContainerPerComposeService($containers);
                 }
-                $containers->each(function ($container) {
+                $containers->each(function ($container): void {
                     $this->containers[] = str_replace('/', '', $container['Names']);
                 });
             } elseif ($this->resource->type() === 'service') {
-                $this->resource->applications()->get()->each(function ($application) {
+                $this->resource->applications()->get()->each(function ($application): void {
                     if (str(data_get($application, 'status'))->contains('running')) {
                         $this->containers[] = data_get($application, 'name').'-'.data_get($this->resource, 'uuid');
                     }
                 });
-                $this->resource->databases()->get()->each(function ($database) {
+                $this->resource->databases()->get()->each(function ($database): void {
                     if (str(data_get($database, 'status'))->contains('running')) {
                         $this->containers[] = data_get($database, 'name').'-'.data_get($this->resource, 'uuid');
                     }

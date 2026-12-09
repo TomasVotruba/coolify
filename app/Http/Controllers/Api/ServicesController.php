@@ -201,7 +201,7 @@ class ServicesController extends Controller
             return ['errors' => $errors];
         }
 
-        collect($urlsArray)->each(function ($item) use ($service, $teamId, $forceDomainOverride, &$errors, &$conflicts) {
+        collect($urlsArray)->each(function ($item) use ($service, $teamId, $forceDomainOverride, &$errors, &$conflicts): void {
             $name = data_get($item, 'name');
             $containerUrls = data_get($item, 'url');
 
@@ -794,7 +794,7 @@ class ServicesController extends Controller
                 $service->redact_all_env_values_in_logs = $request->boolean('redact_all_env_values_in_logs');
             }
             try {
-                DB::transaction(function () use ($service, $request, $teamId) {
+                DB::transaction(function () use ($service, $request, $teamId): void {
                     $service->save();
                     $service->parse(isNew: true);
                     $service->ensureDockerComposeAccepted();
@@ -1349,7 +1349,7 @@ class ServicesController extends Controller
         $previousDnsHostnames = $this->serviceApplicationDnsHostnames($service);
         $isComposeChanged = $service->isDirty('docker_compose_raw');
         try {
-            DB::transaction(function () use ($service, $isComposeChanged) {
+            DB::transaction(function () use ($service, $isComposeChanged): void {
                 $service->save();
                 $service->parse();
                 if ($isComposeChanged) {

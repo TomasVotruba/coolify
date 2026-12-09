@@ -63,7 +63,7 @@ class ListGithubBranches extends Tool
 
         $githubApp = GithubApp::query()
             ->where('uuid', $appUuid)
-            ->where(function ($q) use ($teamId) {
+            ->where(function ($q) use ($teamId): void {
                 $q->where('team_id', $teamId)->orWhere('is_system_wide', true);
             })
             ->first();

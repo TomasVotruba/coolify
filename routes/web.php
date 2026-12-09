@@ -168,7 +168,7 @@ Route::get('/realtime', [Controller::class, 'realtime_test'])->middleware('auth'
 Route::get('/verify', [Controller::class, 'verify'])->middleware('auth')->name('verify.email');
 Route::get('/email/verify/{id}/{hash}', [Controller::class, 'email_verify'])->middleware(['auth'])->name('verify.verify');
 // The invitation link acts for the invited user, so the state of a logged-in user must not redirect it.
-Route::withoutMiddleware([CheckForcePasswordReset::class, DecideWhatToDoWithUser::class, RequireTeamTwoFactor::class])->group(function () {
+Route::withoutMiddleware([CheckForcePasswordReset::class, DecideWhatToDoWithUser::class, RequireTeamTwoFactor::class])->group(function (): void {
     Route::get('/auth/link', [Controller::class, 'link'])->name('auth.link');
     Route::post('/auth/link', [Controller::class, 'acceptLink'])->middleware('throttle:magic-link')->name('auth.link.accept');
 });
@@ -185,7 +185,7 @@ if (app()->environment(['local', 'testing'])) {
         throw new RuntimeException('Testing Laravel exception page');
     })->name('dev.exception-preview');
 
-    Route::get('/__error/{code}', function (string $code) {
+    Route::get('/__error/{code}', function (string $code): void {
         $allowed = ['400', '401', '402', '403', '404', '419', '429', '500', '503'];
         abort_unless(in_array($code, $allowed, true), 404);
 
@@ -205,8 +205,8 @@ if (app()->environment(['local', 'testing'])) {
     })->where('code', '[0-9]{3}')->name('dev.error-preview');
 }
 
-Route::middleware(['auth', 'verified'])->group(function () {
-    Route::middleware(['throttle:force-password-reset'])->group(function () {
+Route::middleware(['auth', 'verified'])->group(function (): void {
+    Route::middleware(['throttle:force-password-reset'])->group(function (): void {
         Route::get('/force-password-reset', ForcePasswordReset::class)->name('auth.force-password-reset');
     });
     Route::get('/two-factor-required', TwoFactorRequired::class)->name('two-factor.required');
@@ -236,7 +236,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
             301,
         ));
     }
-    Route::middleware('access.team-wide')->group(function () {
+    Route::middleware('access.team-wide')->group(function (): void {
         Route::get('/dashboard/canvas', DashboardCanvas::class)->name('dashboard.canvas');
         Route::get('/analytics', Analytics::class)->name('analytics');
         Route::get('/deployments', DeploymentsIndex::class)->name('deployments.index');
@@ -248,7 +248,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/canvas/tags', TagsCanvas::class)->name('tags.canvas');
     });
     // The canvas calls these API controllers with the browser session (no API token).
-    Route::prefix('canvas/api')->middleware([UseSessionTeamApiToken::class, 'api.token.team', 'api.sensitive'])->group(function () {
+    Route::prefix('canvas/api')->middleware([UseSessionTeamApiToken::class, 'api.token.team', 'api.sensitive'])->group(function (): void {
         Route::get('/projects', [ProjectController::class, 'projects'])->middleware(['api.ability:read']);
         Route::post('/projects', [ProjectController::class, 'create_project'])->middleware(['api.ability:write']);
         Route::get('/projects/canvas', [ProjectCanvasController::class, 'index'])->middleware(['api.ability:read']);
@@ -308,7 +308,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/admin', AdminIndex::class)->name('admin.index');
     Route::get('/onboarding', BoardingIndex::class)->name('onboarding');
 
-    Route::middleware('access.team-wide')->group(function () {
+    Route::middleware('access.team-wide')->group(function (): void {
         Route::get('/subscription', SubscriptionShow::class)->name('subscription.show');
         Route::get('/subscription/new', SubscriptionIndex::class)->name('subscription.index');
 
@@ -332,11 +332,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->middleware('password.confirm')
         ->name('profile.passkeys.confirm');
 
-    Route::prefix('tags')->middleware('access.team-wide')->group(function () {
+    Route::prefix('tags')->middleware('access.team-wide')->group(function (): void {
         Route::get('/{tagName?}', TagsShow::class)->name('tags.show');
     });
 
-    Route::prefix('notifications')->middleware('access.team-wide')->group(function () {
+    Route::prefix('notifications')->middleware('access.team-wide')->group(function (): void {
         Route::get('/email', NotificationEmail::class)->name('notifications.email');
         Route::get('/telegram', NotificationTelegram::class)->name('notifications.telegram');
         Route::get('/discord', NotificationDiscord::class)->name('notifications.discord');
@@ -346,13 +346,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/ntfy', NotificationNtfy::class)->name('notifications.ntfy');
     });
 
-    Route::prefix('storages')->middleware('access.team-wide')->group(function () {
+    Route::prefix('storages')->middleware('access.team-wide')->group(function (): void {
         Route::get('/', StorageIndex::class)->name('storage.index');
         Route::get('/{storage_uuid}', StorageShow::class)->name('storage.show');
         Route::get('/{storage_uuid}/danger', StorageShow::class)->name('storage.danger');
         Route::get('/{storage_uuid}/resources', StorageShow::class)->name('storage.resources');
     });
-    Route::prefix('shared-variables')->group(function () {
+    Route::prefix('shared-variables')->group(function (): void {
         Route::get('/', SharedVariablesIndex::class)->name('shared-variables.index')->middleware('access.team-wide');
         Route::get('/team', TeamSharedVariablesIndex::class)->name('shared-variables.team.index')->middleware('access.team-wide');
         Route::get('/team/canvas', SharedVariablesCanvas::class)->name('shared-variables.team.canvas')->middleware('access.team-wide');
@@ -367,7 +367,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/server/{server_uuid}/canvas', SharedVariablesCanvas::class)->name('shared-variables.server.canvas')->middleware('access.team-wide');
     });
 
-    Route::prefix('team')->group(function () {
+    Route::prefix('team')->group(function (): void {
         Route::get('/', TeamIndex::class)->name('team.index')->middleware('access.team-wide');
         Route::get('/{team_id}/avatar', TeamAvatarController::class)->whereNumber('team_id')->name('team.avatar');
         Route::get('/members', TeamMemberIndex::class)->name('team.member.index')->middleware('access.team-wide');
@@ -426,7 +426,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         return response()->json(['active' => true]);
     })->name('terminal.session.check')->withoutMiddleware([CheckForcePasswordReset::class, DecideWhatToDoWithUser::class, RequireTeamTwoFactor::class, EnsureTeamWideAccess::class]);
 
-    Route::prefix('invitations')->group(function () {
+    Route::prefix('invitations')->group(function (): void {
         Route::get('/{uuid}', [Controller::class, 'showInvitation'])->name('team.invitation.show');
         Route::post('/{uuid}', [Controller::class, 'acceptInvitation'])->name('team.invitation.accept');
     });
@@ -435,12 +435,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/projects/canvas', ProjectsCanvas::class)->name('project.canvas.index');
     Route::get('/project/{project_uuid}/icon', ProjectIconController::class)->name('project.icon');
     Route::get('/files/download/{token}', FileBrowserDownloadController::class)->name('project.files.download')->middleware('can.access.terminal');
-    Route::prefix('project/{project_uuid}')->group(function () {
+    Route::prefix('project/{project_uuid}')->group(function (): void {
         Route::get('/', ProjectShow::class)->name('project.show');
         Route::get('/canvas', ProjectCanvas::class)->name('project.canvas');
         Route::get('/edit', ProjectEdit::class)->name('project.edit')->middleware('can.update.resource');
     });
-    Route::prefix('project/{project_uuid}/environment/{environment_uuid}')->group(function () {
+    Route::prefix('project/{project_uuid}/environment/{environment_uuid}')->group(function (): void {
         Route::get('/', ResourceIndex::class)->name('project.resource.index');
         Route::get('/clone', ProjectCloneMe::class)->name('project.clone-me')->middleware('can.create.resources');
         Route::get('/new', ResourceCreate::class)->name('project.resource.create')->middleware('can.create.resources');
@@ -448,7 +448,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/configuration', EnvironmentConfiguration::class)->name('project.environment.configuration');
         Route::get('/canvas', EnvironmentCanvas::class)->name('project.environment.canvas');
     });
-    Route::prefix('project/{project_uuid}/environment/{environment_uuid}/application/{application_uuid}')->group(function () {
+    Route::prefix('project/{project_uuid}/environment/{environment_uuid}/application/{application_uuid}')->group(function (): void {
         Route::get('/', ApplicationConfiguration::class)->name('project.application.configuration');
         Route::get('/domains', ApplicationConfiguration::class)->name('project.application.domains');
         Route::get('/maintenance', ApplicationConfiguration::class)->name('project.application.maintenance');
@@ -488,7 +488,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Tasks open in a modal on the list page; keep old links (e.g. notifications) working.
         Route::get('/tasks/{task_uuid}', fn () => redirect()->route('project.application.scheduled-tasks.show', get_route_parameters()))->name('project.application.scheduled-tasks');
     });
-    Route::prefix('project/{project_uuid}/environment/{environment_uuid}/database/{database_uuid}')->group(function () {
+    Route::prefix('project/{project_uuid}/environment/{environment_uuid}/database/{database_uuid}')->group(function (): void {
         Route::get('/', DatabaseConfiguration::class)->name('project.database.configuration');
         Route::get('/environment-variables', DatabaseConfiguration::class)->name('project.database.environment-variables');
         Route::get('/servers', DatabaseConfiguration::class)->name('project.database.servers');
@@ -515,7 +515,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
             'schedule' => $request->route('backup_uuid'),
         ]))->whereIn('section', ['executions', 'danger', 's3', 'retention']);
     });
-    Route::prefix('project/{project_uuid}/environment/{environment_uuid}/service/{service_uuid}')->group(function () {
+    Route::prefix('project/{project_uuid}/environment/{environment_uuid}/service/{service_uuid}')->group(function (): void {
         Route::get('/', ServiceConfiguration::class)->name('project.service.configuration');
         Route::get('/domains', ServiceConfiguration::class)->name('project.service.domains');
         Route::get('/maintenance', ServiceConfiguration::class)->name('project.service.maintenance');
@@ -556,7 +556,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/tasks/{task_uuid}', fn () => redirect()->route('project.service.scheduled-tasks.show', get_route_parameters()))->name('project.service.scheduled-tasks');
     });
 
-    Route::middleware('access.team-wide')->group(function () {
+    Route::middleware('access.team-wide')->group(function (): void {
         Route::get('/servers', ServerIndex::class)->name('server.index');
         Route::get('/servers/canvas', ServerCanvas::class)->name('server.canvas.index');
         Route::get('/registries', ServerDockerRegistries::class)->name('registries.index');
@@ -564,7 +564,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/servers/new/{type}/{token_uuid}', ServerCreatePage::class)->name('server.create.token')->middleware('can:create,'.Server::class)->whereIn('type', ['hetzner', 'vultr', 'digital-ocean', 'hostinger']);
         Route::get('/servers/new/{type}', ServerCreatePage::class)->name('server.create.type')->middleware('can:create,'.Server::class)->whereIn('type', ['hetzner', 'vultr', 'digital-ocean', 'hostinger', 'manual']);
 
-        Route::prefix('server/{server_uuid}')->group(function () {
+        Route::prefix('server/{server_uuid}')->group(function (): void {
             Route::get('/', ServerShow::class)->name('server.show');
             Route::get('/canvas', ServerCanvas::class)->name('server.canvas');
             Route::get('/advanced', ServerAdvanced::class)->name('server.advanced');
@@ -622,7 +622,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/security/api-tokens', ApiTokens::class)->name('security.api-tokens');
 });
 
-Route::middleware(['auth'])->group(function () {
+Route::middleware(['auth'])->group(function (): void {
     Route::get('/select-team', SelectTeam::class)->name('team.select');
 });
 
@@ -637,7 +637,7 @@ Route::post('/terminal/session/end', function (Request $request, TerminalSession
     return response()->noContent();
 })->name('terminal.session.end')->withoutMiddleware(VerifyCsrfToken::class);
 
-Route::middleware(['auth', 'access.team-wide'])->group(function () {
+Route::middleware(['auth', 'access.team-wide'])->group(function (): void {
     Route::get('/sources', function () {
         $sources = currentTeam()->sources();
 
@@ -653,7 +653,7 @@ Route::middleware(['auth', 'access.team-wide'])->group(function () {
     Route::get('/source/gitea/{gitea_app_uuid}', GiteaChange::class)->name('source.gitea.show');
 });
 
-Route::middleware(['auth'])->group(function () {
+Route::middleware(['auth'])->group(function (): void {
     Route::post('/upload/backup/{databaseUuid}', [UploadController::class, 'upload'])->name('upload.backup');
     Route::post('/upload/static-archive', [UploadController::class, 'uploadStaticArchive'])->name('upload.static-archive');
     Route::get('/download/backup/{executionId}', function () {

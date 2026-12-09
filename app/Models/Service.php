@@ -115,13 +115,13 @@ class Service extends BaseModel
 
     protected static function booted()
     {
-        static::creating(function ($service) {
+        static::creating(function ($service): void {
             if (blank($service->name)) {
                 $service->name = 'service-'.new_public_id();
             }
             $service->compose_parsing_version = self::$parserVersion;
         });
-        static::saving(function ($service) {
+        static::saving(function ($service): void {
             if ($service->isDirty('docker_compose_raw')) {
                 EnvironmentVariable::authorizeAddedSharedVariableReferencesIn($service, $service->getOriginal('docker_compose_raw'), $service->docker_compose_raw, 'docker_compose_raw');
             }
@@ -247,7 +247,7 @@ class Service extends BaseModel
         $name = $filters['name'] ?? null;
 
         return $query
-            ->when($projectUuid !== null, function (Builder $query) use ($projectUuid, $teamId) {
+            ->when($projectUuid !== null, function (Builder $query) use ($projectUuid, $teamId): void {
                 $project = Project::where('team_id', $teamId)->where('uuid', $projectUuid)->first();
                 if (! $project) {
                     $query->whereRaw('1 = 0');
@@ -256,7 +256,7 @@ class Service extends BaseModel
                 }
                 $query->whereHas('environment', fn (Builder $q) => $q->where('project_id', $project->id));
             })
-            ->when($environmentUuid !== null, function (Builder $query) use ($environmentUuid, $teamId) {
+            ->when($environmentUuid !== null, function (Builder $query) use ($environmentUuid, $teamId): void {
                 $environment = Environment::ownedByCurrentTeamAPI($teamId)->where('uuid', $environmentUuid)->first();
                 if (! $environment) {
                     $query->whereRaw('1 = 0');
@@ -265,7 +265,7 @@ class Service extends BaseModel
                 }
                 $query->where('environment_id', $environment->id);
             })
-            ->when($serverUuid !== null, function (Builder $query) use ($serverUuid, $teamId) {
+            ->when($serverUuid !== null, function (Builder $query) use ($serverUuid, $teamId): void {
                 $server = Server::whereTeamId($teamId)->where('uuid', $serverUuid)->first();
                 if (! $server) {
                     $query->whereRaw('1 = 0');
@@ -274,7 +274,7 @@ class Service extends BaseModel
                 }
                 $standaloneDockerIds = $server->standaloneDockers()->pluck('id');
                 $swarmDockerIds = $server->swarmDockers()->pluck('id');
-                $query->where(function (Builder $q) use ($server, $standaloneDockerIds, $swarmDockerIds) {
+                $query->where(function (Builder $q) use ($server, $standaloneDockerIds, $swarmDockerIds): void {
                     $q->where('server_id', $server->id)
                         ->orWhere(fn (Builder $inner) => $inner->where('destination_type', StandaloneDocker::class)->whereIn('destination_id', $standaloneDockerIds))
                         ->orWhere(fn (Builder $inner) => $inner->where('destination_type', SwarmDocker::class)->whereIn('destination_id', $swarmDockerIds));

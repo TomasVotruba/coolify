@@ -230,7 +230,7 @@ class GithubRunners extends Component
                 $config->update(['is_enabled' => false]);
                 auditLog('ui.server.github_runners.disabled', $this->auditContext());
                 $config->executions()->where('status', GithubRunnerStatus::Idle)->get()
-                    ->each(function (GithubRunnerExecution $execution) {
+                    ->each(function (GithubRunnerExecution $execution): void {
                         $execution->finish(GithubRunnerStatus::Cancelled, 'Runners were disabled on this server.');
                         CleanupGithubRunnerJob::dispatch($execution->id);
                     });

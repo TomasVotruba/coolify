@@ -50,7 +50,7 @@ class Environment extends BaseModel
 
     protected static function booted()
     {
-        static::deleting(function ($environment) {
+        static::deleting(function ($environment): void {
             $shared_variables = $environment->environment_variables();
             foreach ($shared_variables as $shared_variable) {
                 $shared_variable->delete();

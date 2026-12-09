@@ -71,7 +71,7 @@ class ComposeIncludeFlattener
         $files = [$composeFile => true];
         $contents = [];
         $envFiles = [];
-        $queue = function (string $file, string $directory) use (&$queued, &$files, &$pending) {
+        $queue = function (string $file, string $directory) use (&$queued, &$files, &$pending): void {
             $key = "{$file}|{$directory}";
             if (isset($queued[$key])) {
                 return;

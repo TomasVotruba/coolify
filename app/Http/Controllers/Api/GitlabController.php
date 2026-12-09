@@ -103,7 +103,7 @@ class GitlabController extends Controller
             return invalidTokenResponse();
         }
 
-        $gitlabApps = GitlabApp::where(function ($query) use ($teamId) {
+        $gitlabApps = GitlabApp::where(function ($query) use ($teamId): void {
             $query->where('team_id', $teamId)
                 ->orWhere('is_system_wide', true);
         })->get();

@@ -229,7 +229,7 @@ class ListResources extends Tool
 
         if (is_string($tagName)) {
             $morphClass = (new $modelClass)->getMorphClass();
-            $query->whereExists(function (QueryBuilder $sub) use ($table, $morphClass, $tagName) {
+            $query->whereExists(function (QueryBuilder $sub) use ($table, $morphClass, $tagName): void {
                 $sub->select(DB::raw(1))
                     ->from('taggables')
                     ->join('tags', 'tags.id', '=', 'taggables.tag_id')

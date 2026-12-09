@@ -23,11 +23,11 @@ class StopService
         try {
             // Cancel any in-progress deployment activities so status doesn't stay stuck at "starting"
             Activity::where('properties->type_uuid', $service->uuid)
-                ->where(function ($q) {
+                ->where(function ($q): void {
                     $q->where('properties->status', ProcessStatus::IN_PROGRESS->value)
                         ->orWhere('properties->status', ProcessStatus::QUEUED->value);
                 })
-                ->each(function ($activity) {
+                ->each(function ($activity): void {
                     $activity->properties = $activity->properties->put('status', ProcessStatus::CANCELLED->value);
                     $activity->save();
                 });

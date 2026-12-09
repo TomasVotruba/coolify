@@ -244,7 +244,7 @@ class RunRemoteProcess
         $this->activity->description = $this->encodeOutput($type, $output);
         if ($this->isAfterLastThrottle()) {
             // Let's write to database.
-            DB::transaction(function () {
+            DB::transaction(function (): void {
                 $this->activity->save();
                 $this->last_write_at = $this->current_time;
             });

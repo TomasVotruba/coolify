@@ -220,7 +220,7 @@ class ServerTransferClaimer
             }
         }
 
-        DB::transaction(function () use ($server) {
+        DB::transaction(function () use ($server): void {
             $locked = Server::query()->lockForUpdate()->findOrFail($server->id);
             $metadata = $locked->server_metadata ?? [];
             unset($metadata['transfer']['parked_dns_record_ids']);
@@ -333,7 +333,7 @@ class ServerTransferClaimer
             ]);
         }
 
-        DB::transaction(function () use ($server, $markerClaimId, $instanceUrl) {
+        DB::transaction(function () use ($server, $markerClaimId, $instanceUrl): void {
             $locked = Server::query()->lockForUpdate()->findOrFail($server->id);
             $metadata = $locked->server_metadata ?? [];
             $metadata['transfer']['owner_marker_conflict'] = $markerClaimId === null ? null : [

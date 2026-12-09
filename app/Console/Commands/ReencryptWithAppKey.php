@@ -136,7 +136,7 @@ class ReencryptWithAppKey extends Command
         $model->newQueryWithoutScopes()->toBase()
             ->select([$keyName, $column])
             ->whereNotNull($column)
-            ->chunkById(500, function ($rows) use ($model, $keyName, $column, $dryRun, &$changed, &$failed) {
+            ->chunkById(500, function ($rows) use ($model, $keyName, $column, $dryRun, &$changed, &$failed): void {
                 foreach ($rows as $row) {
                     $payload = $row->{$column};
                     if (! $this->usesOldKey($payload)) {
@@ -172,7 +172,7 @@ class ReencryptWithAppKey extends Command
     private function regenerateSentinelTokens(bool $dryRun): int
     {
         $count = 0;
-        ServerSetting::query()->with('server')->chunkById(100, function (Collection $settings) use ($dryRun, &$count) {
+        ServerSetting::query()->with('server')->chunkById(100, function (Collection $settings) use ($dryRun, &$count): void {
             foreach ($settings as $setting) {
                 try {
                     $token = $setting->sentinel_token;

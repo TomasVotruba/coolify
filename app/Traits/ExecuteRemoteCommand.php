@@ -75,7 +75,7 @@ trait ExecuteRemoteCommand
             throw new \RuntimeException('Server is not set or is not an instance of Server model');
         }
         $this->registerRemoteSecretsForLogs();
-        $commandsText->each(function ($single_command) {
+        $commandsText->each(function ($single_command): void {
             $command = data_get($single_command, 'command') ?? $single_command[0] ?? null;
             if ($command === null) {
                 throw new \RuntimeException('Command is not set');
@@ -214,7 +214,7 @@ trait ExecuteRemoteCommand
                 $handleOutput('err', $stderr);
             }
         };
-        $process = Process::timeout(config('constants.ssh.command_timeout'))->idleTimeout(3600)->input($input)->start($remote_command, function (string $type, string $output) use ($handleOutput, $releaseHeldStderr, &$heldStderr) {
+        $process = Process::timeout(config('constants.ssh.command_timeout'))->idleTimeout(3600)->input($input)->start($remote_command, function (string $type, string $output) use ($handleOutput, $releaseHeldStderr, &$heldStderr): void {
             if ($type === 'err') {
                 $output = SshMultiplexingHelper::filterHostKeyChangedWarning($heldStderr, $output);
                 if ($output === '') {

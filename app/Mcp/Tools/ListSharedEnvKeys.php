@@ -71,7 +71,7 @@ class ListSharedEnvKeys extends Tool
                     if ($project) {
                         $environment = Environment::where('project_id', $project->id)
                             ->with('project:id,uuid,team_id')
-                            ->where(function ($q) use ($uuid) {
+                            ->where(function ($q) use ($uuid): void {
                                 $q->where('uuid', $uuid)->orWhere('name', $uuid);
                             })
                             ->first();

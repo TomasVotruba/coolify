@@ -98,7 +98,7 @@ class StandaloneDragonfly extends BaseModel
 
     protected static function booted()
     {
-        static::created(function ($database) {
+        static::created(function ($database): void {
             LocalPersistentVolume::create([
                 'name' => 'dragonfly-data-'.$database->uuid,
                 'mount_path' => '/data',
@@ -107,13 +107,13 @@ class StandaloneDragonfly extends BaseModel
                 'resource_type' => $database->getMorphClass(),
             ]);
         });
-        static::forceDeleting(function ($database) {
+        static::forceDeleting(function ($database): void {
             $database->persistentStorages()->delete();
             $database->scheduledBackups()->delete();
             $database->environment_variables()->delete();
             $database->tags()->detach();
         });
-        static::saving(function ($database) {
+        static::saving(function ($database): void {
             if ($database->isDirty('status')) {
                 $database->last_online_at = now();
             }

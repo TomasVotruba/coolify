@@ -130,8 +130,8 @@ class StandaloneDatabaseList
             ->join('environments', "{$table}.environment_id", '=', 'environments.id')
             ->join('projects', 'environments.project_id', '=', 'projects.id')
             ->whereIn("{$table}.environment_id", $environmentIds)
-            ->when(is_array($destinationFilter), function (Builder $query) use ($table, $destinationFilter) {
-                $query->where(function (Builder $outer) use ($table, $destinationFilter) {
+            ->when(is_array($destinationFilter), function (Builder $query) use ($table, $destinationFilter): void {
+                $query->where(function (Builder $outer) use ($table, $destinationFilter): void {
                     $hasPredicate = false;
                     foreach ($destinationFilter as $destinationType => $ids) {
                         if ($ids === []) {

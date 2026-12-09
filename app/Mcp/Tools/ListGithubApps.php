@@ -35,7 +35,7 @@ class ListGithubApps extends Tool
         $args = $this->paginationArgs($request);
 
         $query = GithubApp::query()
-            ->where(function ($q) use ($teamId) {
+            ->where(function ($q) use ($teamId): void {
                 $q->where('team_id', $teamId)->orWhere('is_system_wide', true);
             })
             ->orderBy('name');

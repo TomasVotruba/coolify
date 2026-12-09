@@ -284,10 +284,10 @@ class Logs extends Component
             } elseif (data_get($this->parameters, 'service_uuid')) {
                 $this->type = 'service';
                 $this->resource = Service::ownedByCurrentTeam()->where('uuid', $this->parameters['service_uuid'])->firstOrFail();
-                $this->resource->applications()->get()->each(function ($application) {
+                $this->resource->applications()->get()->each(function ($application): void {
                     $this->containers->push(data_get($application, 'name').'-'.data_get($this->resource, 'uuid'));
                 });
-                $this->resource->databases()->get()->each(function ($database) {
+                $this->resource->databases()->get()->each(function ($database): void {
                     $this->containers->push(data_get($database, 'name').'-'.data_get($this->resource, 'uuid'));
                 });
                 if ($this->resource->server->isFunctional()) {

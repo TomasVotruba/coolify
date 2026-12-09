@@ -65,7 +65,7 @@ class GiteaApp extends BaseModel
 
     protected static function booted(): void
     {
-        static::deleting(function (GiteaApp $giteaApp) {
+        static::deleting(function (GiteaApp $giteaApp): void {
             if ($giteaApp->applications()->count() > 0) {
                 throw new \RuntimeException('This source is being used by an application. Please delete all applications first.');
             }
@@ -74,7 +74,7 @@ class GiteaApp extends BaseModel
 
     public static function ownedByCurrentTeam()
     {
-        return GiteaApp::where(function ($query) {
+        return GiteaApp::where(function ($query): void {
             $query->where('team_id', currentTeam()->id)
                 ->orWhere('is_system_wide', true);
         });
@@ -82,7 +82,7 @@ class GiteaApp extends BaseModel
 
     public static function private()
     {
-        return GiteaApp::where(function ($query) {
+        return GiteaApp::where(function ($query): void {
             $query->where('team_id', currentTeam()->id)->orWhere('is_system_wide', true);
         })->where('is_public', false)->whereNotNull('access_token');
     }

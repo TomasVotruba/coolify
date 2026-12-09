@@ -82,7 +82,7 @@ class Upgrade extends Component
                 return;
             }
             $this->updateInProgress = true;
-            dispatch(function () {
+            dispatch(function (): void {
                 try {
                     UpdateCoolify::run(manual_update: true);
                 } catch (\Throwable $e) {

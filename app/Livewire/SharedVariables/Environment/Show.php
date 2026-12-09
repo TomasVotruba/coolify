@@ -110,7 +110,7 @@ class Show extends Component
     {
         $changesMade = false;
 
-        DB::transaction(function () use ($variables, &$changesMade) {
+        DB::transaction(function () use ($variables, &$changesMade): void {
             // Delete removed variables
             $deletedCount = $this->deleteRemovedVariables($variables);
             if ($deletedCount > 0) {

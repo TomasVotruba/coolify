@@ -52,7 +52,7 @@ class ListUnhealthyResources extends Tool
         // --- Servers (small set; filter via settings) ---
         $unhealthyServers = $this->visibleServers($request, $teamId)
             ->with('settings:id,server_id,is_reachable,is_usable')
-            ->whereHas('settings', function ($q) {
+            ->whereHas('settings', function ($q): void {
                 $q->where('is_reachable', false)->orWhere('is_usable', false);
             })
             ->orderBy('name')

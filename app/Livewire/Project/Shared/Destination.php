@@ -210,7 +210,7 @@ class Destination extends Component
             if (! $this->resource->additional_networks()->wherePivot('server_id', $server->id)->whereKey($network->id)->exists()) {
                 abort(404);
             }
-            $this->resource->getConnection()->transaction(function () use ($network, $server) {
+            $this->resource->getConnection()->transaction(function () use ($network, $server): void {
                 $mainDestination = $this->resource->destination;
                 $this->resource->update([
                     'destination_id' => $network->id,

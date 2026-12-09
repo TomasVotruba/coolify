@@ -55,7 +55,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/health', [OtherController::class, 'healthcheck']);
 Route::group([
     'prefix' => 'v1',
-], function () {
+], function (): void {
     Route::get('/health', [OtherController::class, 'healthcheck']);
 });
 
@@ -65,7 +65,7 @@ Route::post('/feedback', [OtherController::class, 'feedback'])
 Route::group([
     'middleware' => ['api.ip.allowed', 'auth:sanctum', 'api.token.team', 'api.ability:write'],
     'prefix' => 'v1',
-], function () {
+], function (): void {
     Route::get('/disable', [OtherController::class, 'post_required']);
     Route::post('/disable', [OtherController::class, 'disable_api']);
     Route::post('/mcp/enable', [OtherController::class, 'enable_mcp']);
@@ -74,7 +74,7 @@ Route::group([
 Route::group([
     'middleware' => ['auth:sanctum', 'api.token.team', ApiAllowed::class, 'api.sensitive'],
     'prefix' => 'v1',
-], function () {
+], function (): void {
 
     Route::get('/version', [OtherController::class, 'version'])->middleware(['api.ability:read']);
     Route::get('/audit-events', [AuditEventsController::class, 'index'])->middleware(['api.ability:read']);
@@ -303,7 +303,7 @@ Route::group([
     Route::patch('/applications/{uuid}', [ApplicationsController::class, 'update_by_uuid'])->middleware(['api.ability:write']);
     Route::delete('/applications/{uuid}', [ApplicationsController::class, 'delete_by_uuid'])->middleware(['api.ability:delete']);
 
-    Route::whereIn('resource_type', ['applications', 'services', 'databases'])->group(function () {
+    Route::whereIn('resource_type', ['applications', 'services', 'databases'])->group(function (): void {
         Route::get('/{resource_type}/{uuid}/secret-manager', [SecretManagerController::class, 'show'])->middleware(['api.ability:read']);
         Route::patch('/{resource_type}/{uuid}/secret-manager', [SecretManagerController::class, 'update'])->middleware(['api.ability:write']);
         Route::delete('/{resource_type}/{uuid}/secret-manager', [SecretManagerController::class, 'destroy'])->middleware(['api.ability:delete']);
@@ -542,7 +542,7 @@ Route::group([
 
 Route::group([
     'prefix' => 'v1',
-], function () {
+], function (): void {
     Route::post('/sentinel/push', [SentinelController::class, 'push']);
 });
 

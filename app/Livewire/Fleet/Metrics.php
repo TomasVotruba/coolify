@@ -406,7 +406,7 @@ class Metrics extends Component
                 ->whereRelation($teamPath, 'team_id', $teamId)
                 ->with($teamPath)
                 ->get()
-                ->each(function ($resource) use (&$found) {
+                ->each(function ($resource) use (&$found): void {
                     $found[$resource->uuid] = $resource;
                 });
         }

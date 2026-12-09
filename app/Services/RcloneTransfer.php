@@ -132,7 +132,7 @@ class RcloneTransfer
         $config = $this->storage->rcloneConfig();
 
         SshRetryHandler::retry(
-            function () use ($remoteCommand, $timeout, $config) {
+            function () use ($remoteCommand, $timeout, $config): void {
                 $sshCommand = SshMultiplexingHelper::generateSshStdinCommand($this->server, $remoteCommand, disableMultiplexing: true, commandTimeout: $timeout);
                 $process = runSshProcess($sshCommand, $timeout, $config);
 
