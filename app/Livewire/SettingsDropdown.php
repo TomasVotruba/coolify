@@ -25,7 +25,7 @@ class SettingsDropdown extends Component
         return app(ChangelogService::class)->getEntriesForUser($user);
     }
 
-    public function getCurrentVersionProperty()
+    public function getCurrentVersionProperty(): string
     {
         return 'v'.config('constants.coolify.version');
     }

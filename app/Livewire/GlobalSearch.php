@@ -102,7 +102,7 @@ class GlobalSearch extends Component
         $this->searchResults = [];
     }
 
-    public static function getCacheKey($teamId)
+    public static function getCacheKey($teamId): string
     {
         return 'global_search_items_'.$teamId;
     }
