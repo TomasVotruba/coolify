@@ -1129,7 +1129,7 @@ class AdminDeleteUser extends Command
         }
 
         // Handle Ctrl+C (SIGINT)
-        pcntl_signal(SIGINT, function () {
+        pcntl_signal(SIGINT, function (): never {
             $this->newLine();
             $this->warn('═══════════════════════════════════════');
             $this->warn('⚠️  PROCESS INTERRUPTED (Ctrl+C)');
@@ -1141,7 +1141,7 @@ class AdminDeleteUser extends Command
         });
 
         // Handle SIGTERM
-        pcntl_signal(SIGTERM, function () {
+        pcntl_signal(SIGTERM, function (): never {
             $this->newLine();
             $this->warn('═══════════════════════════════════════');
             $this->warn('⚠️  PROCESS TERMINATED (SIGTERM)');

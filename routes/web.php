@@ -181,7 +181,7 @@ if (app()->environment(['local', 'testing'])) {
     Route::get('/__livewire-request-failure', LivewireRequestFailurePreview::class)
         ->name('dev.livewire-request-failure-preview');
 
-    Route::get('/__exception', function () {
+    Route::get('/__exception', function (): never {
         throw new RuntimeException('Testing Laravel exception page');
     })->name('dev.exception-preview');
 
