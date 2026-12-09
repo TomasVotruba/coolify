@@ -29,7 +29,7 @@ class DrainHorizonNode extends Command
 
                 return self::SUCCESS;
             }
-            $this->table(['Kind', 'Resource', 'Running'], array_map(fn (array $item) => [$item['kind'], $item['resource'], $item['old_id']], $items));
+            $this->table(['Kind', 'Resource', 'Running'], array_map(fn (array $item): array => [$item['kind'], $item['resource'], $item['old_id']], $items));
 
             return self::SUCCESS;
         }
@@ -45,11 +45,11 @@ class DrainHorizonNode extends Command
         if ($items === []) {
             $this->info('No running work on this node.');
         } else {
-            $this->table(['Kind', 'Resource', 'Old', 'New', 'Problem'], array_map(fn (array $item) => [$item['kind'], $item['resource'], $item['old_id'], $item['new_id'] ?? '-', $item['failure'] ?? ''], $items));
+            $this->table(['Kind', 'Resource', 'Old', 'New', 'Problem'], array_map(fn (array $item): array => [$item['kind'], $item['resource'], $item['old_id'], $item['new_id'] ?? '-', $item['failure'] ?? ''], $items));
         }
         $this->info('This node stays paused until you run `php artisan horizon:continue` or restart Horizon.');
 
-        $notMoved = array_filter($items, fn (array $item) => $item['new_id'] === null);
+        $notMoved = array_filter($items, fn (array $item): bool => $item['new_id'] === null);
 
         return $notMoved === [] ? self::SUCCESS : self::FAILURE;
     }

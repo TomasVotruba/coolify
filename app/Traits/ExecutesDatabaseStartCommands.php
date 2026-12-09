@@ -46,7 +46,7 @@ trait ExecutesDatabaseStartCommands
      */
     private function hasEnvironmentVariable(Collection $environmentVariables, string $key): bool
     {
-        return $environmentVariables->contains(fn ($variable) => str($variable)->before('=')->value() === $key);
+        return $environmentVariables->contains(fn ($variable): bool => str($variable)->before('=')->value() === $key);
     }
 
     /**

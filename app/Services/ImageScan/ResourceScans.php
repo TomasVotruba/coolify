@@ -54,7 +54,7 @@ final class ResourceScans
             'service' => Service::query()->where('uuid', $uuid)->first(),
             'database' => collect(STANDALONE_DATABASE_MODELS)
                 ->map(fn (string $class) => $class::query()->where('uuid', $uuid)->first())
-                ->first(fn ($database) => $database !== null),
+                ->first(fn ($database): bool => $database !== null),
             default => null,
         };
 

@@ -58,7 +58,7 @@ class DeploymentsIndicator extends Component
     public function isOnlyCurrentApplicationDeploying(): bool
     {
         return $this->currentApplicationUuid !== null
-            && $this->deployments->every(fn ($deployment) => $deployment->application?->uuid === $this->currentApplicationUuid);
+            && $this->deployments->every(fn ($deployment): bool => $deployment->application?->uuid === $this->currentApplicationUuid);
     }
 
     public function render()

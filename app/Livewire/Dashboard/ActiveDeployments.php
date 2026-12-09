@@ -86,7 +86,7 @@ class ActiveDeployments extends Component
             ->joinLateral($newestPerApplication, 'application_deployment_queues')
             ->orderByDesc('application_deployment_queues.id')
             ->limit(5)
-            ->get(array_map(fn (string $column) => "application_deployment_queues.{$column}", self::COLUMNS));
+            ->get(array_map(fn (string $column): string => "application_deployment_queues.{$column}", self::COLUMNS));
     }
 
     private function deploymentsQuery(): Builder

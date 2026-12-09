@@ -43,7 +43,7 @@ class ListProjects extends Tool
             ->skip($args['offset'])
             ->take($args['per_page'])
             ->get()
-            ->map(fn ($p) => [
+            ->map(fn ($p): array => [
                 'uuid' => $p->uuid,
                 'name' => $p->name,
                 'description' => $p->description,

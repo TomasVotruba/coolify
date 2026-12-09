@@ -31,7 +31,7 @@ class SyncStripeSubscriptions
 
         // Find DB subscriptions not in the valid set
         $staleSubscriptions = $subscriptions->filter(
-            fn (Subscription $sub) => ! in_array($sub->stripe_subscription_id, $validStripeIds)
+            fn (Subscription $sub): bool => ! in_array($sub->stripe_subscription_id, $validStripeIds)
         );
         $staleSubscriptionCount = $staleSubscriptions->count();
 

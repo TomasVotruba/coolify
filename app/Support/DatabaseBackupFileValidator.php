@@ -148,8 +148,8 @@ class DatabaseBackupFileValidator
     private static function extensionFor(string $name): ?string
     {
         $lower = strtolower($name);
-        $suffixes = array_map(fn (string $ext) => '.'.$ext, self::ALLOWED_EXTENSIONS);
-        usort($suffixes, fn (string $a, string $b) => strlen($b) <=> strlen($a));
+        $suffixes = array_map(fn (string $ext): string => '.'.$ext, self::ALLOWED_EXTENSIONS);
+        usort($suffixes, fn (string $a, string $b): int => strlen($b) <=> strlen($a));
 
         foreach ($suffixes as $suffix) {
             if (! str_ends_with($lower, $suffix)) {

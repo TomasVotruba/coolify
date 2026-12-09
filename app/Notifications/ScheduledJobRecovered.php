@@ -110,6 +110,6 @@ class ScheduledJobRecovered extends CustomEmailNotification
             'event' => $this->webhookEvent,
             ...$this->webhookData,
             'url' => $this->url,
-        ], fn ($value) => $value !== null);
+        ], fn ($value): bool => $value !== null);
     }
 }

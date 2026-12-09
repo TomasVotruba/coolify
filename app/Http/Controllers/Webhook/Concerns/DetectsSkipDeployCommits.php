@@ -15,7 +15,7 @@ trait DetectsSkipDeployCommits
      */
     public static function shouldSkipDeploy(array $messages): bool
     {
-        $messages = array_values(array_filter($messages, fn ($m) => is_string($m) && filled($m)));
+        $messages = array_values(array_filter($messages, fn ($m): bool => is_string($m) && filled($m)));
 
         if (empty($messages)) {
             return false;

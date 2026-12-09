@@ -65,7 +65,7 @@ class DockerImages extends Component
     private function sortColumns(): array
     {
         return [
-            'repository' => fn (array $image) => $image['repository'].':'.$image['tag'],
+            'repository' => fn (array $image): string => $image['repository'].':'.$image['tag'],
             'tag' => fn (array $image) => $image['tag'],
             'id' => fn (array $image) => $image['short_id'],
             'created' => fn (array $image) => $image['created_at'] ?? 0,
@@ -150,7 +150,7 @@ class DockerImages extends Component
 
         return str($output ?? '')->explode("\n")
             ->map(fn ($line) => explode('#', trim($line), 2))
-            ->filter(fn ($parts) => count($parts) === 2 && $parts[0] !== '')
+            ->filter(fn ($parts): bool => count($parts) === 2 && $parts[0] !== '')
             ->groupBy(fn ($parts) => $parts[0])
             ->map(fn ($rows) => $rows->map(fn ($parts) => ltrim($parts[1], '/'))->sort()->values()->all())
             ->all();
@@ -226,7 +226,7 @@ class DockerImages extends Component
         $column = $this->sortColumns()[str($this->sort)->beforeLast('_')->value()] ?? null;
         if ($column) {
             $images = $images->sortBy(
-                fn (array $image) => [$column($image), $image['reference']],
+                fn (array $image): array => [$column($image), $image['reference']],
                 descending: str($this->sort)->endsWith('_desc'),
             );
         }

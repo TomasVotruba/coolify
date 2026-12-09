@@ -135,7 +135,7 @@ class GithubRunnerExecution extends BaseModel
                 ->where('github_app_id', $execution->github_app_id)
                 ->where('is_enabled', true)
                 ->get()
-                ->contains(fn (GithubRunnerConfig $config) => $config->matchesLabels($replacement['labels'] ?? [])
+                ->contains(fn (GithubRunnerConfig $config): bool => $config->matchesLabels($replacement['labels'] ?? [])
                     && ($config->allow_pull_requests || ! $replacement['is_pull_request']));
 
             return $hasMatchingConfig ? self::create($replacement) : null;

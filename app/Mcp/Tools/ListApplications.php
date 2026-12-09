@@ -83,7 +83,7 @@ class ListApplications extends Tool
             ->skip($args['offset'])
             ->take($args['per_page'])
             ->get()
-            ->map(fn ($app) => [
+            ->map(fn ($app): array => [
                 'uuid' => $app->uuid,
                 'name' => $app->name,
                 'status' => $app->status,
@@ -104,7 +104,7 @@ class ListApplications extends Tool
             'server_uuid' => $serverUuid,
             'status' => $status,
             'name' => $name,
-        ], fn ($v) => $v !== null);
+        ], fn ($v): bool => $v !== null);
 
         return $this->mcpSuccess($request, $this->respond(
             $summaries,

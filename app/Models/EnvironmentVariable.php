@@ -459,7 +459,7 @@ class EnvironmentVariable extends BaseModel
     protected function isReallyRequired(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->is_required && str($this->real_value)->isEmpty(),
+            get: fn (): bool => $this->is_required && str($this->real_value)->isEmpty(),
         );
     }
 

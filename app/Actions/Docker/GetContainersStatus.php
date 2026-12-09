@@ -141,7 +141,7 @@ class GetContainersStatus implements ShouldBeUnique
             $this->applications,
             $this->containers
                 ->map(fn ($container) => format_docker_labels_to_json(data_get($container, $this->server->isSwarm() ? 'Spec.Labels' : 'Config.Labels') ?? []))
-                ->filter(fn (Collection $labels) => (bool) $labels->get('coolify.pullRequestId') && isContainerOfType($labels, 'application'))
+                ->filter(fn (Collection $labels): bool => (bool) $labels->get('coolify.pullRequestId') && isContainerOfType($labels, 'application'))
         );
 
         foreach ($this->containers as $container) {

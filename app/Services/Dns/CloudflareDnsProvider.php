@@ -70,11 +70,11 @@ class CloudflareDnsProvider
     {
         $hostname = strtolower(rtrim($hostname, '.'));
         $matches = $this->zonesForTeam($teamId)->filter(
-            fn (DnsProviderZone $zone) => $hostname === $zone->name || str_ends_with($hostname, '.'.$zone->name)
+            fn (DnsProviderZone $zone): bool => $hostname === $zone->name || str_ends_with($hostname, '.'.$zone->name)
         );
         $longest = $matches->max(fn (DnsProviderZone $zone) => strlen($zone->name));
 
-        return $matches->filter(fn (DnsProviderZone $zone) => strlen($zone->name) === $longest)->values();
+        return $matches->filter(fn (DnsProviderZone $zone): bool => strlen($zone->name) === $longest)->values();
     }
 
     /** @return Collection<int, DnsProviderZone> */

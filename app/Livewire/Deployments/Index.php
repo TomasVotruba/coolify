@@ -67,17 +67,17 @@ class Index extends Component
             ->orderByDesc('id')
             ->paginate($this->perPage);
 
-        $options = fn ($items, string $all) => [
+        $options = fn ($items, string $all): array => [
             ['value' => 'all', 'label' => $all],
             ...$items->all(),
         ];
 
         return view('livewire.deployments.index', [
             'deployments' => $deployments,
-            'projectOptions' => $projects->count() > 1 ? $options($projects->map(fn ($p) => ['value' => (string) $p->id, 'label' => $p->name]), 'All projects') : null,
-            'serverOptions' => $servers->count() > 1 ? $options($servers->map(fn ($s) => ['value' => (string) $s->id, 'label' => $s->name]), 'All servers') : null,
-            'sourceOptions' => $sources->count() > 1 ? $options($sources->map(fn ($s) => ['value' => $s, 'label' => Str::headline($s)]), 'All sources') : null,
-            'statusOptions' => $options($statuses->map(fn ($s) => ['value' => $s, 'label' => Str::headline($s)]), 'All statuses'),
+            'projectOptions' => $projects->count() > 1 ? $options($projects->map(fn ($p): array => ['value' => (string) $p->id, 'label' => $p->name]), 'All projects') : null,
+            'serverOptions' => $servers->count() > 1 ? $options($servers->map(fn ($s): array => ['value' => (string) $s->id, 'label' => $s->name]), 'All servers') : null,
+            'sourceOptions' => $sources->count() > 1 ? $options($sources->map(fn ($s): array => ['value' => $s, 'label' => Str::headline($s)]), 'All sources') : null,
+            'statusOptions' => $options($statuses->map(fn ($s): array => ['value' => $s, 'label' => Str::headline($s)]), 'All statuses'),
         ]);
     }
 
@@ -92,6 +92,6 @@ class Index extends Component
             ->withoutGlobalScope('withRelations')
             ->whereRelation('environment', 'project_id', (int) $this->project)
             ->pluck('id')
-            ->map(fn ($id) => (string) $id);
+            ->map(fn ($id): string => (string) $id);
     }
 }

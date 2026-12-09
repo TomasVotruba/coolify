@@ -408,7 +408,7 @@ class StandaloneSqlite extends BaseModel
             ->whereRelation('environment.project', 'team_id', $teamId)
             ->with('destination')
             ->get()
-            ->filter(fn (Application $application) => $application->destination?->server_id === $serverId
+            ->filter(fn (Application $application): bool => $application->destination?->server_id === $serverId
                 && $volumeNames->intersect(composeExternalVolumeDockerNames($application->docker_compose_raw))->isNotEmpty())
             ->values();
     }

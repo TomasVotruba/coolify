@@ -313,7 +313,7 @@ class Github extends Controller
             if ($matchingConfigs->isEmpty()) {
                 return response('Nothing to do. No runner configuration matches the job labels.');
             }
-            $isPullRequest = $matchingConfigs->contains(fn (GithubRunnerConfig $config) => ! $config->allow_pull_requests)
+            $isPullRequest = $matchingConfigs->contains(fn (GithubRunnerConfig $config): bool => ! $config->allow_pull_requests)
                 && $this->isPullRequestWorkflowJob($githubApp, $payload);
             if ($isPullRequest && ! $matchingConfigs->contains('allow_pull_requests', true)) {
                 return response('Nothing to do. The runner configuration does not allow pull request jobs.');

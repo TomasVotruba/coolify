@@ -55,7 +55,7 @@ class ConnectApplication extends Component
             ->value('name') ?? 'sqlite-data-'.$this->database->uuid;
 
         $this->applicationOptions = $this->connectableApplications()
-            ->map(fn (Application $application) => [
+            ->map(fn (Application $application): array => [
                 'value' => $application->uuid,
                 'label' => $this->applicationLabel($application),
             ])
@@ -200,7 +200,7 @@ class ConnectApplication extends Component
         return Application::ownedByCurrentTeamAPI($teamId)
             ->with(['destination', 'environment.project'])
             ->get()
-            ->filter(fn (Application $application) => $application->destination?->server_id === $serverId)
+            ->filter(fn (Application $application): bool => $application->destination?->server_id === $serverId)
             ->values();
     }
 

@@ -327,7 +327,7 @@ class GlobalSearch extends Component
                 if ($app->preview_enabled ?? false) {
                     $prIds = collect($app->previews ?? [])
                         ->pluck('pull_request_id')
-                        ->map(fn ($id) => "pr-{$id} pr{$id} {$id}")
+                        ->map(fn ($id): string => "pr-{$id} pr{$id} {$id}")
                         ->implode(' ');
                     $prSearchTerms = $prIds;
                 }
@@ -1523,7 +1523,7 @@ class GlobalSearch extends Component
         }
         $this->loadingServers = true;
         $servers = Server::isUsable()->get()->filter(fn (Server $server) => Gate::allows('placeResource', $server))->sortBy('name');
-        $this->availableServers = $servers->map(fn ($s) => [
+        $this->availableServers = $servers->map(fn ($s): array => [
             'id' => $s->id,
             'name' => $s->name,
             'description' => $s->description,
@@ -1567,7 +1567,7 @@ class GlobalSearch extends Component
             return $this->dispatch('error', message: 'No destinations found on this server');
         }
 
-        $this->availableDestinations = $destinations->map(fn ($d) => [
+        $this->availableDestinations = $destinations->map(fn ($d): array => [
             'uuid' => $d->uuid,
             'name' => $d->name,
             'network' => $d->network ?? 'default',
@@ -1603,7 +1603,7 @@ class GlobalSearch extends Component
             return $this->dispatch('error', message: 'Please create a project first');
         }
 
-        $this->availableProjects = $projects->map(fn ($p) => [
+        $this->availableProjects = $projects->map(fn ($p): array => [
             'uuid' => $p->uuid,
             'name' => $p->name,
             'description' => $p->description,
@@ -1644,7 +1644,7 @@ class GlobalSearch extends Component
             return $this->dispatch('error', message: 'No environments found in project');
         }
 
-        $this->availableEnvironments = $environments->map(fn ($e) => [
+        $this->availableEnvironments = $environments->map(fn ($e): array => [
             'uuid' => $e->uuid,
             'name' => $e->name,
             'description' => $e->description,
@@ -1789,7 +1789,7 @@ class GlobalSearch extends Component
         }
 
         return collect($this->creatableItems)
-            ->filter(fn ($item) => $item['category'] === $category)
+            ->filter(fn ($item): bool => $item['category'] === $category)
             ->values()
             ->toArray();
     }

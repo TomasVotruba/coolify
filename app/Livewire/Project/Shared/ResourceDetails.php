@@ -51,7 +51,7 @@ class ResourceDetails extends Component
 
         if ($this->resource instanceof Service) {
             $this->stack_applications = $this->resource->applications
-                ->map(fn ($app) => [
+                ->map(fn ($app): array => [
                     'name' => $app->human_name ?: $app->name,
                     'uuid' => $app->uuid,
                 ])
@@ -59,7 +59,7 @@ class ResourceDetails extends Component
                 ->all();
 
             $this->stack_databases = $this->resource->databases
-                ->map(fn ($db) => [
+                ->map(fn ($db): array => [
                     'name' => $db->human_name ?: $db->name,
                     'uuid' => $db->uuid,
                 ])

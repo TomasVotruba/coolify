@@ -244,7 +244,7 @@ class SentinelTrafficClient
 
         $keys = array_values(array_unique(array_filter(
             $recorded,
-            fn ($key) => is_string($key)
+            fn ($key): bool => is_string($key)
                 && $this->isSafeKey($key)
                 && self::keyBelongsTo($key, $resourceUuid)
         )));
@@ -414,7 +414,7 @@ class SentinelTrafficClient
      */
     private function safeReportedKeys(array $keys): array
     {
-        $keys = array_values(array_filter($keys, fn ($key) => is_string($key) && $key !== ''));
+        $keys = array_values(array_filter($keys, fn ($key): bool => is_string($key) && $key !== ''));
         $safe = array_values(array_filter($keys, fn (string $key) => $this->isSafeKey($key)));
 
         if (count($safe) !== count($keys)) {
@@ -713,7 +713,7 @@ class SentinelTrafficClient
             return;
         }
 
-        $misses = array_values(array_filter($urls, fn ($url) => ! Cache::has($this->cacheKey($url))));
+        $misses = array_values(array_filter($urls, fn ($url): bool => ! Cache::has($this->cacheKey($url))));
         if ($misses === []) {
             return;
         }
@@ -845,7 +845,7 @@ class SentinelTrafficClient
     protected function buildBatchCommand(string $token, array $urls): string
     {
         $script = implode("\n", array_map(
-            fn ($url) => 'curl -s '.self::CURL_TIMEOUT_OPTIONS." -H @- \"{$url}\"".$this->authorizationHeredoc($token)."\nprintf '\\036'",
+            fn ($url): string => 'curl -s '.self::CURL_TIMEOUT_OPTIONS." -H @- \"{$url}\"".$this->authorizationHeredoc($token)."\nprintf '\\036'",
             $urls
         ));
 

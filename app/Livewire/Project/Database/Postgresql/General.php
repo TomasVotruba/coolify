@@ -296,7 +296,7 @@ class General extends Component
             }
         }
 
-        $index = $initScripts->search(fn ($item) => $item['filename'] === $originalFilename);
+        $index = $initScripts->search(fn ($item): bool => $item['filename'] === $originalFilename);
 
         if ($index !== false) {
             $script['index'] = $oldScript['index'];
@@ -343,7 +343,7 @@ class General extends Component
                 return;
             }
 
-            $updatedScripts = $collection->filter(fn ($s) => $s['filename'] !== $script['filename'])
+            $updatedScripts = $collection->filter(fn ($s): bool => $s['filename'] !== $script['filename'])
                 ->values()
                 ->map(function ($item, $index) {
                     $item['index'] = $index;

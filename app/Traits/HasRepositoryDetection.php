@@ -407,7 +407,7 @@ trait HasRepositoryDetection
                 // parseEnvFormatToArray returns ['KEY' => ['value' => ..., 'comment' => ...]].
                 // Flatten to a plain ['KEY' => 'value'] map for the import form.
                 $this->parsedEnvFiles[$filename] = collect($parsed)
-                    ->map(fn ($item) => is_array($item) ? (string) ($item['value'] ?? '') : (string) $item)
+                    ->map(fn ($item): string => is_array($item) ? (string) ($item['value'] ?? '') : (string) $item)
                     ->all();
             }
             $this->selectedEnvFile = $this->detectedEnvFiles[0];

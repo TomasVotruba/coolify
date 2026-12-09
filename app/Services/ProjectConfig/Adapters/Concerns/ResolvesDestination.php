@@ -18,7 +18,7 @@ trait ResolvesDestination
         if (! is_string($name)) {
             return null;
         }
-        $servers = Server::query()->where('team_id', $ctx->teamId)->get()->filter(fn (Server $server) => $server->name === $name);
+        $servers = Server::query()->where('team_id', $ctx->teamId)->get()->filter(fn (Server $server): bool => $server->name === $name);
 
         return $servers->count() === 1 ? $servers->first() : null;
     }
@@ -30,7 +30,7 @@ trait ResolvesDestination
             return $destinations->count() === 1 ? $destinations->first() : null;
         }
 
-        return $destinations->first(fn ($destination) => $destination->network === $network);
+        return $destinations->first(fn ($destination): bool => $destination->network === $network);
     }
 
     /**

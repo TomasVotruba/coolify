@@ -230,12 +230,12 @@ class PushServerUpdateJob implements ShouldBeEncrypted, ShouldQueue, Silenced
         $this->databases = $this->loadDatabases();
         $this->previews = $this->loadPreviews();
         $this->services = $this->loadServices();
-        $this->applicationsById = $this->applications->keyBy(fn ($application) => (string) $application->id);
-        $this->previewsByKey = $this->previews->keyBy(fn ($preview) => $preview->application_id.':'.$preview->pull_request_id);
+        $this->applicationsById = $this->applications->keyBy(fn ($application): string => (string) $application->id);
+        $this->previewsByKey = $this->previews->keyBy(fn ($preview): string => $preview->application_id.':'.$preview->pull_request_id);
         $this->databasesByUuid = $this->databases->keyBy('uuid');
-        $this->servicesById = $this->services->keyBy(fn ($service) => (string) $service->id);
-        $this->serviceApplicationsById = $this->services->flatMap(fn ($service) => $service->applications)->keyBy(fn ($application) => (string) $application->id);
-        $this->serviceDatabasesById = $this->services->flatMap(fn ($service) => $service->databases)->keyBy(fn ($database) => (string) $database->id);
+        $this->servicesById = $this->services->keyBy(fn ($service): string => (string) $service->id);
+        $this->serviceApplicationsById = $this->services->flatMap(fn ($service) => $service->applications)->keyBy(fn ($application): string => (string) $application->id);
+        $this->serviceDatabasesById = $this->services->flatMap(fn ($service) => $service->databases)->keyBy(fn ($database): string => (string) $database->id);
 
         $this->allApplicationIds = $this->applications->filter(function ($application) {
             return $application->additional_servers_count === 0;
@@ -261,7 +261,7 @@ class PushServerUpdateJob implements ShouldBeEncrypted, ShouldQueue, Silenced
             $this->applications,
             $this->containers
                 ->map(fn ($container) => collect(data_get($container, 'labels')))
-                ->filter(fn (Collection $labels) => $labels->has('coolify.managed') && isContainerOfType($labels, 'application'))
+                ->filter(fn (Collection $labels): bool => $labels->has('coolify.managed') && isContainerOfType($labels, 'application'))
         );
 
         foreach ($this->containers as $container) {
@@ -566,7 +566,7 @@ class PushServerUpdateJob implements ShouldBeEncrypted, ShouldQueue, Silenced
                 ->select($databaseColumns)
                 ->where(fn ($query) => $this->scopeDestination($query, $standaloneDockerIds, $swarmDockerIds))
                 ->get();
-        })->reject(fn ($database) => $database instanceof StandalonePostgresql && $database->isInstanceDatabase())->values();
+        })->reject(fn ($database): bool => $database instanceof StandalonePostgresql && $database->isInstanceDatabase())->values();
     }
 
     private function serverDestinationIds(): array

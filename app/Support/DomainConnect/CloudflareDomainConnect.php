@@ -143,7 +143,7 @@ class CloudflareDomainConnect
         $hostname = explode(':', $hostname)[0] ?? $hostname;
         $hostname = rtrim($hostname, '.');
 
-        $labels = array_values(array_filter(explode('.', $hostname), fn (string $p) => $p !== ''));
+        $labels = array_values(array_filter(explode('.', $hostname), fn (string $p): bool => $p !== ''));
 
         if (count($labels) < 2) {
             throw new InvalidArgumentException('Hostname must include a domain (e.g. example.com or app.example.com).');

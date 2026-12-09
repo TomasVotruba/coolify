@@ -104,7 +104,7 @@ class ReencryptWithAppKey extends Command
             }
 
             $castColumns = collect((new $class)->getCasts())
-                ->filter(fn ($cast) => is_string($cast) && Str::contains($cast, 'encrypted', ignoreCase: true))
+                ->filter(fn ($cast): bool => is_string($cast) && Str::contains($cast, 'encrypted', ignoreCase: true))
                 ->keys()
                 ->all();
             $encrypted = array_values(array_unique([...$castColumns, ...(self::ACCESSOR_ENCRYPTED_COLUMNS[$class] ?? [])]));

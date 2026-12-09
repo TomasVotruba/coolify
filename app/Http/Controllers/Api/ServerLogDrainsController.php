@@ -145,7 +145,7 @@ class ServerLogDrainsController extends Controller
         $this->authorize('update', $server);
 
         $allowedFields = [...array_keys(LegacyLogDrainFields::FLAGS), ...array_keys(LegacyLogDrainFields::FIELDS)];
-        $rules = array_map(fn () => 'boolean', LegacyLogDrainFields::FLAGS);
+        $rules = array_map(fn (): string => 'boolean', LegacyLogDrainFields::FLAGS);
         foreach (array_keys(LegacyLogDrainFields::FIELDS) as $name) {
             $rules[$name] = ['nullable', ...LegacyLogDrainFields::field($name)['rules']];
         }
@@ -195,7 +195,7 @@ class ServerLogDrainsController extends Controller
         if (count($enabledTypes) > 1) {
             return response()->json([
                 'message' => 'Validation failed.',
-                'errors' => array_map(fn () => ['Only one log drain can be enabled at a time.'], $enabledTypes),
+                'errors' => array_map(fn (): array => ['Only one log drain can be enabled at a time.'], $enabledTypes),
             ], 422);
         }
         if ($enabledTypes !== []) {

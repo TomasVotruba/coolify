@@ -206,7 +206,7 @@ class ExecutionHistory extends Component
     {
         $teamId = $this->database->team()?->id;
         $s3Storages = $execution->s3Replicas
-            ->map(fn ($replica) => $replica->s3?->team_id === $teamId
+            ->map(fn ($replica): string => $replica->s3?->team_id === $teamId
                 ? $replica->s3->name.' ('.($replica->s3->isS3() ? 'bucket: '.$replica->s3->bucket : $replica->s3->type->label()).')'
                 : 'Unavailable')
             ->implode(', ');
@@ -224,7 +224,7 @@ class ExecutionHistory extends Component
             'message' => $execution->message,
             'filename' => $execution->filename,
             'local_storage_deleted' => (bool) $execution->local_storage_deleted,
-            'has_live_s3_copies' => $execution->s3Replicas->contains(fn ($replica) => $replica->s3_uploaded === true && ! $replica->s3_storage_deleted),
+            'has_live_s3_copies' => $execution->s3Replicas->contains(fn ($replica): bool => $replica->s3_uploaded === true && ! $replica->s3_storage_deleted),
             'download_url' => $execution->status === 'success' && $execution->isDownloadable()
                 ? route('download.backup', $execution->id)
                 : null,

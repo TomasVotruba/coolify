@@ -82,7 +82,7 @@ class CreateServiceFromCompose
             return [];
         }
 
-        return str(base64_decode($envs))->split('/\r\n|\r|\n/')->filter(fn ($value) => ! empty($value))->values()->all();
+        return str(base64_decode($envs))->split('/\r\n|\r|\n/')->filter(fn ($value): bool => ! empty($value))->values()->all();
     }
 
     public static function templateCompose(string $templateKey): ?string

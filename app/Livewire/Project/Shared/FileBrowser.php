@@ -314,7 +314,7 @@ class FileBrowser extends Component
 
             if ($s3Storage) {
                 if (count($this->pendingDownloads) >= self::MAX_PENDING_S3_DOWNLOADS
-                    || ! RateLimiter::attempt('file-browser-s3-download:'.auth()->id(), 10, fn () => true, 3600)) {
+                    || ! RateLimiter::attempt('file-browser-s3-download:'.auth()->id(), 10, fn (): bool => true, 3600)) {
                     $this->dispatch('error', 'Too many downloads are in progress. Wait for them to finish, then try again.');
 
                     return;
@@ -485,7 +485,7 @@ class FileBrowser extends Component
                 $this->helperError = 'The server could not pull the Coolify helper image ('.coolifyHelperImage().':'.getHelperVersion().'). Check that the server can reach the registry.';
             }
         }
-        $this->entries = array_map(fn ($e) => [
+        $this->entries = array_map(fn ($e): array => [
             'name' => $e->name,
             'type' => $e->type,
             'size' => $e->size,
@@ -508,7 +508,7 @@ class FileBrowser extends Component
      */
     protected function isHelperSymlink(string $name): bool
     {
-        if (! $this->useHelper || ! collect($this->entries)->contains(fn (array $entry) => $entry['name'] === $name && $entry['type'] === 'symlink')) {
+        if (! $this->useHelper || ! collect($this->entries)->contains(fn (array $entry): bool => $entry['name'] === $name && $entry['type'] === 'symlink')) {
             return false;
         }
         $this->dispatch('error', 'Symlinks cannot be opened in a container without a shell. Open the target path instead.');
@@ -580,7 +580,7 @@ class FileBrowser extends Component
         if ($this->type === 'application') {
             $server = $this->server();
             $names = getCurrentApplicationContainerStatus($server, $this->resource, includePullrequests: false)
-                ->filter(fn ($c) => data_get($c, 'State') === 'running')
+                ->filter(fn ($c): bool => data_get($c, 'State') === 'running')
                 ->map(fn ($c) => data_get($c, 'Names'))
                 ->filter()
                 ->values()

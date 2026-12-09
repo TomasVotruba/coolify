@@ -49,7 +49,7 @@ class Destination extends Component
 
         $this->networks = $this->usableResourceServers()
             ->get()
-            ->filter(fn (Server $server) => $server->canHostResources() && Gate::allows('placeResource', $server))
+            ->filter(fn (Server $server): bool => $server->canHostResources() && Gate::allows('placeResource', $server))
             ->map(function ($server) {
                 return $server->standaloneDockers;
             })->flatten();

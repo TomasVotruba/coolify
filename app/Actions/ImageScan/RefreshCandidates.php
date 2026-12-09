@@ -349,7 +349,7 @@ class RefreshCandidates
             if ($tags === null) {
                 return $this->failure();
             }
-            $tags = array_values(array_filter(array_map('trim', explode("\n", $tags)), fn (string $line) => $line !== ''));
+            $tags = array_values(array_filter(array_map('trim', explode("\n", $tags)), fn (string $line): bool => $line !== ''));
             $this->tagsTruncated = count($tags) > TagSelector::MAX_TAGS;
             $selected = $selector->select($tag, $tags);
         }
@@ -395,7 +395,7 @@ class RefreshCandidates
                 withScan: ! in_array(true, array_column($entries, 'better'), true) && $tagScans < self::MAX_CANDIDATE_SCANS);
         }
 
-        $scanned = array_filter($entries, fn (array $entry) => $entry['kind'] !== 'major');
+        $scanned = array_filter($entries, fn (array $entry): bool => $entry['kind'] !== 'major');
 
         return [
             'status' => match (true) {
@@ -522,7 +522,7 @@ class RefreshCandidates
         if ($tags === null) {
             return $failure();
         }
-        $tags = array_values(array_filter(array_map('trim', explode("\n", $tags)), fn (string $line) => $line !== ''));
+        $tags = array_values(array_filter(array_map('trim', explode("\n", $tags)), fn (string $line): bool => $line !== ''));
         $this->tagsTruncated = count($tags) > TagSelector::MAX_TAGS;
         $line = $selector->select($tag, $tags)['line'];
         $hasLine = $line !== null && $line !== $tag;

@@ -93,7 +93,7 @@ class ListSharedEnvKeys extends Tool
             $uuid = $environment->uuid;
         }
 
-        $keys = $vars->map(fn ($var) => [
+        $keys = $vars->map(fn ($var): array => [
             'key' => $var->key,
             'is_literal' => (bool) ($var->is_literal ?? false),
             'is_multiline' => (bool) ($var->is_multiline ?? false),

@@ -70,7 +70,7 @@ class GetServerDomains extends Tool
                     'resource_type' => 'application',
                     'resource_uuid' => $application->uuid,
                     'resource_name' => $application->name,
-                    'domains' => $fqdn->map(fn ($d) => (string) $d)->values()->all(),
+                    'domains' => $fqdn->map(fn ($d): string => (string) $d)->values()->all(),
                 ]);
             }
         }

@@ -35,7 +35,7 @@ class InfrastructureOverviewResource extends Resource
         $servers = $this->visibleServers($request, $teamId)
             ->with('settings:id,server_id,is_reachable,is_usable')
             ->get()
-            ->map(fn (Server $s) => [
+            ->map(fn (Server $s): array => [
                 'uuid' => $s->uuid,
                 'name' => $s->name,
                 'ip' => $s->ip,
@@ -63,7 +63,7 @@ class InfrastructureOverviewResource extends Resource
                 'sqlites',
             ])
             ->get()
-            ->map(fn (Project $project) => [
+            ->map(fn (Project $project): array => [
                 'uuid' => $project->uuid,
                 'name' => $project->name,
                 'counts' => [

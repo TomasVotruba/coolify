@@ -155,7 +155,7 @@ class ExecuteContainerCommand extends Component
         $this->containers = $this->containers->sortBy(function ($container) {
             return data_get($container, 'container.Names');
         });
-        $this->containerOptions = $this->containers->map(fn (array $container) => [
+        $this->containerOptions = $this->containers->map(fn (array $container): array => [
             'value' => $this->containerTarget($container),
             'label' => data_get($container, 'container.Names').' · '.data_get($container, 'server.name'),
         ])->values()->all();
@@ -225,7 +225,7 @@ class ExecuteContainerCommand extends Component
             }
 
             // Verify container exists in our allowed list
-            $container = $this->containers->first(fn ($candidate) => $this->containerTarget($candidate) === $this->selected_container);
+            $container = $this->containers->first(fn ($candidate): bool => $this->containerTarget($candidate) === $this->selected_container);
             if (is_null($container)) {
                 throw new \RuntimeException('Container not found.');
             }

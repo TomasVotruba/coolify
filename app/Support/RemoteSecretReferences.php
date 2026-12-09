@@ -47,7 +47,7 @@ class RemoteSecretReferences
         }
         preg_match_all(self::LOOSE_PATTERN, $value, $matches);
 
-        return array_values(array_unique(array_filter($matches[0], fn (string $text) => preg_match(self::PATTERN, $text) !== 1)));
+        return array_values(array_unique(array_filter($matches[0], fn (string $text): bool => preg_match(self::PATTERN, $text) !== 1)));
     }
 
     /**
@@ -144,7 +144,7 @@ class RemoteSecretReferences
     {
         return array_values(array_filter(
             self::referencedKeys($value),
-            fn (string $label) => ! array_key_exists($label, $secrets),
+            fn (string $label): bool => ! array_key_exists($label, $secrets),
         ));
     }
 }

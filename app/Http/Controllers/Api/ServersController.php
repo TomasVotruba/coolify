@@ -79,7 +79,7 @@ class ServersController extends Controller
 
         return collect($changed)
             ->filter()
-            ->map(fn () => ['This field cannot be changed on a transferred server.'])
+            ->map(fn (): array => ['This field cannot be changed on a transferred server.'])
             ->all();
     }
 
@@ -935,7 +935,7 @@ class ServersController extends Controller
 
         $advancedSettings = $request->only(['concurrent_builds', 'dynamic_timeout', 'deployment_queue_limit', 'server_disk_usage_notification_threshold', 'server_disk_usage_check_frequency', 'server_disk_usage_notification_interval_hours', 'connection_timeout', 'server_timezone', 'backup_compression_cpu_percentage']);
         if (! empty($advancedSettings)) {
-            $server->settings()->update(array_filter($advancedSettings, fn ($value) => ! is_null($value)));
+            $server->settings()->update(array_filter($advancedSettings, fn ($value): bool => ! is_null($value)));
         }
         if ($request->has('wildcard_domain')) {
             $server->settings()->update(['wildcard_domain' => $request->input('wildcard_domain')]);

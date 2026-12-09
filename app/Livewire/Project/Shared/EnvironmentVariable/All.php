@@ -1143,7 +1143,7 @@ class All extends Component
 
         return $variables
             ->reject(fn ($item): bool => $this->isProtectedEnvironmentVariable($item->key) || in_array($item->key, $this->serviceEndpointVariableKeys(), true))
-            ->map(fn ($item) => $this->composeDefaultHint($item).formatEnvVariableForDevView($item, $canViewValues, $withContainers))
+            ->map(fn ($item): string => $this->composeDefaultHint($item).formatEnvVariableForDevView($item, $canViewValues, $withContainers))
             ->join("\n");
     }
 

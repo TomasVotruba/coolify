@@ -45,7 +45,7 @@ class GetInfrastructureOverview extends Tool
             ->get();
 
         $serverSummaries = $servers
-            ->map(fn ($s) => [
+            ->map(fn ($s): array => [
                 'uuid' => $s->uuid,
                 'name' => $s->name,
                 'ip' => $s->ip,
@@ -118,7 +118,7 @@ class GetInfrastructureOverview extends Tool
         // applications.id (bigint) and breaks on PostgreSQL. Scope via string IDs instead.
         $teamApplicationIds = Application::ownedByCurrentTeamAPI($teamId)
             ->pluck('id')
-            ->map(fn ($id) => (string) $id);
+            ->map(fn ($id): string => (string) $id);
 
         $openDeployments = ApplicationDeploymentQueue::query()
             ->whereIn('application_id', $teamApplicationIds)

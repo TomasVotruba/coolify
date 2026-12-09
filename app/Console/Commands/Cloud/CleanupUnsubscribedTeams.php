@@ -65,7 +65,7 @@ class CleanupUnsubscribedTeams extends Command
         if ($teams->isNotEmpty()) {
             $this->table(
                 ['Team', 'Name', 'Action', 'Servers', 'Projects', 'Members', 'Subscription ended', 'Created'],
-                $teams->map(fn (Team $team) => [
+                $teams->map(fn (Team $team): array => [
                     $team->id,
                     $team->name,
                     $this->action($team, $stripeChecks[$team->id]),

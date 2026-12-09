@@ -53,7 +53,7 @@ final readonly class ConfigPlan
     {
         return array_values(array_map(
             fn (Change $change) => $change->key,
-            array_filter($this->changes, fn (Change $change) => $change->kind === ChangeKind::Remove),
+            array_filter($this->changes, fn (Change $change): bool => $change->kind === ChangeKind::Remove),
         ));
     }
 

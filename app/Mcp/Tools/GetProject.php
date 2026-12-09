@@ -45,7 +45,7 @@ class GetProject extends Tool
         $environments = $project->environments()
             ->orderBy('name')
             ->get()
-            ->map(fn ($env) => [
+            ->map(fn ($env): array => [
                 'uuid' => $env->uuid,
                 'name' => $env->name,
             ])

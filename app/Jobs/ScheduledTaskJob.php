@@ -164,9 +164,9 @@ class ScheduledTaskJob implements ShouldBeEncrypted, ShouldQueue
             if ($this->resource->type() === 'application') {
                 // `docker ps -a` also lists stopped containers, for example the old container of a rolling update.
                 $containers = getCurrentApplicationContainerStatus($this->server, $this->resource, 0)
-                    ->filter(fn ($container) => data_get($container, 'State') === 'running');
+                    ->filter(fn ($container): bool => data_get($container, 'State') === 'running');
                 $namesExactly = filled($this->task->container)
-                    && $containers->contains(fn ($container) => str_replace('/', '', $container['Names']) === $this->task->container);
+                    && $containers->contains(fn ($container): bool => str_replace('/', '', $container['Names']) === $this->task->container);
                 if ($this->resource->build_pack !== 'dockercompose' && ! $namesExactly) {
                     // Compose runs one container per service and the task names which one; any other build pack
                     // serves from a single container, even while a rolling update keeps two running, so the task

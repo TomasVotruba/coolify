@@ -239,7 +239,7 @@ class Domains extends Component
 
         $noindex = $indexing === true || $indexing === 'noindex';
         $domains = $this->application->noindexDomains();
-        $domains = $noindex ? $domains->push($domain) : $domains->reject(fn (string $item) => $item === $domain);
+        $domains = $noindex ? $domains->push($domain) : $domains->reject(fn (string $item): bool => $item === $domain);
 
         $this->application->setNoindexDomains($domains);
         $this->application->save();
@@ -1064,7 +1064,7 @@ class Domains extends Component
             }
 
             $dnsChecks = collect($this->dnsEntriesForUrls($addedUrls, $serviceForCheck))
-                ->map(fn (string $url, string $statusKey) => [
+                ->map(fn (string $url, string $statusKey): array => [
                     'status_key' => $statusKey,
                     'url' => $url,
                     'check_id' => new_public_id(),
@@ -1619,7 +1619,7 @@ class Domains extends Component
 
             $url = $this->domainRows[$index]['url'];
             $service = $this->domainRows[$index]['service'];
-            $updated = $this->currentDomainList($service)->reject(fn (string $item) => $item === $url)->values();
+            $updated = $this->currentDomainList($service)->reject(fn (string $item): bool => $item === $url)->values();
 
             if (! $this->saveDomainList($updated, $service, checkConflicts: false)) {
                 return;
@@ -1807,7 +1807,7 @@ class Domains extends Component
 
             // Drop any nested arrays left from broken wire:model paths (e.g. service names with dots).
             $this->serviceRedirects = collect($this->serviceRedirects)
-                ->filter(fn ($value) => is_string($value) || is_numeric($value))
+                ->filter(fn ($value): bool => is_string($value) || is_numeric($value))
                 ->map(fn ($value) => $this->normalizeRedirect(is_string($value) ? $value : (string) $value))
                 ->all();
 

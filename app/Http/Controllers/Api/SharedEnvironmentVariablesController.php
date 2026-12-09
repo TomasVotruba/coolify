@@ -200,7 +200,7 @@ class SharedEnvironmentVariablesController extends Controller
             'project_id' => $attributes['project_id'] ?? null,
             'environment_id' => $attributes['environment_id'] ?? null,
             'server_id' => $attributes['server_id'] ?? null,
-        ], fn ($value) => ! is_null($value));
+        ], fn ($value): bool => ! is_null($value));
 
         if ($this->keyExistsInScope($teamId, $request->key, $type, $scope)) {
             return response()->json([

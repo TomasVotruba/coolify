@@ -257,7 +257,7 @@ class ScheduledJobDiagnostics extends Command
                 ->selectRaw('job_type, status, count(*) as total, min(scheduled_for) as oldest')
                 ->groupBy('job_type', 'status')
                 ->get()
-                ->map(fn ($row) => [$row->job_type, $row->status, $row->total, $row->oldest])
+                ->map(fn ($row): array => [$row->job_type, $row->status, $row->total, $row->oldest])
         );
         $this->newLine();
     }

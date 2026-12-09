@@ -273,9 +273,9 @@ class ConfigPlanner
     private function moveWarnings(array $changes): array
     {
         return collect($changes)
-            ->filter(fn (Change $change) => $change->kind === ChangeKind::Update && in_array($change->path, ['server', 'destination'], true))
+            ->filter(fn (Change $change): bool => $change->kind === ChangeKind::Update && in_array($change->path, ['server', 'destination'], true))
             ->pluck('key')->unique()
-            ->map(fn (string $key) => "\"{$key}\" moves to another server or network. Coolify stops it on the old one and starts it on the new one. Volumes and their data stay on the old server.")
+            ->map(fn (string $key): string => "\"{$key}\" moves to another server or network. Coolify stops it on the old one and starts it on the new one. Volumes and their data stay on the old server.")
             ->values()->all();
     }
 
@@ -360,7 +360,7 @@ class ConfigPlanner
      */
     public function serversNamed(string $name, ApplyContext $ctx): Collection
     {
-        return Server::query()->where('team_id', $ctx->teamId)->get()->filter(fn (Server $server) => $server->name === $name)->values();
+        return Server::query()->where('team_id', $ctx->teamId)->get()->filter(fn (Server $server): bool => $server->name === $name)->values();
     }
 
     /**

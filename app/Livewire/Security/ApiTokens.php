@@ -96,7 +96,7 @@ class ApiTokens extends Component
 
         return array_values(array_filter(
             array_unique($selected),
-            fn (string $value) => array_intersect($parents[$value] ?? [], $selected) === [],
+            fn (string $value): bool => array_intersect($parents[$value] ?? [], $selected) === [],
         ));
     }
 
@@ -122,16 +122,16 @@ class ApiTokens extends Component
         $selectableEnvironments = $environments->filter(fn (Environment $environment) => $memberLayer?->allows(AccessLevel::Read, $environment->project_id, $environment->id) ?? true);
         $projectNames = $projects->pluck('name', 'id');
         $projectUuids = $projects->pluck('uuid', 'id');
-        $environmentParents = $environments->mapWithKeys(fn (Environment $environment) => [
+        $environmentParents = $environments->mapWithKeys(fn (Environment $environment): array => [
             $environment->id => ["project:{$projectUuids[$environment->project_id]}", "environment:{$environment->uuid}"],
         ]);
-        $environmentPaths = $environments->mapWithKeys(fn (Environment $environment) => [
+        $environmentPaths = $environments->mapWithKeys(fn (Environment $environment): array => [
             $environment->id => $projectNames[$environment->project_id].' / '.$environment->name,
         ]);
 
         $resources = collect(AccessResolver::RESOURCE_MODELS)
             ->flatMap(fn (string $model) => $model::query()->whereIn('environment_id', $environments->pluck('id'))->get(['uuid', 'name', 'environment_id']))
-            ->map(fn ($resource) => [
+            ->map(fn ($resource): array => [
                 'value' => "resource:{$resource->uuid}",
                 'label' => $environmentPaths[$resource->environment_id].' / '.$resource->name,
                 'parents' => $environmentParents[$resource->environment_id],
@@ -147,9 +147,9 @@ class ApiTokens extends Component
 
         return [
             ...($selectableProjects->isEmpty() ? [] : [['value' => '__projects', 'label' => 'Projects', 'header' => true]]),
-            ...$selectableProjects->map(fn (Project $project) => ['value' => "project:{$project->uuid}", 'label' => $project->name])->values()->all(),
+            ...$selectableProjects->map(fn (Project $project): array => ['value' => "project:{$project->uuid}", 'label' => $project->name])->values()->all(),
             ...($selectableEnvironments->isEmpty() ? [] : [['value' => '__environments', 'label' => 'Environments', 'header' => true]]),
-            ...$selectableEnvironments->map(fn (Environment $environment) => [
+            ...$selectableEnvironments->map(fn (Environment $environment): array => [
                 'value' => "environment:{$environment->uuid}",
                 'label' => $environmentPaths[$environment->id],
                 'parents' => ["project:{$projectUuids[$environment->project_id]}"],
@@ -158,7 +158,7 @@ class ApiTokens extends Component
             ...($resources->isEmpty() ? [] : [['value' => '__resources', 'label' => 'Resources', 'header' => true]]),
             ...$resources->all(),
             ...($servers->isEmpty() ? [] : [['value' => '__servers', 'label' => 'Servers', 'header' => true]]),
-            ...$servers->map(fn (Server $server) => ['value' => "server:{$server->uuid}", 'label' => $server->name])->values()->all(),
+            ...$servers->map(fn (Server $server): array => ['value' => "server:{$server->uuid}", 'label' => $server->name])->values()->all(),
         ];
     }
 
@@ -183,7 +183,7 @@ class ApiTokens extends Component
             ->get();
 
         $scopeLabels = $this->scopeLabels();
-        $this->tokenSearchIndex = $this->tokens->map(fn (PersonalAccessToken $token) => [
+        $this->tokenSearchIndex = $this->tokens->map(fn (PersonalAccessToken $token): array => [
             'id' => (string) $token->id,
             'search' => Str::lower(collect([$token->name, ...($token->abilities ?? [])])
                 ->merge($token->scopes === null
@@ -313,14 +313,14 @@ class ApiTokens extends Component
         $levels = AccessLevel::parseMany($permissions);
         $grants = $scopes === null
             ? [Grant::team($levels)]
-            : array_map(fn (Grant $scope) => new Grant($scope->scope, $scope->uuid, $levels), $scopes);
+            : array_map(fn (Grant $scope): Grant => new Grant($scope->scope, $scope->uuid, $levels), $scopes);
         if (! app(AccessResolver::class)->userHolds(auth()->user(), $teamId, $grants)) {
             throw new \Exception('A token cannot have more access than you have. Choose fewer permissions or narrower projects, environments, resources, or servers.');
         }
 
         return [
             'permissions' => $permissions,
-            'scopes' => $scopes === null ? null : array_map(fn (Grant $scope) => ['scope' => $scope->scope->value, 'uuid' => $scope->uuid], $scopes),
+            'scopes' => $scopes === null ? null : array_map(fn (Grant $scope): array => ['scope' => $scope->scope->value, 'uuid' => $scope->uuid], $scopes),
             'expiresInDays' => $validated['expiresInDays'] ?? null,
         ];
     }

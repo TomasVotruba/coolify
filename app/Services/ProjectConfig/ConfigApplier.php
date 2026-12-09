@@ -88,7 +88,7 @@ class ConfigApplier
             $plan = $this->planner->plan($resolved, $ctx);
 
             if ($plan->hasErrors()) {
-                $this->revisions->fail($revision, collect($plan->errors)->map(fn (ConfigError $e) => "{$e->path}: {$e->message}")->implode(' '), [ConfigRevisionStatus::Applying]);
+                $this->revisions->fail($revision, collect($plan->errors)->map(fn (ConfigError $e): string => "{$e->path}: {$e->message}")->implode(' '), [ConfigRevisionStatus::Applying]);
 
                 return null;
             }

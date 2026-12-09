@@ -245,9 +245,9 @@ class Show extends Component
         }
 
         return app(TagCanvas::class)->resources($this->tag->team_id)
-            ->groupBy(fn ($resource) => $resource->environment->project->name.' / '.$resource->environment->name)
+            ->groupBy(fn ($resource): string => $resource->environment->project->name.' / '.$resource->environment->name)
             ->sortKeys(SORT_NATURAL | SORT_FLAG_CASE)
-            ->map(fn (Collection $resources) => $resources->map(fn ($resource) => [
+            ->map(fn (Collection $resources) => $resources->map(fn ($resource): array => [
                 'uuid' => $resource->uuid,
                 'name' => $resource->name,
                 'tagged' => $resource->tags->contains('id', $this->tag->id),

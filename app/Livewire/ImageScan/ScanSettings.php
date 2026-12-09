@@ -185,7 +185,7 @@ class ScanSettings extends Component
 
         $rules = ImageScanPolicy::validationRules()[$column];
         if ($scope === null) {
-            $rules = ['required', ...array_filter($rules, fn ($rule) => $rule !== 'nullable')];
+            $rules = ['required', ...array_filter($rules, fn ($rule): bool => $rule !== 'nullable')];
         }
         $this->validate([$property => $rules]);
 
@@ -362,7 +362,7 @@ class ScanSettings extends Component
         }
 
         $inherited = ImageScanPolicyResolver::inheritedFor($scope);
-        $label = fn (string $field, string $valueLabel) => 'Use '.self::LEVEL_NAMES[$inherited[$field]['source']].' default ('.$valueLabel.')';
+        $label = fn (string $field, string $valueLabel): string => 'Use '.self::LEVEL_NAMES[$inherited[$field]['source']].' default ('.$valueLabel.')';
 
         return [
             'gate_mode' => $label('gate_mode', $inherited['gate_mode']['value']->label()),
@@ -438,10 +438,10 @@ class ScanSettings extends Component
             'canEdit' => $this->canEdit($scope),
             'inheritLabels' => $this->inheritLabels($scope),
             'gateModeOptions' => collect(ImageScanGateMode::cases())
-                ->map(fn (ImageScanGateMode $mode) => array_filter(['value' => $mode->value, 'label' => $mode->label(), 'description' => $mode->description()], fn ($value) => $value !== null))
+                ->map(fn (ImageScanGateMode $mode) => array_filter(['value' => $mode->value, 'label' => $mode->label(), 'description' => $mode->description()], fn ($value): bool => $value !== null))
                 ->all(),
             'onScanErrorOptions' => collect(ImageScanOnError::cases())
-                ->map(fn (ImageScanOnError $option) => ['value' => $option->value, 'label' => $option->label()])
+                ->map(fn (ImageScanOnError $option): array => ['value' => $option->value, 'label' => $option->label()])
                 ->all(),
             'countMediumOptions' => [['value' => '1', 'label' => 'Yes'], ['value' => '0', 'label' => 'No']],
             'appScanOn' => $scope instanceof Application ? (bool) $scope->settings?->is_image_scan_enabled : true,

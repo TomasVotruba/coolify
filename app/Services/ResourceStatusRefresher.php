@@ -31,7 +31,7 @@ class ResourceStatusRefresher
         $command = 'docker container inspect '.escapeshellarg($database->uuid).' --format \'{{json .}}\'';
 
         $this->refresh($server, $command, function (Collection $containers) use ($database): void {
-            $container = $containers->first(fn ($container) => data_get($container, 'Name') === "/{$database->uuid}");
+            $container = $containers->first(fn ($container): bool => data_get($container, 'Name') === "/{$database->uuid}");
             if ($container) {
                 $this->store($database, ContainerStatusAggregator::containerStatus($container));
             }
@@ -88,7 +88,7 @@ class ResourceStatusRefresher
 
             $storeStatuses($containers);
 
-            $healthStarting = $containers->contains(fn ($container) => data_get($container, 'State.Health.Status') === 'starting');
+            $healthStarting = $containers->contains(fn ($container): bool => data_get($container, 'State.Health.Status') === 'starting');
             if (! $healthStarting || $attempt >= self::HEALTH_WAIT_ATTEMPTS) {
                 return;
             }

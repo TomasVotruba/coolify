@@ -125,7 +125,7 @@ class General extends Component
 
             $this->sqliteDatabases = collect(explode(',', $this->sqliteDatabases))
                 ->map(fn (string $name) => trim($name))
-                ->filter(fn (string $name) => $name !== '')
+                ->filter(fn (string $name): bool => $name !== '')
                 ->implode(',');
             $this->syncData(true);
             $this->dispatch('success', 'Database updated.');

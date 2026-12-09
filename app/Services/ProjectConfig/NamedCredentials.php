@@ -62,7 +62,7 @@ class NamedCredentials
             'gitlab_app' => self::gitApp(GitlabApp::query()->where('is_public', false), $teamId),
         };
         $matches = $query->where('name', $name)->get();
-        $own = $matches->filter(fn (Model $model) => (int) $model->team_id === $teamId);
+        $own = $matches->filter(fn (Model $model): bool => (int) $model->team_id === $teamId);
 
         return ($own->isNotEmpty() ? $own : $matches)->values();
     }

@@ -32,7 +32,7 @@ final class FieldMap
      */
     public function managed(): array
     {
-        return array_values(array_filter($this->fields, fn (Field $field) => $field->class === FieldClass::Managed));
+        return array_values(array_filter($this->fields, fn (Field $field): bool => $field->class === FieldClass::Managed));
     }
 
     public function forPath(string $path): ?Field

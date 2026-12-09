@@ -363,7 +363,7 @@ class EnvironmentConfiguration extends Component
             'status' => $link ? ConfigSyncStatus::forLink($link) : null,
             'revisions' => $revisions,
             'waiting' => $revisions->firstWhere('status', ConfigRevisionStatus::WaitingApproval),
-            'latest' => $revisions->first(fn ($revision) => ! in_array($revision->status, [ConfigRevisionStatus::Skipped, ConfigRevisionStatus::Superseded], true)),
+            'latest' => $revisions->first(fn ($revision): bool => ! in_array($revision->status, [ConfigRevisionStatus::Skipped, ConfigRevisionStatus::Superseded], true)),
             'isTeamAdmin' => $isTeamAdmin,
             'canApprove' => $user->can('delete', $environment),
             'webhook' => $link?->isGit() && $isTeamAdmin ? ProjectConfigController::webhookDetails($link) : null,
@@ -380,11 +380,11 @@ class EnvironmentConfiguration extends Component
     private function connectServers(int $teamId): array
     {
         return Server::query()->where('team_id', $teamId)->orderBy('name')->get()
-            ->filter(fn (Server $server) => ! $server->isTransferredAway() && Gate::allows('placeResource', $server))
+            ->filter(fn (Server $server): bool => ! $server->isTransferredAway() && Gate::allows('placeResource', $server))
             ->flatMap(function (Server $server) {
                 $destinations = $server->destinations();
 
-                return $destinations->map(fn ($destination) => [
+                return $destinations->map(fn ($destination): array => [
                     'uuid' => $destination->uuid,
                     'server_uuid' => $server->uuid,
                     'name' => $destinations->count() > 1 ? "{$server->name} ({$destination->network})" : $server->name,

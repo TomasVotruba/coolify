@@ -179,7 +179,7 @@ class EnvironmentCanvasController extends Controller
             return response()->json(['message' => 'Link not found.'], 404);
         }
         $resources = $this->canvas->resourceIndex($environment);
-        $uuidOf = fn (string $type, int $id) => $resources->search(fn (array $resource) => $resource['type'] === $type && $resource['id'] === $id);
+        $uuidOf = fn (string $type, int $id) => $resources->search(fn (array $resource): bool => $resource['type'] === $type && $resource['id'] === $id);
         $sourceUuid = $uuidOf($link->source_type, (int) $link->source_id);
         $targetUuid = $uuidOf($link->target_type, (int) $link->target_id);
         if ($sourceUuid === false || $targetUuid === false) {

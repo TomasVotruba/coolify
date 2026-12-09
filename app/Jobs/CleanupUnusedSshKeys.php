@@ -76,7 +76,7 @@ class CleanupUnusedSshKeys
             GiteaApp::query(),
         ])
             ->flatMap(fn (Builder $query) => $query->whereNotNull('private_key_id')->distinct()->pluck('private_key_id'))
-            ->mapWithKeys(fn (int|string $id) => [(int) $id => true])
+            ->mapWithKeys(fn (int|string $id): array => [(int) $id => true])
             ->all();
     }
 }

@@ -51,8 +51,8 @@ class ListResourceTags extends Tool
         $tags = collect();
         if (method_exists($resource, 'tags')) {
             $tags = $resource->tags
-                ->filter(fn ($tag) => (int) $tag->team_id === $teamId || $tag->team_id === null)
-                ->map(fn ($tag) => [
+                ->filter(fn ($tag): bool => (int) $tag->team_id === $teamId || $tag->team_id === null)
+                ->map(fn ($tag): array => [
                     'uuid' => $tag->uuid,
                     'name' => $tag->name,
                 ])

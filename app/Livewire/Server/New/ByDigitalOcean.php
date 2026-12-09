@@ -280,7 +280,7 @@ class ByDigitalOcean extends Component
             $this->regions = $digitalOceanService->getRegions();
             $this->sizes = $digitalOceanService->getSizes();
             $this->images = collect($digitalOceanService->getImages())
-                ->sortBy(fn (array $image) => ($image['distribution'] ?? '').' '.($image['name'] ?? ''))
+                ->sortBy(fn (array $image): string => ($image['distribution'] ?? '').' '.($image['name'] ?? ''))
                 ->values()
                 ->toArray();
             $this->digitalOceanSshKeys = $digitalOceanService->getSshKeys();

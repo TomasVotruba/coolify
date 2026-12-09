@@ -278,7 +278,7 @@ class SecretManagerLinks extends Component
 
         return array_values(array_filter(
             $this->keys,
-            fn (string $key) => stripos($key, $this->search) !== false,
+            fn (string $key): bool => stripos($key, $this->search) !== false,
         ));
     }
 
@@ -294,7 +294,7 @@ class SecretManagerLinks extends Component
             ->with('integrationToken')
             ->orderBy('name')
             ->get()
-            ->filter(fn (SecretManagerLink $link) => $link->integrationToken !== null)
+            ->filter(fn (SecretManagerLink $link): bool => $link->integrationToken !== null)
             ->values();
     }
 
@@ -306,7 +306,7 @@ class SecretManagerLinks extends Component
             'filteredKeys' => $this->filteredKeys,
             'invalidKeys' => array_flip(array_filter(
                 $this->keys,
-                fn (string $key) => ! ValidationPatterns::isValidEnvironmentVariableKey($key),
+                fn (string $key): bool => ! ValidationPatterns::isValidEnvironmentVariableKey($key),
             )),
         ]);
     }

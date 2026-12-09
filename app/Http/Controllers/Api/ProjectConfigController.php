@@ -239,7 +239,7 @@ class ProjectConfigController extends Controller
             return response()->json(['message' => $e->getMessage()], 422);
         }
 
-        return response()->json(['resources' => array_map(fn ($model) => [
+        return response()->json(['resources' => array_map(fn ($model): array => [
             'uuid' => $model->uuid,
             'type' => $registry->forModel($model)->type(),
             'name' => $model->name,
@@ -600,7 +600,7 @@ class ProjectConfigController extends Controller
         return [
             'webhook_secret' => $link->webhook_secret,
             'webhook_urls' => collect(['github', 'gitlab', 'gitea', 'bitbucket'])
-                ->mapWithKeys(fn (string $provider) => [$provider => "{$base}/webhooks/source/{$provider}/events/manual"])
+                ->mapWithKeys(fn (string $provider): array => [$provider => "{$base}/webhooks/source/{$provider}/events/manual"])
                 ->all(),
         ];
     }

@@ -343,7 +343,7 @@ SH;
         }
 
         return $updates
-            ->filter(fn ($update) => data_get($update, 'risk') === 'kernel' && self::kernelFlavor((string) data_get($update, 'package')) === $flavor)
+            ->filter(fn ($update): bool => data_get($update, 'risk') === 'kernel' && self::kernelFlavor((string) data_get($update, 'package')) === $flavor)
             ->values()
             ->all();
     }
@@ -433,7 +433,7 @@ SH;
         }
 
         if ($boot === 'newest') {
-            $boot = collect($installed)->reduce(fn (?array $carry, array $kernel) => $carry === null || self::versionAtLeast($kernel['version'], $carry['version']) ? $kernel : $carry)['release'] ?? null;
+            $boot = collect($installed)->reduce(fn (?array $carry, array $kernel): ?array => $carry === null || self::versionAtLeast($kernel['version'], $carry['version']) ? $kernel : $carry)['release'] ?? null;
         }
 
         return $running === null ? null : ['running' => $running, 'boot' => $boot, 'installed' => $installed];
@@ -686,9 +686,9 @@ SH;
      */
     public function separateHeldUpdates(array $out, array $heldPackages): array
     {
-        $updates = collect($out['updates'] ?? [])->partition(fn (array $update) => isset($heldPackages[$update['package']]));
+        $updates = collect($out['updates'] ?? [])->partition(fn (array $update): bool => isset($heldPackages[$update['package']]));
         $out['updates'] = $updates[1]->values()->all();
-        $out['held_updates'] = $updates[0]->map(fn (array $update) => [...$update, 'held_reason' => $heldPackages[$update['package']]])->values()->all();
+        $out['held_updates'] = $updates[0]->map(fn (array $update): array => [...$update, 'held_reason' => $heldPackages[$update['package']]])->values()->all();
         $out['total_updates'] = count($out['updates']);
 
         return $out;

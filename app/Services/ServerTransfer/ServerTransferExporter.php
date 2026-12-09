@@ -130,7 +130,7 @@ class ServerTransferExporter
         // applications() also includes multi-destination attachments on this server;
         // unique by id so a multi-dest app is only considered once for validation/export.
         $applications = $server->applications()->unique('id')->values();
-        $databases = collect($server->databases())->unique(fn ($db) => $db::class.':'.$db->id)->values();
+        $databases = collect($server->databases())->unique(fn ($db): string => $db::class.':'.$db->id)->values();
         $services = $server->services()->get()->unique('id')->values();
 
         $this->assertNoAdditionalDestinations($server, $applications);
@@ -537,14 +537,14 @@ class ServerTransferExporter
                 continue;
             }
             $sharedWithOtherResources = $record->references
-                ->contains(fn (ManagedDnsRecordReference $reference) => ! array_key_exists($reference->resource_type.':'.$reference->resource_id, $resourceKeys));
+                ->contains(fn (ManagedDnsRecordReference $reference): bool => ! array_key_exists($reference->resource_type.':'.$reference->resource_id, $resourceKeys));
             if ($sharedWithOtherResources) {
                 $warnings[] = "DNS record {$record->name} stays managed by this instance, because a resource that is not transferred also uses it. The target instance does not update or delete it.";
 
                 continue;
             }
             $hasLiveReference = $record->references
-                ->contains(fn (ManagedDnsRecordReference $reference) => $resourceKeys[$reference->resource_type.':'.$reference->resource_id] !== null);
+                ->contains(fn (ManagedDnsRecordReference $reference): bool => $resourceKeys[$reference->resource_type.':'.$reference->resource_id] !== null);
             if ($hasLiveReference) {
                 $exported->push($record);
             }
@@ -594,7 +594,7 @@ class ServerTransferExporter
         // A manual webhook is set in the repository itself, so its URL still points to this instance. Every
         // application has the secrets, so list the git applications that do not deploy through a private App.
         $manualWebhookApps = $applications
-            ->filter(fn (Application $application) => $application->build_pack !== 'dockerimage' && filled($application->git_repository)
+            ->filter(fn (Application $application): bool => $application->build_pack !== 'dockerimage' && filled($application->git_repository)
                 && (! $application->source || data_get($application->source, 'is_public') === true))
             ->pluck('name');
         if ($manualWebhookApps->isNotEmpty()) {

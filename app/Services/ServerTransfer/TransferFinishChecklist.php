@@ -199,7 +199,7 @@ class TransferFinishChecklist
 
     public function markDone(Server $server, string $key): array
     {
-        return $this->update($server, $key, fn (array $item) => ['done', 'Marked as done by '.(auth()->user()?->name ?? 'a user').'.', null]);
+        return $this->update($server, $key, fn (array $item): array => ['done', 'Marked as done by '.(auth()->user()?->name ?? 'a user').'.', null]);
     }
 
     /**
@@ -245,7 +245,7 @@ class TransferFinishChecklist
 
         $githubApps = $applications->map(fn (Application $application) => $application->source)
             ->push($runnerConfig?->githubApp)
-            ->filter(fn ($source) => $source instanceof GithubApp && ! $source->is_system_wide && ! $source->is_public)
+            ->filter(fn ($source): bool => $source instanceof GithubApp && ! $source->is_system_wide && ! $source->is_public)
             ->unique('id');
         foreach ($githubApps as $githubApp) {
             $items[] = $this->item('github_app_webhook', $githubApp->uuid, "Webhook URL of GitHub App {$githubApp->name}",
@@ -258,7 +258,7 @@ class TransferFinishChecklist
         }
 
         $gitlabApps = $applications->map(fn (Application $application) => $application->source)
-            ->filter(fn ($source) => $source instanceof GitlabApp && ! $source->is_system_wide)
+            ->filter(fn ($source): bool => $source instanceof GitlabApp && ! $source->is_system_wide)
             ->unique('id');
         foreach ($gitlabApps as $gitlabApp) {
             $items[] = $this->item('gitlab_webhook', $gitlabApp->uuid, "GitLab webhooks of GitLab App {$gitlabApp->name}",
@@ -273,7 +273,7 @@ class TransferFinishChecklist
             if (! in_array($application->uuid, $gitSourceApplications, true) && $application->build_pack !== 'dockerimage' && filled($application->git_repository) && (! $application->source || data_get($application->source, 'is_public') === true)) {
                 $items[] = $this->item('manual_webhook', $application->uuid, "Manual webhook of {$application->name}",
                     'If the repository has a webhook to Coolify, change its URL, then push once.',
-                    array_map(fn (string $provider, string $label) => ['label' => $label, 'value' => "{$this->instanceUrl()}/webhooks/source/{$provider}/events/manual"],
+                    array_map(fn (string $provider, string $label): array => ['label' => $label, 'value' => "{$this->instanceUrl()}/webhooks/source/{$provider}/events/manual"],
                         ['github', 'gitlab', 'bitbucket', 'gitea'], ['GitHub', 'GitLab', 'Bitbucket', 'Gitea']));
             }
         }
@@ -515,7 +515,7 @@ class TransferFinishChecklist
     {
         $ids = collect($server->databases())
             ->flatMap(fn ($database) => method_exists($database, 'scheduledBackups') ? $database->scheduledBackups()->get() : [])
-            ->flatMap(fn ($backup) => [$backup->s3_storage_id, ...$backup->s3Storages()->pluck('s3_storages.id')->all()])
+            ->flatMap(fn ($backup): array => [$backup->s3_storage_id, ...$backup->s3Storages()->pluck('s3_storages.id')->all()])
             ->filter()
             ->unique();
 

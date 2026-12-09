@@ -512,7 +512,7 @@ class ScannerCommands
             'rm -rf '.escapeshellarg(self::BASE_DIR).' || true',
             'docker volume rm -f '.self::DB_VOLUME.' >/dev/null 2>&1 || true',
             // Both registries: images pulled before the Docker registry setting changed stay on the server.
-            'docker image rm '.implode(' ', array_map(fn (string $tool) => escapeshellarg(self::image($tool, 'docker.io')).' '.escapeshellarg(self::image($tool, 'ghcr.io')), ['syft', 'grype', 'regctl'])).' >/dev/null 2>&1 || true',
+            'docker image rm '.implode(' ', array_map(fn (string $tool): string => escapeshellarg(self::image($tool, 'docker.io')).' '.escapeshellarg(self::image($tool, 'ghcr.io')), ['syft', 'grype', 'regctl'])).' >/dev/null 2>&1 || true',
         ];
     }
 

@@ -103,7 +103,7 @@ class ServerTransferMigrator
             $log[] = $this->logEntry($note);
         }
 
-        $failed = array_values(array_filter($checks, fn (array $check) => $check['ok'] === false));
+        $failed = array_values(array_filter($checks, fn (array $check): bool => $check['ok'] === false));
         if ($failed !== []) {
             $error = count($failed).' of '.count($checks).' checks failed: '.implode(' ', array_column($failed, 'message'));
             $log[] = $this->logEntry('The transfer did not start, because '.count($failed).' check(s) failed. Fix them, then transfer again.', 'error');
@@ -324,7 +324,7 @@ class ServerTransferMigrator
      */
     private function runningJobs(Server $server): array
     {
-        $onServer = fn ($schedule) => $schedule && (int) $schedule->server()?->id === (int) $server->id;
+        $onServer = fn ($schedule): bool => $schedule && (int) $schedule->server()?->id === (int) $server->id;
         $running = fn (string $model, string $schedule) => $model::query()
             ->where('status', 'running')
             ->where('created_at', '>', now()->subDay())
@@ -398,7 +398,7 @@ class ServerTransferMigrator
             ...$server->databases(),
             ...$server->services()->get(),
         ]);
-        $keysOnServer = $resourcesOnServer->map(fn (Model $resource) => $resource::class.':'.$resource->getKey())->flip();
+        $keysOnServer = $resourcesOnServer->map(fn (Model $resource): string => $resource::class.':'.$resource->getKey())->flip();
 
         $projectIds = Environment::query()
             ->whereIn('id', $resourcesOnServer->pluck('environment_id')->filter()->unique())
@@ -417,7 +417,7 @@ class ServerTransferMigrator
             ->whereIn('id', $otherServerCounts->keys())
             ->orderBy('name')
             ->get(['id', 'name'])
-            ->map(fn (Project $project) => "NOTE: project '{$project->name}' also has {$otherServerCounts[$project->id]} ".
+            ->map(fn (Project $project): string => "NOTE: project '{$project->name}' also has {$otherServerCounts[$project->id]} ".
                 Str::plural('resource', $otherServerCounts[$project->id]).' on other servers. They stay on this instance; only the resources of this server are transferred.')
             ->all();
     }

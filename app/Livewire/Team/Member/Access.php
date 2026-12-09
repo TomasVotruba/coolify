@@ -150,7 +150,7 @@ class Access extends Component
         $errors = [];
         foreach ($this->grants as $index => $row) {
             $targets = array_values(array_unique(array_map('strval', (array) ($row['targets'] ?? []))));
-            $levels = array_values(array_filter(AccessLevel::cases(), fn (AccessLevel $level) => (bool) ($row['levels'][$level->name] ?? false)));
+            $levels = array_values(array_filter(AccessLevel::cases(), fn (AccessLevel $level): bool => (bool) ($row['levels'][$level->name] ?? false)));
 
             if ($targets === [] || array_diff($targets, $validTargets) !== []) {
                 $errors["grants.{$index}.targets"] = 'Choose at least one scope in this team.';
@@ -199,7 +199,7 @@ class Access extends Component
             ->whereIn('project_id', $projects->pluck('id'))
             ->get(['id', 'uuid', 'name', 'project_id']);
         $projectNames = $projects->pluck('name', 'id');
-        $environmentPaths = $environments->mapWithKeys(fn (Environment $environment) => [
+        $environmentPaths = $environments->mapWithKeys(fn (Environment $environment): array => [
             $environment->id => $projectNames[$environment->project_id].' / '.$environment->name,
         ]);
 
@@ -207,7 +207,7 @@ class Access extends Component
             ->flatMap(fn (string $model) => $model::withoutGlobalScope(VisibleThroughAccessGrants::class)
                 ->whereIn('environment_id', $environments->pluck('id'))
                 ->get(['uuid', 'name', 'environment_id']))
-            ->map(fn ($resource) => ['value' => "resource:{$resource->uuid}", 'label' => $environmentPaths[$resource->environment_id].' / '.$resource->name])
+            ->map(fn ($resource): array => ['value' => "resource:{$resource->uuid}", 'label' => $environmentPaths[$resource->environment_id].' / '.$resource->name])
             ->sortBy('label', SORT_NATURAL | SORT_FLAG_CASE)
             ->values();
 
@@ -215,9 +215,9 @@ class Access extends Component
             ['value' => '__team', 'label' => 'Team', 'header' => true],
             ['value' => 'team', 'label' => 'Whole team'],
             ...($projects->isEmpty() ? [] : [['value' => '__projects', 'label' => 'Projects', 'header' => true]]),
-            ...$projects->map(fn (Project $project) => ['value' => "project:{$project->uuid}", 'label' => $project->name])->all(),
+            ...$projects->map(fn (Project $project): array => ['value' => "project:{$project->uuid}", 'label' => $project->name])->all(),
             ...($environments->isEmpty() ? [] : [['value' => '__environments', 'label' => 'Environments', 'header' => true]]),
-            ...$environments->map(fn (Environment $environment) => ['value' => "environment:{$environment->uuid}", 'label' => $environmentPaths[$environment->id]])
+            ...$environments->map(fn (Environment $environment): array => ['value' => "environment:{$environment->uuid}", 'label' => $environmentPaths[$environment->id]])
                 ->sortBy('label', SORT_NATURAL | SORT_FLAG_CASE)->values()->all(),
             ...($resources->isEmpty() ? [] : [['value' => '__resources', 'label' => 'Resources', 'header' => true]]),
             ...$resources->all(),
@@ -233,7 +233,7 @@ class Access extends Component
             return 'Team-wide read (default)';
         }
 
-        $grants = array_filter(Grant::listFrom($storedAccess), fn (Grant $grant) => $grant->levels !== []);
+        $grants = array_filter(Grant::listFrom($storedAccess), fn (Grant $grant): bool => $grant->levels !== []);
         if ($grants === []) {
             return 'No access';
         }
@@ -271,13 +271,13 @@ class Access extends Component
             'title' => $title,
             'team' => Team::findOrFail($this->teamId),
             'currentSummary' => $currentSummary,
-            'levels' => collect(AccessLevel::cases())->map(fn (AccessLevel $level) => [
+            'levels' => collect(AccessLevel::cases())->map(fn (AccessLevel $level): array => [
                 'name' => $level->name,
                 'label' => $level->label(),
                 'description' => $level->description(),
                 'includes' => array_map(fn (AccessLevel $included) => $included->name, $level->includes()),
             ])->all(),
-            'presets' => collect(['viewer', 'developer', 'operator', 'full'])->mapWithKeys(fn (string $preset) => [
+            'presets' => collect(['viewer', 'developer', 'operator', 'full'])->mapWithKeys(fn (string $preset): array => [
                 $preset => $this->rowsFrom(self::presetGrants($preset, '__project__'))[0],
             ])->all(),
             'projectOptions' => collect($this->scopeOptions)->filter(fn (array $option) => str_starts_with($option['value'], 'project:'))->values(),
@@ -303,7 +303,7 @@ class Access extends Component
         return collect($grants)
             ->groupBy(fn (Grant $grant) => implode(',', array_map(fn (AccessLevel $level) => $level->name, $grant->levels)))
             ->map(fn ($group) => $this->row(
-                $group->map(fn (Grant $grant) => $grant->scope === AccessScope::Team ? 'team' : "{$grant->scope->value}:{$grant->uuid}")->unique()->values()->all(),
+                $group->map(fn (Grant $grant): string => $grant->scope === AccessScope::Team ? 'team' : "{$grant->scope->value}:{$grant->uuid}")->unique()->values()->all(),
                 $group->first()->levels,
             ))
             ->values()
@@ -320,7 +320,7 @@ class Access extends Component
         return [
             'key' => Str::random(10),
             'targets' => $targets,
-            'levels' => collect(AccessLevel::cases())->mapWithKeys(fn (AccessLevel $level) => [$level->name => in_array($level, $levels, true)])->all(),
+            'levels' => collect(AccessLevel::cases())->mapWithKeys(fn (AccessLevel $level): array => [$level->name => in_array($level, $levels, true)])->all(),
         ];
     }
 }

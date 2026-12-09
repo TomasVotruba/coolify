@@ -84,7 +84,7 @@ final class CandidateEvaluator
             }
         }
 
-        return array_values(array_filter($current, fn (Finding $finding) => array_intersect_key(array_flip($this->keys($finding)), $remaining) === []));
+        return array_values(array_filter($current, fn (Finding $finding): bool => array_intersect_key(array_flip($this->keys($finding)), $remaining) === []));
     }
 
     /**
@@ -98,7 +98,7 @@ final class CandidateEvaluator
     {
         $fixed = $this->fixed($current, $other);
 
-        return array_values(array_filter($current, fn (Finding $finding) => ! in_array($finding, $fixed, true)));
+        return array_values(array_filter($current, fn (Finding $finding): bool => ! in_array($finding, $fixed, true)));
     }
 
     /**
@@ -159,7 +159,7 @@ final class CandidateEvaluator
      */
     private function ids(Finding $finding): array
     {
-        return array_values(array_unique(array_filter([$finding->id, ...$finding->aliases], fn (string $id) => $id !== '')));
+        return array_values(array_unique(array_filter([$finding->id, ...$finding->aliases], fn (string $id): bool => $id !== '')));
     }
 
     /**

@@ -55,7 +55,7 @@ class SharedVariableCanvas
         $missing = collect($links)
             ->where('missing', true)
             ->unique('source')
-            ->map(fn (array $link) => [
+            ->map(fn (array $link): array => [
                 'id' => $link['source'],
                 'type' => 'variable',
                 'name' => $link['key'],
@@ -83,7 +83,7 @@ class SharedVariableCanvas
                 ['id' => self::RESOURCES_ZONE, 'name' => 'Other resources', 'icon' => 'service'],
             ],
             'nodes' => $variables
-                ->map(fn (SharedEnvironmentVariable $variable) => [
+                ->map(fn (SharedEnvironmentVariable $variable): array => [
                     'id' => $this->variableNodeId($variable),
                     'type' => 'variable',
                     'name' => $variable->key,
@@ -157,7 +157,7 @@ class SharedVariableCanvas
 
         if ($scope === 'server') {
             // {{server.KEY}} resolves against the main server of the resource.
-            $resources = $resources->filter(fn (Model $resource) => $this->mainServer($resource)?->id === $owner->id);
+            $resources = $resources->filter(fn (Model $resource): bool => $this->mainServer($resource)?->id === $owner->id);
         }
 
         return $resources->sortBy(fn (Model $resource) => mb_strtolower($resource->name))->keyBy('uuid');
@@ -172,8 +172,8 @@ class SharedVariableCanvas
      */
     public function links(string $scope, Collection $variables, Collection $resources): array
     {
-        $nodeIdByKey = $variables->mapWithKeys(fn (SharedEnvironmentVariable $variable) => [$variable->key => $this->variableNodeId($variable)]);
-        $resourceByMorph = $resources->mapWithKeys(fn (Model $resource) => [$resource->getMorphClass().'#'.$resource->getKey() => $resource]);
+        $nodeIdByKey = $variables->mapWithKeys(fn (SharedEnvironmentVariable $variable): array => [$variable->key => $this->variableNodeId($variable)]);
+        $resourceByMorph = $resources->mapWithKeys(fn (Model $resource): array => [$resource->getMorphClass().'#'.$resource->getKey() => $resource]);
         $links = [];
         foreach ($this->resourceVariables($resources) as $environmentVariable) {
             $resource = $resourceByMorph->get($environmentVariable->resourceable_type.'#'.$environmentVariable->resourceable_id);
@@ -265,7 +265,7 @@ class SharedVariableCanvas
             ->with(['project', 'environment.project', 'server'])
             ->get()
             // Built-in server variables; the server variables page hides them too.
-            ->reject(fn (SharedEnvironmentVariable $variable) => $variable->type === 'server' && in_array($variable->key, self::BUILT_IN_SERVER_KEYS, true));
+            ->reject(fn (SharedEnvironmentVariable $variable): bool => $variable->type === 'server' && in_array($variable->key, self::BUILT_IN_SERVER_KEYS, true));
 
         $scopes = collect(self::SCOPES)->mapWithKeys(function (string $scope) use ($variables) {
             $ofScope = $variables->where('type', $scope);
@@ -275,11 +275,11 @@ class SharedVariableCanvas
         })->all();
 
         // Resources per variable: "scope|owner id|KEY" => resource uuids.
-        $idByReference = $variables->mapWithKeys(fn (SharedEnvironmentVariable $variable) => [
+        $idByReference = $variables->mapWithKeys(fn (SharedEnvironmentVariable $variable): array => [
             $variable->type.'|'.($variable->type === 'team' ? $variable->team_id : $variable->{$variable->type.'_id'}).'|'.$variable->key => $variable->id,
         ]);
         $resources = $this->resources('team', $team);
-        $resourceByMorph = $resources->mapWithKeys(fn (Model $resource) => [$resource->getMorphClass().'#'.$resource->getKey() => $resource]);
+        $resourceByMorph = $resources->mapWithKeys(fn (Model $resource): array => [$resource->getMorphClass().'#'.$resource->getKey() => $resource]);
         $usedBy = [];
         $missing = [];
         foreach ($this->resourceVariables($resources) as $environmentVariable) {
@@ -302,7 +302,7 @@ class SharedVariableCanvas
             }
         }
 
-        $rows = $variables->map(fn (SharedEnvironmentVariable $variable) => [
+        $rows = $variables->map(fn (SharedEnvironmentVariable $variable): array => [
             'key' => $variable->key,
             'scope' => $variable->type,
             'owner' => match ($variable->type) {

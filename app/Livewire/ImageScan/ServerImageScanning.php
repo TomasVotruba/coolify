@@ -246,7 +246,7 @@ class ServerImageScanning extends Component
                 fn (int $mb): string => formatBytes($mb * 1024 * 1024, 0),
             ),
             'timeoutOptions' => array_map(
-                fn (int $seconds) => ['value' => (string) $seconds, 'label' => ($seconds / 60).' minutes'],
+                fn (int $seconds): array => ['value' => (string) $seconds, 'label' => ($seconds / 60).' minutes'],
                 ServerSetting::IMAGE_SCAN_TIMEOUT_OPTIONS_SECONDS,
             ),
             'cpuOptions' => self::listboxOptions(
@@ -254,7 +254,7 @@ class ServerImageScanning extends Component
                 (float) $this->server->settings->image_scan_cpus,
                 fn (float $cpus): string => $cpus.' '.str('CPU')->plural($cpus > 1 ? 2 : 1),
             ),
-            'rescanOptions' => array_map(fn (int $days) => ['value' => (string) $days, 'label' => match ($days) {
+            'rescanOptions' => array_map(fn (int $days): array => ['value' => (string) $days, 'label' => match ($days) {
                 0 => 'Never (only at deployments)',
                 1 => 'Every day',
                 7 => 'Every week',
@@ -271,7 +271,7 @@ class ServerImageScanning extends Component
             // Hide the delete action only when the server is known to be empty. Missing cache data can still mean data on disk.
             'hasScannerData' => is_string($state) || $diskUsed !== 0,
             'toolVersions' => collect(['syft' => 'Syft', 'grype' => 'Grype', 'regctl' => 'regctl'])
-                ->map(fn (string $name, string $tool) => $name.' '.config("constants.image_scan.images.{$tool}.version"))
+                ->map(fn (string $name, string $tool): string => $name.' '.config("constants.image_scan.images.{$tool}.version"))
                 ->implode(', '),
             'builtAt' => is_string($builtAt) ? CarbonImmutable::parse($builtAt) : null,
             'cpuLimit' => ScannerCommands::cpus($this->server),

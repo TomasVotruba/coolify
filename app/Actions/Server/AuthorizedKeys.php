@@ -194,7 +194,7 @@ AWK;
                 ->orWhereHas('privateKey', fn ($keys) => $keys->where('fingerprint', $fingerprint)->orWhereNull('fingerprint')))
             ->with('settings:id,server_id,ssh_host_key')
             ->get(['id', 'ip', 'private_key_id'])
-            ->filter(fn (Server $other) => ($privateKeyId && $other->private_key_id === $privateKeyId)
+            ->filter(fn (Server $other): bool => ($privateKeyId && $other->private_key_id === $privateKeyId)
                 || ($other->privateKey && $fingerprint
                     && ($other->privateKey->fingerprint ?: PrivateKey::generateFingerprint($other->privateKey->private_key)) === $fingerprint));
         $addresses = [];

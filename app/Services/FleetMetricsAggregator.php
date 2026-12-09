@@ -12,9 +12,9 @@ class FleetMetricsAggregator
      */
     public static function fleetKpis(array $rows): array
     {
-        $online = array_values(array_filter($rows, fn ($r) => $r['online'] === true));
+        $online = array_values(array_filter($rows, fn ($r): bool => $r['online'] === true));
         // Only servers whose Sentinel returned current metrics give values.
-        $reporting = array_values(array_filter($online, fn ($r) => $r['reporting'] === true));
+        $reporting = array_values(array_filter($online, fn ($r): bool => $r['reporting'] === true));
 
         $cpuValues = self::present($reporting, 'cpu');
         $cpuAvg = $cpuValues === [] ? 0.0 : round(array_sum($cpuValues) / count($cpuValues), 1);
@@ -103,7 +103,7 @@ class FleetMetricsAggregator
             default => 'cpu',
         };
 
-        usort($containers, fn ($a, $b) => ($b[$key] ?? 0) <=> ($a[$key] ?? 0));
+        usort($containers, fn ($a, $b): int => ($b[$key] ?? 0) <=> ($a[$key] ?? 0));
 
         return array_slice($containers, 0, $limit);
     }
@@ -115,8 +115,8 @@ class FleetMetricsAggregator
     private static function present(array $rows, string $key): array
     {
         return array_values(array_map(
-            fn ($r) => (float) $r[$key],
-            array_filter($rows, fn ($r) => $r[$key] !== null)
+            fn ($r): float => (float) $r[$key],
+            array_filter($rows, fn ($r): bool => $r[$key] !== null)
         ));
     }
 

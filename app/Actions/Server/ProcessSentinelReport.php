@@ -167,7 +167,7 @@ class ProcessSentinelReport
     private function containerStateHash(array $data): string
     {
         $containers = collect(data_get($data, 'containers', []))
-            ->map(fn ($c) => [
+            ->map(fn ($c): array => [
                 'name' => data_get($c, 'name'),
                 'state' => data_get($c, 'state'),
                 'health_status' => data_get($c, 'health_status'),

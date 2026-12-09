@@ -121,7 +121,7 @@ class GithubRunners extends Component
         $config = $this->config;
         if (! $config) {
             $apps = $this->githubApps;
-            $this->githubAppId = ($apps->first(fn (GithubApp $app) => $app->missingRunnerRequirements() === []) ?? $apps->first())?->id;
+            $this->githubAppId = ($apps->first(fn (GithubApp $app): bool => $app->missingRunnerRequirements() === []) ?? $apps->first())?->id;
 
             return;
         }

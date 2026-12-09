@@ -230,7 +230,7 @@ trait InteractsWithDnsProviders
         $target = $this->dnsRecordContent();
         $managed = ManagedDnsRecord::query()->where('team_id', $teamId)->whereIn('name', $hostnames)->pluck('id', 'name');
         $this->dnsProviderProposals = collect($hostnames)->flatMap(fn (string $hostname) => $provider->findZones($teamId, $hostname)
-            ->map(fn (DnsProviderZone $zone) => [
+            ->map(fn (DnsProviderZone $zone): array => [
                 'hostname' => $hostname, 'zone_id' => $zone->id, 'zone' => $zone->name,
                 'credential' => $zone->integrationToken->name, 'target' => $target,
                 'managed' => $managed->has($hostname),

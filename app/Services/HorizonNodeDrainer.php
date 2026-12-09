@@ -49,7 +49,7 @@ class HorizonNodeDrainer
             return 'horizon:drain runs only on Coolify Cloud.';
         }
 
-        $otherNodeRuns = $this->masters()->contains(fn ($master) => ! $this->isThisNode($master->name) && $master->status === 'running');
+        $otherNodeRuns = $this->masters()->contains(fn ($master): bool => ! $this->isThisNode($master->name) && $master->status === 'running');
         if (! $otherNodeRuns) {
             return 'No Horizon master of another node is running, so no node can take the work.';
         }
@@ -73,7 +73,7 @@ class HorizonNodeDrainer
 
         $deadline = time() + self::PAUSE_WAIT_SECONDS;
         do {
-            if ($this->masters()->doesntContain(fn ($master) => $this->isThisNode($master->name) && $master->status !== 'paused')) {
+            if ($this->masters()->doesntContain(fn ($master): bool => $this->isThisNode($master->name) && $master->status !== 'paused')) {
                 return true;
             }
             sleep(1);
@@ -343,7 +343,7 @@ class HorizonNodeDrainer
         }
 
         $items = [];
-        $pending = $runs->keyBy(fn (array $run) => "{$run['kind']}:{$run['id']}");
+        $pending = $runs->keyBy(fn (array $run): string => "{$run['kind']}:{$run['id']}");
         $deadline = time() + $timeout;
         while (true) {
             foreach ($pending as $key => $run) {
@@ -408,7 +408,7 @@ class HorizonNodeDrainer
      */
     private function killRemoteCommands(Collection $servers): void
     {
-        $targets = $servers->map(fn (Server $server) => "{$server->user}@{$server->ip}")->unique()->all();
+        $targets = $servers->map(fn (Server $server): string => "{$server->user}@{$server->ip}")->unique()->all();
         $parents = $this->processParents();
         $cronWorkers = array_filter(array_keys($parents), function (int $pid) {
             $arguments = $this->arguments($pid);

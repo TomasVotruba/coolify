@@ -105,7 +105,7 @@ class Metrics extends Component
         }
 
         $this->serverOptions = $this->servers
-            ->mapWithKeys(fn (Server $server) => [$server->uuid => $server->name])
+            ->mapWithKeys(fn (Server $server): array => [$server->uuid => $server->name])
             ->all();
 
         if ($this->serverUuid !== '' && ! array_key_exists($this->serverUuid, $this->serverOptions)) {
@@ -123,7 +123,7 @@ class Metrics extends Component
     private function serversWithoutMetrics(Collection $teamServers): Collection
     {
         return $teamServers
-            ->filter(fn (Server $server) => ! $server->isMetricsEnabled()
+            ->filter(fn (Server $server): bool => ! $server->isMetricsEnabled()
                 && $server->isSentinelEnabled()
                 && auth()->user()->can('update', $server)
                 && $server->isFunctional())
@@ -219,7 +219,7 @@ class Metrics extends Component
         }
 
         // One second of slack, so a poll that fires slightly early is not dropped.
-        if (RateLimiter::attempt('metrics-poll:'.$this->getId(), 1, fn () => true, $seconds - 1) === false) {
+        if (RateLimiter::attempt('metrics-poll:'.$this->getId(), 1, fn (): bool => true, $seconds - 1) === false) {
             return;
         }
 
@@ -240,7 +240,7 @@ class Metrics extends Component
     protected function targetServers(): Collection
     {
         if ($this->serverUuid !== '') {
-            return $this->servers->filter(fn (Server $s) => $s->uuid === $this->serverUuid)->values();
+            return $this->servers->filter(fn (Server $s): bool => $s->uuid === $this->serverUuid)->values();
         }
 
         return $this->servers;

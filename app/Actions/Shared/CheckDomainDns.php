@@ -153,7 +153,7 @@ class CheckDomainDns
 
         return collect($records)
             ->pluck($addressKey)
-            ->filter(fn ($address) => is_string($address) && filter_var($address, FILTER_VALIDATE_IP) !== false)
+            ->filter(fn ($address): bool => is_string($address) && filter_var($address, FILTER_VALIDATE_IP) !== false)
             ->values()
             ->all();
     }

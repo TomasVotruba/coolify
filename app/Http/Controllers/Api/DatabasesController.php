@@ -392,13 +392,13 @@ class DatabasesController extends Controller
         if ($request->attributes->get('has_read_sensitive_ability', false) === true) {
             // Their connection URLs read REDIS_PASSWORD; load the variables once per type instead of per database.
             $databases
-                ->filter(fn ($database) => $database instanceof StandaloneRedis || $database instanceof StandaloneKeydb || $database instanceof StandaloneDragonfly)
+                ->filter(fn ($database): bool => $database instanceof StandaloneRedis || $database instanceof StandaloneKeydb || $database instanceof StandaloneDragonfly)
                 ->groupBy(fn ($database) => $database::class)
                 ->each(fn ($group) => (new EloquentCollection($group->all()))->load('runtime_environment_variables'));
         }
 
         $databaseIds = $databases->pluck('id')->toArray();
-        $databasesByMorphKey = $databases->keyBy(fn ($database) => $database->getMorphClass().':'.$database->id);
+        $databasesByMorphKey = $databases->keyBy(fn ($database): string => $database->getMorphClass().':'.$database->id);
         $messageSecrets = [];
 
         $backupConfigs = ScheduledDatabaseBackup::ownedByCurrentTeamAPI($teamId)->with(['latest_log', 's3', 's3Storages'])
@@ -411,7 +411,7 @@ class DatabasesController extends Controller
 
                 return $this->withBackupS3StorageUuids($backup);
             })
-            ->groupBy(fn (ScheduledDatabaseBackup $backup) => $backup->database_type.':'.$backup->database_id);
+            ->groupBy(fn (ScheduledDatabaseBackup $backup): string => $backup->database_type.':'.$backup->database_id);
 
         $databases = $databases->map(function ($database) use ($backupConfigs) {
             $database->backup_configs = $backupConfigs->get($database->getMorphClass().':'.$database->id, collect())->values();
@@ -4752,7 +4752,7 @@ class DatabasesController extends Controller
                 return response()->json([
                     'message' => 'Validation failed.',
                     'errors' => collect($typeSpecificInvalidFields)
-                        ->mapWithKeys(fn ($field) => [$field => "Field '{$field}' is not valid for type 'persistent'."]),
+                        ->mapWithKeys(fn ($field): array => [$field => "Field '{$field}' is not valid for type 'persistent'."]),
                 ], 422);
             }
 
@@ -4772,7 +4772,7 @@ class DatabasesController extends Controller
             return response()->json([
                 'message' => 'Validation failed.',
                 'errors' => collect($typeSpecificInvalidFields)
-                    ->mapWithKeys(fn ($field) => [$field => "Field '{$field}' is not valid for type 'file'."]),
+                    ->mapWithKeys(fn ($field): array => [$field => "Field '{$field}' is not valid for type 'file'."]),
             ], 422);
         }
 
@@ -5079,7 +5079,7 @@ class DatabasesController extends Controller
                 return response()->json([
                     'message' => 'Validation failed.',
                     'errors' => collect($typeSpecificInvalidFields)
-                        ->mapWithKeys(fn ($field) => [$field => "Field '{$field}' is not valid for type '{$request->type}'."]),
+                        ->mapWithKeys(fn ($field): array => [$field => "Field '{$field}' is not valid for type '{$request->type}'."]),
                 ], 422);
             }
         }
@@ -5526,7 +5526,7 @@ class DatabasesController extends Controller
 
         if ($sourceServer && $targetServer) {
             CloneVolumeDataWithSourceStopped::run($database, array_map(
-                fn (array $clone) => new VolumeCloneJob($clone['source'], $clone['target'], $sourceServer, $targetServer, $clone['model']),
+                fn (array $clone): VolumeCloneJob => new VolumeCloneJob($clone['source'], $clone['target'], $sourceServer, $targetServer, $clone['model']),
                 $pendingVolumeClones,
             ));
         }

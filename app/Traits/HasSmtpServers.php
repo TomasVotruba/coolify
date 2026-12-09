@@ -81,7 +81,7 @@ trait HasSmtpServers
             return false;
         }
 
-        $this->smtp_servers = collect($this->savedSmtpServers())->reject(fn (array $server) => $server['id'] === $id)->values()->all();
+        $this->smtp_servers = collect($this->savedSmtpServers())->reject(fn (array $server): bool => $server['id'] === $id)->values()->all();
         $this->keepActiveSmtpServer();
         $this->useSmtpServer($target);
 

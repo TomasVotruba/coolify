@@ -439,7 +439,7 @@ class ByHetzner extends Component
         $architecture = $serverType['architecture'];
 
         $filtered = collect($this->images)
-            ->filter(fn ($image) => ($image['architecture'] ?? null) === $architecture)
+            ->filter(fn ($image): bool => ($image['architecture'] ?? null) === $architecture)
             ->values()
             ->toArray();
 

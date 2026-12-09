@@ -74,7 +74,7 @@ class ListDeployments extends Tool
         // applications.id (bigint) and breaks on PostgreSQL. Scope via string IDs instead.
         $teamApplicationIds = Application::ownedByCurrentTeamAPI($teamId)
             ->pluck('id')
-            ->map(fn ($id) => (string) $id);
+            ->map(fn ($id): string => (string) $id);
 
         $query = ApplicationDeploymentQueue::query()
             ->with('application:id,uuid')

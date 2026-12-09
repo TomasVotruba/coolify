@@ -81,7 +81,7 @@ class DeployController extends Controller
         $query = ApplicationDeploymentQueue::ownedByTeam((int) $teamId)->whereIn('status', ['in_progress', 'queued']);
         if (! app(AccessResolver::class)->coversWholeTeam($request->user(), $teamId)) {
             // application_id is a string column, so compare with string IDs of the applications the actor can see.
-            $query->whereIn('application_id', Application::ownedByCurrentTeamAPI($teamId)->pluck('id')->map(fn ($id) => (string) $id));
+            $query->whereIn('application_id', Application::ownedByCurrentTeamAPI($teamId)->pluck('id')->map(fn ($id): string => (string) $id));
         }
         $deployments_per_server = $query->get()->sortBy('id');
         $deployments_per_server = $deployments_per_server->map(function ($deployment) {
@@ -474,7 +474,7 @@ class DeployController extends Controller
                     'resource_uuid' => $uuid,
                     'deployment_uuid' => $result['deployment_uuid'],
                     'activity_id' => $result['activity_id'] ?? null,
-                ], fn ($value) => $value !== null));
+                ], fn ($value): bool => $value !== null));
             }
         }
         if ($deployments->count() > 0) {

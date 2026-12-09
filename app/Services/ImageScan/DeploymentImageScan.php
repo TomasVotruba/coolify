@@ -435,7 +435,7 @@ final class DeploymentImageScan
             // not run, a rollback image that ran before) are scanned now.
             if ($this->application->build_pack === 'dockercompose') {
                 $images = collect($this->composeServiceImages(Yaml::parse((string) $this->job('generated_docker_compose'))))
-                    ->reject(fn (string $image) => isset($this->scannedImages[$image]))
+                    ->reject(fn (string $image): bool => isset($this->scannedImages[$image]))
                     ->unique()
                     ->values()
                     ->all();

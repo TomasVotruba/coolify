@@ -112,7 +112,7 @@ class TransferFinish extends Component
             'checklist' => $checklist,
             'finish' => $finish,
             'openGroups' => collect(TransferFinishChecklist::GROUPS)
-                ->map(fn (string $label, string $group) => ['label' => $label, 'items' => $openItems->filter(fn (array $item) => $checklist->groupOf($item) === $group)->values()])
+                ->map(fn (string $label, string $group): array => ['label' => $label, 'items' => $openItems->filter(fn (array $item): bool => $checklist->groupOf($item) === $group)->values()])
                 ->filter(fn (array $group) => $group['items']->isNotEmpty()),
             'doneItems' => $items->reject(fn (array $item) => in_array($item['status'], TransferFinishChecklist::OPEN_STATUSES, true))->values(),
             'openCount' => $openItems->count(),

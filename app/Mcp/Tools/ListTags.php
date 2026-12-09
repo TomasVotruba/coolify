@@ -40,7 +40,7 @@ class ListTags extends Tool
             ->skip($args['offset'])
             ->take($args['per_page'])
             ->get()
-            ->map(fn ($tag) => [
+            ->map(fn ($tag): array => [
                 'uuid' => $tag->uuid,
                 'name' => $tag->name,
             ])

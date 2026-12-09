@@ -65,7 +65,7 @@ class AdditionalServers implements ChildRecords
 
             return $entry;
         }, $desired);
-        usort($entries, fn ($a, $b) => [$a['server'], $a['destination'] ?? ''] <=> [$b['server'], $b['destination'] ?? '']);
+        usort($entries, fn ($a, $b): int => [$a['server'], $a['destination'] ?? ''] <=> [$b['server'], $b['destination'] ?? '']);
 
         return $entries;
     }
@@ -91,7 +91,7 @@ class AdditionalServers implements ChildRecords
         $sync = [];
         foreach ((array) ($desired ?? []) as $entry) {
             $entry = is_string($entry) ? ['server' => $entry] : $entry;
-            $server = Server::query()->where('team_id', $ctx->teamId)->get()->first(fn (Server $s) => $s->name === $entry['server'])
+            $server = Server::query()->where('team_id', $ctx->teamId)->get()->first(fn (Server $s): bool => $s->name === $entry['server'])
                 ?? throw new LogicException("Server \"{$entry['server']}\" not found.");
             $destination = isset($entry['destination'])
                 ? $server->standaloneDockers()->where('network', $entry['destination'])->first()
@@ -108,7 +108,7 @@ class AdditionalServers implements ChildRecords
         // Like removing a server in the UI: stop the containers on servers that no longer run the application.
         $kept = collect($sync)->pluck('server_id');
         $mainServerId = $owner->destination?->server_id;
-        foreach ($before->diff($kept)->reject(fn ($id) => $id == $mainServerId) as $serverId) {
+        foreach ($before->diff($kept)->reject(fn ($id): bool => $id == $mainServerId) as $serverId) {
             $server = Server::query()->find($serverId);
             if ($server !== null) {
                 DB::afterCommit(fn () => StopApplicationOneServer::dispatch($owner, $server));

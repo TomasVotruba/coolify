@@ -1651,7 +1651,7 @@ class Service extends BaseModel
             ->flatMap(fn (ServiceApplication $application) => collect($application->fqdns)
                 ->map(fn ($url) => trim((string) $url))
                 ->filter()
-                ->map(fn (string $url) => ['url' => $url, 'force_https' => $application->isForceHttpsEnabled()]))
+                ->map(fn (string $url): array => ['url' => $url, 'force_https' => $application->isForceHttpsEnabled()]))
             ->values();
     }
 
@@ -1871,8 +1871,8 @@ class Service extends BaseModel
         }
 
         return collect(is_array($topLevelNetworks) ? $topLevelNetworks : [])
-            ->filter(fn ($network) => is_array($network) && filter_var(data_get($network, 'external'), FILTER_VALIDATE_BOOLEAN))
-            ->map(fn ($network, $key) => (string) data_get($network, 'name', $key))
+            ->filter(fn ($network): bool => is_array($network) && filter_var(data_get($network, 'external'), FILTER_VALIDATE_BOOLEAN))
+            ->map(fn ($network, $key): string => (string) data_get($network, 'name', $key))
             ->prepend($this->uuid)
             ->unique()
             ->values();

@@ -379,8 +379,8 @@ class AdminDeleteUser extends Command
         $this->newLine();
 
         $teams = $this->user->teams()->get();
-        $ownedTeams = $teams->filter(fn ($team) => $team->pivot->role === 'owner');
-        $memberTeams = $teams->filter(fn ($team) => $team->pivot->role !== 'owner');
+        $ownedTeams = $teams->filter(fn ($team): bool => $team->pivot->role === 'owner');
+        $memberTeams = $teams->filter(fn ($team): bool => $team->pivot->role !== 'owner');
 
         // Collect servers and resources ONLY from teams that will be FULLY DELETED
         // This means: user is owner AND is the ONLY member

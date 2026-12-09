@@ -27,7 +27,7 @@ final class FieldValues
 
         $value = match ($field->format) {
             self::BASE64 => base64_decode((string) $stored, true) === false ? (string) $stored : base64_decode((string) $stored, true),
-            self::LINES => array_values(array_filter(array_map('trim', preg_split('/\R/', (string) $stored)), fn ($line) => $line !== '')),
+            self::LINES => array_values(array_filter(array_map('trim', preg_split('/\R/', (string) $stored)), fn ($line): bool => $line !== '')),
             self::JSON_TEXT => is_string($stored) ? json_decode($stored, true) : $stored,
             default => $stored,
         };
@@ -98,6 +98,6 @@ final class FieldValues
             return [];
         }
 
-        return array_values(array_map(self::normalizeDomain(...), array_filter(array_map('trim', explode(',', $stored)), fn ($d) => $d !== '')));
+        return array_values(array_map(self::normalizeDomain(...), array_filter(array_map('trim', explode(',', $stored)), fn ($d): bool => $d !== '')));
     }
 }

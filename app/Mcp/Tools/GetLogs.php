@@ -294,11 +294,11 @@ class GetLogs extends Tool
 
             // Multi-container services need an explicit child resource type.
             if ($total > 1) {
-                $choices = $apps->map(fn ($app) => [
+                $choices = $apps->map(fn ($app): array => [
                     'resource' => 'service_application',
                     'uuid' => $app->uuid,
                     'name' => $app->name,
-                ])->concat($dbs->map(fn ($db) => [
+                ])->concat($dbs->map(fn ($db): array => [
                     'resource' => 'service_database',
                     'uuid' => $db->uuid,
                     'name' => $db->name,

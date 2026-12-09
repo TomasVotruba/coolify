@@ -907,7 +907,7 @@ class SshMultiplexingHelper
         $alias = 'coolify-'.$serverUuid;
         $content = collect(explode("\n", $pinnedKey))
             ->filter()
-            ->map(fn (string $key) => "{$alias} {$key}\n")
+            ->map(fn (string $key): string => "{$alias} {$key}\n")
             ->implode('');
 
         return [

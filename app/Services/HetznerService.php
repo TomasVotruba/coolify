@@ -128,10 +128,10 @@ class HetznerService
         $types = $this->requestPaginated('get', '/server_types', 'server_types');
 
         return collect($types)
-            ->reject(fn (array $type) => ($type['deprecated'] ?? false) === true)
+            ->reject(fn (array $type): bool => ($type['deprecated'] ?? false) === true)
             ->map(function (array $type) use ($includeOutOfStock) {
                 $type['locations'] = collect($type['locations'] ?? [])
-                    ->filter(fn (array $typeLocation) => empty($typeLocation['deprecation'])
+                    ->filter(fn (array $typeLocation): bool => empty($typeLocation['deprecation'])
                         && ($includeOutOfStock || ($typeLocation['available'] ?? true) === true))
                     ->values()
                     ->all();

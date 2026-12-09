@@ -132,7 +132,7 @@ class DockerRegistryLogins
             ->merge($usedBy->keys())
             ->unique()
             ->sort()
-            ->map(fn (string $registry) => [
+            ->map(fn (string $registry): array => [
                 'registry' => $registry,
                 'logged_in' => isset($loggedIn[$registry]),
                 'source' => $loggedIn[$registry]['source'] ?? null,
@@ -156,7 +156,7 @@ class DockerRegistryLogins
      */
     public static function usersOf(Server $server): Collection
     {
-        $user = fn (string $image, string $type, string $name, ?string $link) => [
+        $user = fn (string $image, string $type, string $name, ?string $link): array => [
             'registry' => self::registryFromImage($image),
             'type' => $type,
             'name' => $name,
@@ -175,7 +175,7 @@ class DockerRegistryLogins
             ->flatMap(fn (Service $service) => $service->applications->concat($service->databases)
                 ->filter(fn ($container) => filled($container->image))
                 ->map(fn ($container) => $user($container->image, 'Service', $service->name, $service->link())))
-            ->unique(fn (array $entry) => $entry['registry'].'|'.$entry['link'].'|'.$entry['name']);
+            ->unique(fn (array $entry): string => $entry['registry'].'|'.$entry['link'].'|'.$entry['name']);
 
         $builds = $server->isBuildServer()
             ? self::applicationsBuiltOnBuildServers($server)
@@ -361,7 +361,7 @@ class DockerRegistryLogins
 
         $lines = collect(preg_split('/\R/', trim($process->errorOutput()."\n".$process->output())))
             ->map(fn (string $line) => trim(str_replace('Login did not succeed, error:', '', $line)))
-            ->reject(fn (string $line) => $line === ''
+            ->reject(fn (string $line): bool => $line === ''
                 || str_starts_with($line, 'WARNING!')
                 || str_contains($line, 'credential-stores')
                 || str_starts_with($line, 'Info ->')
@@ -372,7 +372,7 @@ class DockerRegistryLogins
                 || str_starts_with($line, 'Warning: Permanently added'));
         $dockerErrors = $lines->filter(fn (string $line) => str_starts_with($line, 'Error'));
         $error = ($dockerErrors->isNotEmpty() ? $dockerErrors : $lines)->implode(' ');
-        $secrets = array_filter($secrets, fn (string $secret) => $secret !== '');
+        $secrets = array_filter($secrets, fn (string $secret): bool => $secret !== '');
         $error = str_replace($secrets, '***', $error);
 
         throw new RuntimeException($error !== '' ? $error : ($emptyErrorMessage ?? "The command failed with exit code {$process->exitCode()}."));

@@ -1057,7 +1057,7 @@ class Vulnerabilities extends Component
         $imageStatuses = $scans->mapWithKeys(fn (ImageScan $scan): array => [(string) $scan->uuid => SecurityStatus::forScan($scan, $this->rulesFor($scan->resource))])->all();
         $security = $scans->isEmpty() ? null : SecurityStatus::forResource($resource, $scans, $imageStatuses);
         $checkedAt = $security?->checkedAt ?? $scans->max('scanned_at');
-        $imageOptions = $scans->pluck('image_ref')->map(fn ($ref) => (string) $ref)->unique()->values()->all();
+        $imageOptions = $scans->pluck('image_ref')->map(fn ($ref): string => (string) $ref)->unique()->values()->all();
 
         return view('livewire.image-scan.vulnerabilities', [
             ...$base,

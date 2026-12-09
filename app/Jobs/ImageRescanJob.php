@@ -462,8 +462,8 @@ class ImageRescanJob implements ShouldBeEncrypted, ShouldBeUnique, ShouldQueue
                 'id' => $container['id'],
                 'ref' => is_string($container['ref'] ?? null) ? $container['ref'] : '',
                 'labels' => collect(is_array($container['labels'] ?? null) ? $container['labels'] : [])
-                    ->filter(fn ($value, $key) => is_string($key) && is_scalar($value))
-                    ->map(fn ($value) => (string) $value),
+                    ->filter(fn ($value, $key): bool => is_string($key) && is_scalar($value))
+                    ->map(fn ($value): string => (string) $value),
             ];
         }
 
@@ -621,8 +621,8 @@ class ImageRescanJob implements ShouldBeEncrypted, ShouldBeUnique, ShouldQueue
             ->values();
 
         return [
-            'deployments' => $deployments->whereIn('commit', $commits->all())->pluck('id')->map(fn ($id) => (int) $id)->values()->all(),
-            'refs' => $commits->map(fn (string $commit) => $repository.':'.substr($commit, 0, 128))->all(),
+            'deployments' => $deployments->whereIn('commit', $commits->all())->pluck('id')->map(fn ($id): int => (int) $id)->values()->all(),
+            'refs' => $commits->map(fn (string $commit): string => $repository.':'.substr($commit, 0, 128))->all(),
         ];
     }
 
@@ -634,7 +634,7 @@ class ImageRescanJob implements ShouldBeEncrypted, ShouldBeUnique, ShouldQueue
         return ApplicationPreview::query()
             ->where('application_id', $application->id)
             ->pluck('pull_request_id')
-            ->map(fn ($id) => (int) $id)
+            ->map(fn ($id): int => (int) $id)
             ->all();
     }
 
@@ -673,7 +673,7 @@ class ImageRescanJob implements ShouldBeEncrypted, ShouldBeUnique, ShouldQueue
             ->orderBy('id')
             ->limit(self::MAX_SBOM_DELETES)
             ->get(['id', 'image_id'])
-            ->filter(fn (ImageSbom $sbom) => preg_match('/\Asha256:[a-f0-9]{64}\z/', (string) $sbom->image_id) === 1);
+            ->filter(fn (ImageSbom $sbom): bool => preg_match('/\Asha256:[a-f0-9]{64}\z/', (string) $sbom->image_id) === 1);
         if ($sboms->isEmpty()) {
             return;
         }

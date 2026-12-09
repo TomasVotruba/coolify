@@ -484,9 +484,9 @@ class ContainerFilesystemService
             '--rm',
             '--pid container:'.$escapedContainer,
             '--user '.escapeshellarg($identity['user']),
-            ...array_map(fn (string $group) => '--group-add '.escapeshellarg($group), $identity['groups']),
+            ...array_map(fn (string $group): string => '--group-add '.escapeshellarg($group), $identity['groups']),
             '--cap-drop ALL',
-            ...array_map(fn (string $capability) => '--cap-add '.$capability, $identity['capabilities']),
+            ...array_map(fn (string $capability): string => '--cap-add '.$capability, $identity['capabilities']),
             '--security-opt no-new-privileges',
             '--network none',
             '--ipc none',
@@ -541,7 +541,7 @@ class ContainerFilesystemService
             throw new \RuntimeException('Could not read the user of the container process.');
         }
 
-        $groups = array_values(array_filter($fields['Groups'] ?? [], fn (string $group) => ctype_digit($group) && $group !== $gid));
+        $groups = array_values(array_filter($fields['Groups'] ?? [], fn (string $group): bool => ctype_digit($group) && $group !== $gid));
 
         // Read the mask one hex digit at a time; hexdec() turns 64-bit masks into floats.
         $digits = strrev($capabilityMask);

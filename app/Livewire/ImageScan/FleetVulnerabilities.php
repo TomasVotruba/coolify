@@ -189,9 +189,9 @@ class FleetVulnerabilities extends Component
         $entries = $fleet->entries;
 
         $serverOptions = $entries->pluck('server')->filter()->unique('id')
-            ->mapWithKeys(fn ($server) => [$server->uuid => $server->name])->sort(SORT_NATURAL | SORT_FLAG_CASE)->all();
+            ->mapWithKeys(fn ($server): array => [$server->uuid => $server->name])->sort(SORT_NATURAL | SORT_FLAG_CASE)->all();
         $projectOptions = $entries->pluck('project')->filter()->unique('id')
-            ->mapWithKeys(fn ($project) => [$project->uuid => $project->name])->sort(SORT_NATURAL | SORT_FLAG_CASE)->all();
+            ->mapWithKeys(fn ($project): array => [$project->uuid => $project->name])->sort(SORT_NATURAL | SORT_FLAG_CASE)->all();
         $this->servers = array_values(array_intersect($this->servers, array_keys($serverOptions)));
         $this->projects = array_values(array_intersect($this->projects, array_keys($projectOptions)));
 

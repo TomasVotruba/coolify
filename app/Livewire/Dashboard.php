@@ -58,7 +58,7 @@ class Dashboard extends Component
             'pendingInvitations' => $this->pendingInvitations(),
             'starredResources' => $this->starredResources(),
             'dashboardServers' => $dashboardServers,
-            'serverStatuses' => $dashboardServers->mapWithKeys(fn (Server $server) => [$server->id => $this->serverStatus($server)]),
+            'serverStatuses' => $dashboardServers->mapWithKeys(fn (Server $server): array => [$server->id => $this->serverStatus($server)]),
         ]);
     }
 
@@ -101,7 +101,7 @@ class Dashboard extends Component
         return $user->stars()
             ->whereIn('starrable_type', Star::STARRABLE_TYPES)
             ->with(['starrable' => fn (MorphTo $morphTo) => $morphTo->morphWith(
-                collect(Star::STARRABLE_TYPES)->reject(Server::class)->mapWithKeys(fn (string $type) => [$type => ['environment.project']])->all()
+                collect(Star::STARRABLE_TYPES)->reject(Server::class)->mapWithKeys(fn (string $type): array => [$type => ['environment.project']])->all()
             )])
             ->orderBy('position')
             ->orderBy('id')
@@ -119,7 +119,7 @@ class Dashboard extends Component
 
                 return $resource->environment?->project?->team_id === $teamId && $user->can('view', $resource);
             })
-            ->map(fn (Star $star) => [
+            ->map(fn (Star $star): array => [
                 'star_id' => $star->id,
                 'resource' => $star->starrable,
                 'name' => $star->starrable->name,

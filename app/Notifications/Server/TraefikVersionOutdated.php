@@ -66,7 +66,7 @@ class TraefikVersionOutdated extends CustomEmailNotification
     public function toDiscord(): DiscordMessage
     {
         $count = $this->servers->count();
-        $hasUpgrades = $this->servers->contains(fn ($s) => ($s->outdatedInfo['type'] ?? 'patch_update') === 'minor_upgrade' ||
+        $hasUpgrades = $this->servers->contains(fn ($s): bool => ($s->outdatedInfo['type'] ?? 'patch_update') === 'minor_upgrade' ||
             isset($s->outdatedInfo['newer_branch_target'])
         );
 
@@ -109,7 +109,7 @@ class TraefikVersionOutdated extends CustomEmailNotification
     public function toTelegram(): array
     {
         $count = $this->servers->count();
-        $hasUpgrades = $this->servers->contains(fn ($s) => ($s->outdatedInfo['type'] ?? 'patch_update') === 'minor_upgrade' ||
+        $hasUpgrades = $this->servers->contains(fn ($s): bool => ($s->outdatedInfo['type'] ?? 'patch_update') === 'minor_upgrade' ||
             isset($s->outdatedInfo['newer_branch_target'])
         );
 
@@ -152,7 +152,7 @@ class TraefikVersionOutdated extends CustomEmailNotification
     public function toPushover(): PushoverMessage
     {
         $count = $this->servers->count();
-        $hasUpgrades = $this->servers->contains(fn ($s) => ($s->outdatedInfo['type'] ?? 'patch_update') === 'minor_upgrade' ||
+        $hasUpgrades = $this->servers->contains(fn ($s): bool => ($s->outdatedInfo['type'] ?? 'patch_update') === 'minor_upgrade' ||
             isset($s->outdatedInfo['newer_branch_target'])
         );
 
@@ -195,7 +195,7 @@ class TraefikVersionOutdated extends CustomEmailNotification
     public function toNtfy(): NtfyMessage
     {
         $count = $this->servers->count();
-        $hasUpgrades = $this->servers->contains(fn ($s) => ($s->outdatedInfo['type'] ?? 'patch_update') === 'minor_upgrade' ||
+        $hasUpgrades = $this->servers->contains(fn ($s): bool => ($s->outdatedInfo['type'] ?? 'patch_update') === 'minor_upgrade' ||
             isset($s->outdatedInfo['newer_branch_target'])
         );
 
@@ -238,7 +238,7 @@ class TraefikVersionOutdated extends CustomEmailNotification
     public function toSlack(): SlackMessage
     {
         $count = $this->servers->count();
-        $hasUpgrades = $this->servers->contains(fn ($s) => ($s->outdatedInfo['type'] ?? 'patch_update') === 'minor_upgrade' ||
+        $hasUpgrades = $this->servers->contains(fn ($s): bool => ($s->outdatedInfo['type'] ?? 'patch_update') === 'minor_upgrade' ||
             isset($s->outdatedInfo['newer_branch_target'])
         );
 

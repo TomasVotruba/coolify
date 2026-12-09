@@ -318,7 +318,7 @@ class SentinelMetricsClient
 
         // Sentinel keeps the last samples of a removed container until retention deletes them,
         // but only a container that Docker still lists has a status.
-        $running = array_filter($rows, fn ($c) => ($c['status']['state'] ?? null) === 'running');
+        $running = array_filter($rows, fn ($c): bool => ($c['status']['state'] ?? null) === 'running');
 
         return array_values(array_map(function ($c) {
             $disk = ($c['disk']['writableLayer'] ?? 0) + ($c['disk']['volumesTotal'] ?? 0);
@@ -381,7 +381,7 @@ class SentinelMetricsClient
         // Disk history interleaves every mount; keep the root filesystem only.
         if ($rootOnly && array_any($rows, fn ($row) => array_key_exists('mount', $row))) {
             $mount = self::rootMountName($rows);
-            $rows = array_filter($rows, fn ($row) => ($row['mount'] ?? null) === $mount);
+            $rows = array_filter($rows, fn ($row): bool => ($row['mount'] ?? null) === $mount);
         }
 
         // Average samples into epoch-aligned buckets so every server shares the same
@@ -397,7 +397,7 @@ class SentinelMetricsClient
         }
         ksort($sums);
 
-        return array_map(fn ($bucket) => [$bucket, round($sums[$bucket] / $counts[$bucket], 2)], array_keys($sums));
+        return array_map(fn ($bucket): array => [$bucket, round($sums[$bucket] / $counts[$bucket], 2)], array_keys($sums));
     }
 
     /**
@@ -510,7 +510,7 @@ class SentinelMetricsClient
     {
         $token = $this->server->settings->ensureValidSentinelToken();
         $script = implode("\nprintf '\\036'\n", array_map(
-            fn (string $url) => "curl -s --connect-timeout 3 --max-time 10 -H @- \"{$url}\" <<'COOLIFY_SENTINEL_AUTH'\nAuthorization: Bearer {$token}\nCOOLIFY_SENTINEL_AUTH",
+            fn (string $url): string => "curl -s --connect-timeout 3 --max-time 10 -H @- \"{$url}\" <<'COOLIFY_SENTINEL_AUTH'\nAuthorization: Bearer {$token}\nCOOLIFY_SENTINEL_AUTH",
             $urls
         ));
         // `true` last: a failed curl empties only its own response, not the whole batch.

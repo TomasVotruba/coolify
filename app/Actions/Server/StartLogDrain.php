@@ -157,7 +157,7 @@ Files:
             ->map(fn (Service $service) => data_get($service, 'destination.network'))
             ->filter()
             ->unique()
-            ->map(fn (string $network) => 'docker network connect '.escapeshellarg($network).' coolify-log-drain >/dev/null 2>&1 || true')
+            ->map(fn (string $network): string => 'docker network connect '.escapeshellarg($network).' coolify-log-drain >/dev/null 2>&1 || true')
             ->values()
             ->all();
     }

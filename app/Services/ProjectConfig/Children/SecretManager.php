@@ -50,8 +50,8 @@ class SecretManager implements ChildRecords
             ->where('resourceable_id', $owner->getKey())
             ->with('integrationToken')
             ->get()
-            ->filter(fn (SecretManagerLink $link) => $link->integrationToken !== null)
-            ->map(fn (SecretManagerLink $link) => [
+            ->filter(fn (SecretManagerLink $link): bool => $link->integrationToken !== null)
+            ->map(fn (SecretManagerLink $link): array => [
                 'name' => $link->sourceName(),
                 'token' => $link->integrationToken->name,
                 'settings' => $link->settings ?? [],
@@ -155,7 +155,7 @@ class SecretManager implements ChildRecords
 
         $errors = [];
         $entries = array_is_list($desired) ? $desired : [$desired];
-        $paths = array_is_list($desired) ? array_map(fn (int $index) => "{$base}.secret_manager.{$index}", array_keys($desired)) : ["{$base}.secret_manager"];
+        $paths = array_is_list($desired) ? array_map(fn (int $index): string => "{$base}.secret_manager.{$index}", array_keys($desired)) : ["{$base}.secret_manager"];
         $names = [];
         foreach ($entries as $index => $entry) {
             $path = $paths[$index];

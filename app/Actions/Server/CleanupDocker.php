@@ -365,12 +365,12 @@ class CleanupDocker implements ShouldBeUnique
                     'image_ref' => "{$repository}:{$tag}",
                 ];
             })
-            ->filter(fn ($image) => $image['tag'] !== '' && $image['tag'] !== '<none>');
+            ->filter(fn ($image): bool => $image['tag'] !== '' && $image['tag'] !== '<none>');
 
         // A deployment starts the containers of its new images only after the build or pull,
         // so the images of an application with a queued or running deployment all stay.
         $deployingApplicationIds = ApplicationDeploymentQueue::query()
-            ->whereIn('application_id', $applications->map(fn ($application) => (string) $application->id))
+            ->whereIn('application_id', $applications->map(fn ($application): string => (string) $application->id))
             ->whereIn('status', [ApplicationDeploymentStatus::QUEUED->value, ApplicationDeploymentStatus::IN_PROGRESS->value])
             ->where('updated_at', '>=', now()->subSeconds($server->settings->dynamic_timeout ?? 3600))
             ->pluck('application_id');
@@ -389,7 +389,7 @@ class CleanupDocker implements ShouldBeUnique
             // the docker images --filter reference='<repository>*' filter. Each repository (the
             // application, or one Docker Compose service) has its own retention.
             $repositories = $serverImages
-                ->filter(fn ($image) => str_starts_with($image['repository'], $imageRepository)
+                ->filter(fn ($image): bool => str_starts_with($image['repository'], $imageRepository)
                     && ! str_contains(substr($image['repository'], strlen($imageRepository)), '/'))
                 ->groupBy('repository');
 
@@ -401,8 +401,8 @@ class CleanupDocker implements ShouldBeUnique
                 // PR images (pr-*) are always deleted
                 // Build images (*-build) are cleaned up to match retained regular images
                 $prImages = $images->filter(fn ($image) => str_starts_with($image['tag'], 'pr-'));
-                $buildImages = $images->filter(fn ($image) => ! str_starts_with($image['tag'], 'pr-') && str_ends_with($image['tag'], '-build'));
-                $regularImages = $images->filter(fn ($image) => ! str_starts_with($image['tag'], 'pr-') && ! str_ends_with($image['tag'], '-build'));
+                $buildImages = $images->filter(fn ($image): bool => ! str_starts_with($image['tag'], 'pr-') && str_ends_with($image['tag'], '-build'));
+                $regularImages = $images->filter(fn ($image): bool => ! str_starts_with($image['tag'], 'pr-') && ! str_ends_with($image['tag'], '-build'));
 
                 // Filter out the images in use from regular images and sort by creation date
                 $sortedRegularImages = $regularImages
@@ -441,7 +441,7 @@ class CleanupDocker implements ShouldBeUnique
     {
         return $imageRefs
             ->chunk(100)
-            ->map(fn (Collection $chunk) => 'docker rmi '.$chunk->map(fn (string $ref) => escapeshellarg($ref))->implode(' ').' 2>/dev/null || true')
+            ->map(fn (Collection $chunk): string => 'docker rmi '.$chunk->map(fn (string $ref) => escapeshellarg($ref))->implode(' ').' 2>/dev/null || true')
             ->values();
     }
 }

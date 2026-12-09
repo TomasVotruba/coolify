@@ -354,7 +354,7 @@ class ServerDockerCleanupController extends Controller
         $request->validate(apiPaginationRules());
         [$executions, $headers] = apiPaginate($server->dockerCleanupExecutions()->orderBy('created_at', 'desc')->orderBy('id', 'desc'), $request, 20, alwaysPaginate: true);
         $executions = $executions
-            ->map(fn ($execution) => [
+            ->map(fn ($execution): array => [
                 'uuid' => $execution->uuid,
                 'status' => $execution->status,
                 'message' => $execution->message,

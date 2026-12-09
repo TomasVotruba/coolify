@@ -111,7 +111,7 @@ class HorizonManage extends Command
             }
             $jobIds = multiselect(
                 label: 'Which job to delete?',
-                options: collect($failedJobsTable)->mapWithKeys(fn ($job) => [$job['id'] => $job['id'].' - '.$job['name']])->toArray(),
+                options: collect($failedJobsTable)->mapWithKeys(fn ($job): array => [$job['id'] => $job['id'].' - '.$job['name']])->toArray(),
             );
             foreach ($jobIds as $jobId) {
                 Artisan::queue('horizon:forget', ['id' => $jobId]);

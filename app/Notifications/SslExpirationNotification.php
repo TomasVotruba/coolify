@@ -19,7 +19,7 @@ class SslExpirationNotification extends CustomEmailNotification
     {
         $this->onQueue('high');
         $this->resources = collect($resources);
-        $this->urls = $this->resources->mapWithKeys(fn ($resource) => [
+        $this->urls = $this->resources->mapWithKeys(fn ($resource): array => [
             $resource->name => base_url().'/project/'.data_get($resource, 'environment.project.uuid').'/environment/'.data_get($resource, 'environment.uuid')."/database/{$resource->uuid}",
         ])->all();
     }

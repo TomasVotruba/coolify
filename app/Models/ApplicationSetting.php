@@ -235,7 +235,7 @@ class ApplicationSetting extends Model
         }
 
         $count = trim((string) $this->gpu_count);
-        $deviceIds = str((string) $this->gpu_device_ids)->explode(',')->map(fn (string $id) => trim($id))->filter(fn (string $id) => $id !== '')->values()->all();
+        $deviceIds = str((string) $this->gpu_device_ids)->explode(',')->map(fn (string $id) => trim($id))->filter(fn (string $id): bool => $id !== '')->values()->all();
         if ($count !== '') {
             $device['count'] = $count === 'all' ? 'all' : (int) $count;
         } elseif ($deviceIds !== []) {

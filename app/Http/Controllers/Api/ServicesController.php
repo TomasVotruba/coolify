@@ -2748,7 +2748,7 @@ class ServicesController extends Controller
                 return response()->json([
                     'message' => 'Validation failed.',
                     'errors' => collect($typeSpecificInvalidFields)
-                        ->mapWithKeys(fn ($field) => [$field => "Field '{$field}' is not valid for type 'persistent'."]),
+                        ->mapWithKeys(fn ($field): array => [$field => "Field '{$field}' is not valid for type 'persistent'."]),
                 ], 422);
             }
 
@@ -2768,7 +2768,7 @@ class ServicesController extends Controller
             return response()->json([
                 'message' => 'Validation failed.',
                 'errors' => collect($typeSpecificInvalidFields)
-                    ->mapWithKeys(fn ($field) => [$field => "Field '{$field}' is not valid for type 'file'."]),
+                    ->mapWithKeys(fn ($field): array => [$field => "Field '{$field}' is not valid for type 'file'."]),
             ], 422);
         }
 
@@ -3111,7 +3111,7 @@ class ServicesController extends Controller
                 return response()->json([
                     'message' => 'Validation failed.',
                     'errors' => collect($typeSpecificInvalidFields)
-                        ->mapWithKeys(fn ($field) => [$field => "Field '{$field}' is not valid for type '{$request->type}'."]),
+                        ->mapWithKeys(fn ($field): array => [$field => "Field '{$field}' is not valid for type '{$request->type}'."]),
                 ], 422);
             }
         }

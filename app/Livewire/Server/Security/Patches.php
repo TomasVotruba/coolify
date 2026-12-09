@@ -116,7 +116,7 @@ class Patches extends Component
     public function toggleAllPackages(): void
     {
         $search = trim($this->search);
-        $matching = array_values(array_filter($this->savedPackages(), fn (string $package) => $search === '' || str($package)->contains($search, ignoreCase: true)));
+        $matching = array_values(array_filter($this->savedPackages(), fn (string $package): bool => $search === '' || str($package)->contains($search, ignoreCase: true)));
         $this->selectedPackages = array_diff($matching, $this->selectedPackages) === []
             ? array_values(array_diff($this->selectedPackages, $matching))
             : array_values(array_unique([...$this->selectedPackages, ...$matching]));
@@ -348,7 +348,7 @@ class Patches extends Component
     public function render()
     {
         $updates = collect(data_get($this->result, 'updates', []))
-            ->sortBy(fn ($update) => [data_get($update, 'security') ? 0 : 1, filled(data_get($update, 'risk')) ? 0 : 1, data_get($update, 'package')])
+            ->sortBy(fn ($update): array => [data_get($update, 'security') ? 0 : 1, filled(data_get($update, 'risk')) ? 0 : 1, data_get($update, 'package')])
             ->values();
         $search = trim($this->search);
         $matchingUpdates = $search === '' ? $updates : $updates

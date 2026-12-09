@@ -100,7 +100,7 @@ class ListGithubRepositories extends Tool
                 $page++;
             }
 
-            $summaries = $repositories->map(fn ($repo) => [
+            $summaries = $repositories->map(fn ($repo): array => [
                 'id' => data_get($repo, 'id'),
                 'name' => data_get($repo, 'name'),
                 'full_name' => data_get($repo, 'full_name'),

@@ -59,7 +59,7 @@ final class ResourceTrafficReport
             'overview' => self::overview($result['overview']),
             'latency_approximate' => $result['latencyApproximate'],
             'uniques_approximate' => $result['uniquesApproximate'],
-            'series' => array_map(fn (array $bucket) => [
+            'series' => array_map(fn (array $bucket): array => [
                 'bucket' => $bucket['bucket'],
                 's2xx' => $bucket['s2xx'],
                 's3xx' => $bucket['s3xx'],
@@ -71,7 +71,7 @@ final class ResourceTrafficReport
                 'unique_visitors' => $bucket['uniqueVisitors'],
                 'p95' => $bucket['p95'],
             ], $aggregator->series()),
-            'top_paths' => array_map(fn (array $path) => [
+            'top_paths' => array_map(fn (array $path): array => [
                 'path' => $path['path'],
                 'domain' => $path['domain'],
                 'requests' => $path['requests'],
@@ -80,7 +80,7 @@ final class ResourceTrafficReport
                 's5xx' => $path['s5xx'],
                 'p95' => $path['p95'],
             ], $aggregator->topPaths()),
-            'breakdowns' => array_map(fn (array $rows) => array_map(fn (array $row) => [
+            'breakdowns' => array_map(fn (array $rows) => array_map(fn (array $row): array => [
                 'value' => $row['value'],
                 'requests' => $row['requests'],
                 'bytes_out' => $row['bytesOut'],

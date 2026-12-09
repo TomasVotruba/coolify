@@ -54,13 +54,13 @@ class DynamicConfigurations extends Component
         $proxy_path = $this->server->proxyPath();
         $fileLimit = self::MAX_CONFIGURATION_FILES + 1;
         $files = instant_remote_process(["mkdir -p $proxy_path/dynamic && ls -1 {$proxy_path}/dynamic | head -n {$fileLimit}"], $this->server);
-        $files = collect(explode("\n", $files))->filter(fn ($file) => ! empty($file));
+        $files = collect(explode("\n", $files))->filter(fn ($file): bool => ! empty($file));
         $files = $files->map(fn ($file) => trim($file));
         $files = $files->sort();
         if (! auth()->user()?->can('update', $this->server)) {
             // Members see file names only; contents can hold credentials.
             $this->contents = $files->take(self::MAX_CONFIGURATION_FILES)
-                ->mapWithKeys(fn ($file) => [str_replace('.', '|', $file) => null]);
+                ->mapWithKeys(fn ($file): array => [str_replace('.', '|', $file) => null]);
             $this->dispatch('$refresh');
 
             return;

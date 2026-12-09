@@ -340,7 +340,7 @@ class StandaloneInfluxdb extends BaseModel
     protected function internalDbUrl(): Attribute
     {
         return new Attribute(
-            get: fn () => "http://{$this->uuid}:".self::HTTP_PORT,
+            get: fn (): string => "http://{$this->uuid}:".self::HTTP_PORT,
         );
     }
 

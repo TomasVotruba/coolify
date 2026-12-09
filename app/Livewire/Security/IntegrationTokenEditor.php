@@ -173,7 +173,7 @@ class IntegrationTokenEditor extends Component
             ->withCount('managedRecords')
             ->orderBy('name')
             ->get()
-            ->map(fn ($zone) => [
+            ->map(fn ($zone): array => [
                 'id' => $zone->id,
                 'name' => $zone->name,
                 'account_name' => $zone->account_name,

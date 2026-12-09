@@ -24,7 +24,7 @@ class ManageDevelopmentQemuVmCommand extends Command
         $profiles = config('development-qemu.profiles');
         $profileNames = $this->argument('profiles') ?: multiselect(
             label: 'Which QEMU servers should be started and seeded?',
-            options: collect($profiles)->mapWithKeys(fn (array $profile, string $key) => [$key => $profile['label']])->all(),
+            options: collect($profiles)->mapWithKeys(fn (array $profile, string $key): array => [$key => $profile['label']])->all(),
             required: true,
         );
 

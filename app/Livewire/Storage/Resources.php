@@ -246,7 +246,7 @@ class Resources extends Component
             ->where('save_s3', true)
             ->with('database')
             ->get()
-            ->groupBy(fn ($backup) => $backup->database_type.'-'.$backup->database_id);
+            ->groupBy(fn ($backup): string => $backup->database_type.'-'.$backup->database_id);
 
         $allStorages = S3Storage::where('team_id', $this->storage->team_id)
             ->orderBy('name')

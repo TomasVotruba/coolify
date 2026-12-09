@@ -666,7 +666,7 @@ class ImportForm extends Component
             $this->availableS3Storages = S3Storage::ownedByCurrentTeamAPI((int) $this->resourceTeamId(), ['id', 'name', 'description'])
                 ->where('is_usable', true)
                 ->get()
-                ->map(fn ($s) => ['id' => $s->id, 'name' => $s->name, 'description' => $s->description])
+                ->map(fn ($s): array => ['id' => $s->id, 'name' => $s->name, 'description' => $s->description])
                 ->toArray();
         } catch (\Throwable $e) {
             $this->availableS3Storages = [];

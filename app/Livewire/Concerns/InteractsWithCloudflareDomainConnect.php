@@ -110,7 +110,7 @@ trait InteractsWithCloudflareDomainConnect
         $this->showCloudflareAutoconfigureModal = false;
 
         $openScript = collect($urls)
-            ->map(fn (string $url) => 'window.open('.Js::from($url).', "_blank", "noopener,noreferrer");')
+            ->map(fn (string $url): string => 'window.open('.Js::from($url).', "_blank", "noopener,noreferrer");')
             ->implode("\n");
 
         $this->js($openScript);
@@ -199,7 +199,7 @@ trait InteractsWithCloudflareDomainConnect
         if ($onlyNeedingDns) {
             $hosts = array_values(array_filter(
                 $hosts,
-                fn (string $host) => ! isset($workingHosts[$host])
+                fn (string $host): bool => ! isset($workingHosts[$host])
             ));
         }
 

@@ -237,7 +237,7 @@ class ScheduledJobDeliveryService
             ->selectRaw('status, count(*) as aggregate')
             ->groupBy('status')
             ->pluck('aggregate', 'status')
-            ->map(fn ($count) => (int) $count)
+            ->map(fn ($count): int => (int) $count)
             ->all();
     }
 

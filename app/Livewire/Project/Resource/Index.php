@@ -227,7 +227,7 @@ class Index extends Component
     {
         $linked = $this->configStatus() !== null && $this->configStatus()['state'] !== 'paused';
 
-        return $items->map(fn ($item) => [
+        return $items->map(fn ($item): array => [
             'uuid' => $item->uuid,
             'name' => $item->name,
             'type' => $type,
@@ -249,7 +249,7 @@ class Index extends Component
                     'name' => $item->destination?->server?->name ?? 'Unknown',
                 ],
             ],
-            'tags' => $item->tags->map(fn ($tag) => [
+            'tags' => $item->tags->map(fn ($tag): array => [
                 'id' => $tag->id,
                 'name' => $tag->name,
             ])->values()->toArray(),

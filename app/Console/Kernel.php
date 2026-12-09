@@ -138,7 +138,7 @@ class Kernel extends ConsoleKernel
     {
         $concurrent = $this->scheduledJobsDispatchMode() === 'concurrent';
         $commands = $concurrent
-            ? array_map(fn (string $type) => "scheduled:dispatch --type={$type}", array_keys(ScheduledJobManager::TYPES))
+            ? array_map(fn (string $type): string => "scheduled:dispatch --type={$type}", array_keys(ScheduledJobManager::TYPES))
             : ['scheduled:dispatch'];
 
         foreach ($commands as $command) {

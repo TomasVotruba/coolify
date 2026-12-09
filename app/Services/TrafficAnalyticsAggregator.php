@@ -251,7 +251,7 @@ class TrafficAnalyticsAggregator
      */
     public static function topByRequests(array $rows, int $limit = 50): array
     {
-        usort($rows, fn ($a, $b) => $b['requests'] <=> $a['requests']);
+        usort($rows, fn ($a, $b): int => $b['requests'] <=> $a['requests']);
 
         return array_slice($rows, 0, $limit);
     }

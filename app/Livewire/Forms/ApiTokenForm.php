@@ -56,7 +56,7 @@ class ApiTokenForm extends Form
             'description' => $token->name,
             'permissions' => $permissions,
             'scopeMode' => $token->scopes === null ? 'team' : 'selected',
-            'selectedScopes' => array_map(fn (Grant $scope) => "{$scope->scope->value}:{$scope->uuid}", Grant::listFrom($token->scopes)),
+            'selectedScopes' => array_map(fn (Grant $scope): string => "{$scope->scope->value}:{$scope->uuid}", Grant::listFrom($token->scopes)),
             'expiresInDays' => self::KEEP_EXPIRY,
             'keepLabel' => 'Keep current ('.($token->expires_at?->isPast() ? 'expired '.$currentExpiry : $currentExpiry).')',
         ];

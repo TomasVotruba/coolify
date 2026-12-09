@@ -747,7 +747,7 @@ class ScanImage
         [$payload, $cut] = $this->readPayload($grype);
         $report = (new GrypeReportParser)->parse($payload);
         $findings = $report['findings'];
-        usort($findings, fn (Finding $a, Finding $b) => ($b->risk ?? 0.0) <=> ($a->risk ?? 0.0));
+        usort($findings, fn (Finding $a, Finding $b): int => ($b->risk ?? 0.0) <=> ($a->risk ?? 0.0));
 
         return ['findings' => $findings, 'eol' => $report['eol'], 'truncated' => $report['truncated'] || $cut];
     }

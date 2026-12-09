@@ -410,7 +410,7 @@ class SecretManagerController extends Controller
     private function sourceData(Model $resource, string $name): array
     {
         $links = $resource->secretManagerLinks()->with('integrationToken')->get()->sortBy(fn (SecretManagerLink $link) => $link->sourceName())->values();
-        $link = $links->first(fn (SecretManagerLink $link) => $link->sourceName() === $name);
+        $link = $links->first(fn (SecretManagerLink $link): bool => $link->sourceName() === $name);
 
         return [
             'name' => $name,

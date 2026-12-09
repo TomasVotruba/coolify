@@ -81,7 +81,7 @@ class ListServices extends Tool
         }
 
         $summaries = $services
-            ->map(fn ($svc) => [
+            ->map(fn ($svc): array => [
                 'uuid' => $svc->uuid,
                 'name' => $svc->name,
                 'status' => $svc->status ?? null,
@@ -99,7 +99,7 @@ class ListServices extends Tool
             'server_uuid' => $serverUuid,
             'status' => $status,
             'name' => $name,
-        ], fn ($v) => $v !== null);
+        ], fn ($v): bool => $v !== null);
 
         return $this->mcpSuccess($request, $this->respond(
             $summaries,

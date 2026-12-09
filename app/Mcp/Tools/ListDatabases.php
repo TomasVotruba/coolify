@@ -64,7 +64,7 @@ class ListDatabases extends Tool
             'server_uuid' => $serverUuid,
             'status' => $status,
             'name' => $name,
-        ], fn ($v) => $v !== null);
+        ], fn ($v): bool => $v !== null);
 
         [$total, $rows] = StandaloneDatabaseList::inSnapshot(function () use ($teamId, $projectUuid, $environmentUuid, $serverUuid, $status, $name, $args) {
             $databases = StandaloneDatabaseList::query($teamId, [
@@ -79,7 +79,7 @@ class ListDatabases extends Tool
         });
 
         $summaries = $rows
-            ->map(fn ($row) => [
+            ->map(fn ($row): array => [
                 'uuid' => $row->uuid,
                 'name' => $row->name,
                 'status' => $row->status,

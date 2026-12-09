@@ -148,17 +148,17 @@ class Analytics extends Component
                 ->values();
 
             $this->serverOptions = $this->servers
-                ->mapWithKeys(fn (Server $server) => [$server->uuid => $server->name])
+                ->mapWithKeys(fn (Server $server): array => [$server->uuid => $server->name])
                 ->all();
 
             $eligibleDisabled = $allServers
-                ->filter(fn (Server $server) => ! $server->isTrafficAnalyticsEnabled()
+                ->filter(fn (Server $server): bool => ! $server->isTrafficAnalyticsEnabled()
                     && ! $server->isSwarm()
                     && ! $server->isBuildServer())
                 ->values();
 
             $this->eligibleDisabledServers = $eligibleDisabled
-                ->map(fn (Server $server) => ['uuid' => $server->uuid, 'name' => $server->name])
+                ->map(fn (Server $server): array => ['uuid' => $server->uuid, 'name' => $server->name])
                 ->all();
             $this->nudgeKey = substr(md5($eligibleDisabled->pluck('uuid')->sort()->implode(',')), 0, 12);
 
@@ -243,7 +243,7 @@ class Analytics extends Component
             });
 
         // Flat uuid => name map, used to validate a bookmarked ?app= filter.
-        $options = $resources->mapWithKeys(fn (TrafficResource $resource) => [$resource->uuid() => $resource->name()])->all();
+        $options = $resources->mapWithKeys(fn (TrafficResource $resource): array => [$resource->uuid() => $resource->name()])->all();
         asort($options);
         $this->appOptions = $options;
 
@@ -310,13 +310,13 @@ class Analytics extends Component
         if ($this->appUuid !== '') {
             $server = $this->selectedResource()?->server();
 
-            return $server && $this->servers->contains(fn (Server $s) => $s->uuid === $server->uuid)
+            return $server && $this->servers->contains(fn (Server $s): bool => $s->uuid === $server->uuid)
                 ? collect([$server])
                 : collect();
         }
 
         if ($this->serverUuid !== '') {
-            return $this->servers->filter(fn (Server $s) => $s->uuid === $this->serverUuid)->values();
+            return $this->servers->filter(fn (Server $s): bool => $s->uuid === $this->serverUuid)->values();
         }
 
         return $this->servers;
@@ -348,7 +348,7 @@ class Analytics extends Component
         $appRows = [];
         $hostTotals = [];
 
-        $clients = $servers->mapWithKeys(fn (Server $server) => [$server->uuid => $this->trafficClient($server)]);
+        $clients = $servers->mapWithKeys(fn (Server $server): array => [$server->uuid => $this->trafficClient($server)]);
         if ($resource === null) {
             SentinelTrafficClient::prefetchServerWideConcurrently($clients, $from, $to, $this->range, appsLimit: self::MAX_LEADERBOARD_APPS);
         }

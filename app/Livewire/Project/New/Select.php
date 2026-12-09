@@ -356,7 +356,7 @@ class Select extends Component
     private function serviceTemplateLastUpdatedMap(Collection $services): array
     {
         return $services
-            ->mapWithKeys(fn ($service, $serviceName) => [
+            ->mapWithKeys(fn ($service, $serviceName): array => [
                 (string) $serviceName => $this->serviceTemplateLastUpdatedFromPayload($service)
                     ?? $this->serviceTemplateLastUpdated((string) $serviceName),
             ])

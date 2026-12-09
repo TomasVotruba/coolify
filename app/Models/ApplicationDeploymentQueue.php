@@ -60,7 +60,7 @@ class ApplicationDeploymentQueue extends Model
     {
         foreach (app(AccessResolver::class)->currentLayers() as $layer) {
             if (! $layer->coversWholeTeam()) {
-                return $query->whereIn('application_id', Application::query()->pluck('id')->map(fn ($id) => (string) $id));
+                return $query->whereIn('application_id', Application::query()->pluck('id')->map(fn ($id): string => (string) $id));
             }
         }
 
@@ -235,7 +235,7 @@ class ApplicationDeploymentQueue extends Model
             ->withoutGlobalScope('withRelations')
             ->whereRelation('environment.project.team', 'id', $teamId)
             ->pluck('id')
-            ->map(fn ($id) => (string) $id);
+            ->map(fn ($id): string => (string) $id);
     }
 
     public function server(): Attribute

@@ -93,7 +93,7 @@ trait BuildsMetricsChartPayload
         }
         ksort($map);
 
-        return array_map(fn ($ts, $value) => [(int) $ts, $value], array_keys($map), array_values($map));
+        return array_map(fn ($ts, $value): array => [(int) $ts, $value], array_keys($map), array_values($map));
     }
 
     /**

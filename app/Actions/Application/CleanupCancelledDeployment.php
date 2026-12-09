@@ -63,7 +63,7 @@ class CleanupCancelledDeployment
     {
         $serverIds = collect([$deployment->build_server_id, $deployment->server_id])
             ->reject(fn ($id) => is_null($id))
-            ->map(fn ($id) => (int) $id)
+            ->map(fn ($id): int => (int) $id)
             ->unique()
             ->values();
 

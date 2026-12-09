@@ -1472,11 +1472,11 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
         $builtImages = $services->filter(fn ($service) => filled(data_get($service, 'build')))->pluck('image')->filter();
 
         return $services
-            ->filter(fn ($service) => filled(data_get($service, 'image'))
+            ->filter(fn ($service): bool => filled(data_get($service, 'image'))
                 && blank(data_get($service, 'build'))
                 && ! $builtImages->contains(data_get($service, 'image')))
             ->keys()
-            ->map(fn ($service) => (string) $service)
+            ->map(fn ($service): string => (string) $service)
             ->values();
     }
 
@@ -2279,7 +2279,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
         $buildSettings = collect((new ApplicationConfigurationSnapshot($this->application))->toArray()['sections'])
             ->flatMap(fn (array $section) => $section['items'])
             ->where('impact', 'build')
-            ->mapWithKeys(fn (array $item) => [$item['key'] => $item['compare_value']]);
+            ->mapWithKeys(fn (array $item): array => [$item['key'] => $item['compare_value']]);
 
         return hash('sha256', json_encode([$buildSettings, $buildEnvironment->values(), $this->coolify_variables]));
     }
@@ -2326,9 +2326,9 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
         }
 
         $images = collect(data_get($composeFile, 'services', []))
-            ->filter(fn ($service) => data_get($service, 'build') !== null)
-            ->map(fn ($service, $name) => [data_get($service, 'image'), "{$this->application->uuid}_{$name}:{$this->commit}"]);
-        if ($images->isEmpty() || $images->contains(fn (array $image) => $image[0] !== $image[1])) {
+            ->filter(fn ($service): bool => data_get($service, 'build') !== null)
+            ->map(fn ($service, $name): array => [data_get($service, 'image'), "{$this->application->uuid}_{$name}:{$this->commit}"]);
+        if ($images->isEmpty() || $images->contains(fn (array $image): bool => $image[0] !== $image[1])) {
             return false;
         }
 
@@ -2341,7 +2341,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
             'save' => 'compose_image_fingerprints',
         ]);
         $fingerprints = $this->trimmedSavedOutput('compose_image_fingerprints')->explode("\n")->map(fn (string $line) => trim($line));
-        if ($fingerprints->count() !== $images->count() || $fingerprints->contains(fn (string $fingerprint) => $fingerprint !== $this->docker_compose_build_fingerprint)) {
+        if ($fingerprints->count() !== $images->count() || $fingerprints->contains(fn (string $fingerprint): bool => $fingerprint !== $this->docker_compose_build_fingerprint)) {
             return false;
         }
 
@@ -2761,7 +2761,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
             if ($this->previewGetsProductionRuntimeFallback()) {
                 $previewKeys = $this->application->environment_variables_preview()->pluck('key')->all();
                 $sorted_environment_variables
-                    ->filter(fn (EnvironmentVariable $env) => $env->is_runtime && ! in_array($env->key, $previewKeys, true) && ! $this->shouldOmitBlankComposeEnvironmentVariable($env))
+                    ->filter(fn (EnvironmentVariable $env): bool => $env->is_runtime && ! in_array($env->key, $previewKeys, true) && ! $this->shouldOmitBlankComposeEnvironmentVariable($env))
                     ->each(fn (EnvironmentVariable $env) => $envs->push($this->runtimeEnvironmentAssignment($env)));
             }
 
@@ -3435,7 +3435,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
 
         $previewVariables = $this->application->environment_variables_preview()->get();
         $skippedKeys = $previewVariables->whereIn('id', $this->previewVariableIdsWithProductionValues())
-            ->reject(fn (EnvironmentVariable $env) => $this->build_pack === 'dockercompose' && $this->isGeneratedDockerComposeEnvironmentVariable($env))
+            ->reject(fn (EnvironmentVariable $env): bool => $this->build_pack === 'dockercompose' && $this->isGeneratedDockerComposeEnvironmentVariable($env))
             ->pluck('key');
         if ($skippedKeys->isNotEmpty()) {
             $this->application_deployment_queue->addLogEntry('⚠️ Public PR deployments are on or "Use production values in previews" is off, so this preview does not get the preview variables that still have the production value: '.$skippedKeys->implode(', '), 'stderr');
@@ -3446,7 +3446,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
         $passesBuildtimeVariables = $this->deploymentPassesBuildtimeVariables();
         $missingKeys = $this->application->environment_variables()->get()
             ->reject(fn (EnvironmentVariable $env) => $previewVariables->contains('key', $env->key))
-            ->reject(fn (EnvironmentVariable $env) => $this->build_pack === 'dockercompose' && $this->isGeneratedDockerComposeEnvironmentVariable($env))
+            ->reject(fn (EnvironmentVariable $env): bool => $this->build_pack === 'dockercompose' && $this->isGeneratedDockerComposeEnvironmentVariable($env))
             ->map(function (EnvironmentVariable $env) use ($getsRuntimeFallback, $passesBuildtimeVariables): ?string {
                 $missingAtRuntime = $env->is_runtime && ! $getsRuntimeFallback;
                 $missingAtBuildtime = $env->is_buildtime && $passesBuildtimeVariables;
@@ -3816,7 +3816,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
             return false;
         }
         $oldContainerNames = getCurrentApplicationContainerStatus($this->server, $this->application, $this->pull_request_id)
-            ->filter(fn ($container) => data_get($container, 'State') === 'running' && ! in_array(data_get($container, 'Names'), $this->newContainerNames(), true))
+            ->filter(fn ($container): bool => data_get($container, 'State') === 'running' && ! in_array(data_get($container, 'Names'), $this->newContainerNames(), true))
             ->pluck('Names');
         if ($oldContainerNames->isEmpty()) {
             return false;
@@ -3857,7 +3857,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
 
         return collect(preg_split('/\R/', trim((string) $output)))
             ->map(fn (string $labels) => collect(json_decode($labels, true) ?: [])
-                ->filter(fn ($value, string $key) => str_starts_with($key, 'traefik.') || str_starts_with($key, 'caddy'))
+                ->filter(fn ($value, string $key): bool => str_starts_with($key, 'traefik.') || str_starts_with($key, 'caddy'))
                 ->sortKeys()
                 ->all());
     }
@@ -3867,7 +3867,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
      */
     private function hasTraefikRetryLabel(array $labels): bool
     {
-        return collect($labels)->keys()->contains(fn (string $key) => str_starts_with($key, 'traefik.http.middlewares.retry-') && str_ends_with($key, '.retry.attempts'));
+        return collect($labels)->keys()->contains(fn (string $key): bool => str_starts_with($key, 'traefik.http.middlewares.retry-') && str_ends_with($key, '.retry.attempts'));
     }
 
     private function health_check()
@@ -4688,7 +4688,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
         // The file also has the built-in keys (gitProviderHostKeys()); they are not saved for the application.
         $newLines = array_values(array_filter(
             array_diff(gitKnownHostsLines((string) $this->saved_outputs->get('git_ssh_known_hosts')), gitProviderHostKeys()),
-            fn (string $line) => ! in_array($hostAndKeyType($line), $savedHostsAndKeyTypes, true),
+            fn (string $line): bool => ! in_array($hostAndKeyType($line), $savedHostsAndKeyTypes, true),
         ));
         if ($newLines === []) {
             return;
@@ -6619,7 +6619,7 @@ COPY ./nginx.conf /etc/nginx/conf.d/default.conf");
     {
         $names = $containers->pluck('Names')->filter();
         if ($this->pull_request_id === 0) {
-            $names = $names->reject(fn (string $name) => in_array($name, $this->newContainerNames(), true) || $name === addPreviewDeploymentSuffix($this->container_name, $this->pull_request_id));
+            $names = $names->reject(fn (string $name): bool => in_array($name, $this->newContainerNames(), true) || $name === addPreviewDeploymentSuffix($this->container_name, $this->pull_request_id));
         }
         if ($this->containerNamesBeforeRollingUpdate !== null) {
             $names = $names->filter(fn (string $name) => in_array($name, $this->containerNamesBeforeRollingUpdate, true));
@@ -7486,9 +7486,9 @@ COPY ./nginx.conf /etc/nginx/conf.d/default.conf");
         };
 
         $names = $variables->keys()
-            ->map(fn ($key) => (string) $key)
+            ->map(fn ($key): string => (string) $key)
             ->filter(fn (string $key) => ValidationPatterns::isValidEnvironmentVariableKey($key))
-            ->sortBy(fn (string $key) => str_starts_with($key, 'COOLIFY_') ? 1 : 0)
+            ->sortBy(fn (string $key): int => str_starts_with($key, 'COOLIFY_') ? 1 : 0)
             ->values();
 
         $message = "Skipping ARG injection for service {$serviceName}: {$reason}. Docker ignores build-time variables that the Dockerfile does not declare, so add 'ARG <NAME>' lines to the Dockerfile for the ones you need";
@@ -7941,14 +7941,14 @@ COPY ./nginx.conf /etc/nginx/conf.d/default.conf");
             ApplicationDeploymentStatus::FAILED->value,
             ApplicationDeploymentStatus::CANCELLED_BY_USER->value,
         ];
-        if ($deployments->contains(fn (ApplicationDeploymentQueue $deployment) => ! in_array($deployment->status, $endStatuses, true))) {
+        if ($deployments->contains(fn (ApplicationDeploymentQueue $deployment): bool => ! in_array($deployment->status, $endStatuses, true))) {
             return;
         }
         if (! Cache::add("multi-server-deployment-notified:{$parentDeploymentUuid}", true, now()->addDay())) {
             return;
         }
 
-        $unsuccessful = $deployments->first(fn (ApplicationDeploymentQueue $deployment) => $deployment->status !== ApplicationDeploymentStatus::FINISHED->value);
+        $unsuccessful = $deployments->first(fn (ApplicationDeploymentQueue $deployment): bool => $deployment->status !== ApplicationDeploymentStatus::FINISHED->value);
         // Additional servers pull the image and do not clone, so only the main deployment has the commit message.
         $parentDeployment = ApplicationDeploymentQueue::query()->where('deployment_uuid', $parentDeploymentUuid)->first();
         $this->application->environment->project->team?->notify($unsuccessful
@@ -7991,7 +7991,7 @@ COPY ./nginx.conf /etc/nginx/conf.d/default.conf");
     private function queueHelperContainerCleanup(): void
     {
         try {
-            $serverIds = array_filter([$this->application_deployment_queue->server_id, $this->application_deployment_queue->build_server_id], fn ($id) => $id !== null);
+            $serverIds = array_filter([$this->application_deployment_queue->server_id, $this->application_deployment_queue->build_server_id], fn ($id): bool => $id !== null);
             Server::query()->whereKey($serverIds)->get()->each(
                 fn (Server $server) => CleanupHelperContainersJob::dispatch($server)->delay(now()->addMinutes(self::FAILED_HELPER_CLEANUP_DELAY_MINUTES))
             );

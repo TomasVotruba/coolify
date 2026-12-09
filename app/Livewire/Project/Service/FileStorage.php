@@ -436,7 +436,7 @@ class FileStorage extends Component
         $this->auditStorageChange($this->resource, 'updated', $this->fileStorage, array_filter([
             'changed_fields' => $changedFields,
             'operation' => $operation,
-        ], fn ($value) => $value !== null));
+        ], fn ($value): bool => $value !== null));
     }
 
     /**

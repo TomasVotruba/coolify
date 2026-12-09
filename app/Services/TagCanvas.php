@@ -37,7 +37,7 @@ class TagCanvas
                 ['id' => SharedVariableCanvas::RESOURCES_ZONE, 'name' => 'Other resources', 'icon' => 'service'],
             ],
             'nodes' => $tags
-                ->map(fn (Tag $tag) => [
+                ->map(fn (Tag $tag): array => [
                     'id' => $this->nodeId($tag),
                     'type' => 'tag',
                     'name' => $tag->name,

@@ -28,7 +28,7 @@ class ConfigExporter
             ->where('id', '!=', 0)
             ->orderBy('id')
             ->get()
-            ->map(fn ($model) => [$adapter, $model]));
+            ->map(fn ($model): array => [$adapter, $model]));
         // Managed resources keep their keys, so a proposed key never takes one of them.
         $taken = $models->pluck('1.config_key')->filter()->flip()->all();
         if ($only !== null) {

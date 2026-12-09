@@ -34,8 +34,8 @@ trait HasMaintenancePage
     public function maintenanceRoutes(): Collection
     {
         return $this->parsedMaintenanceDomains()
-            ->filter(fn (array $route) => preg_match('#^/[A-Za-z0-9/._~%-]*$#', $route['path']) === 1)
-            ->unique(fn (array $route) => "{$route['scheme']}://{$route['host']}{$route['path']}")
+            ->filter(fn (array $route): bool => preg_match('#^/[A-Za-z0-9/._~%-]*$#', $route['path']) === 1)
+            ->unique(fn (array $route): string => "{$route['scheme']}://{$route['host']}{$route['path']}")
             ->values();
     }
 
@@ -129,7 +129,7 @@ trait HasMaintenancePage
         }
 
         return $this->maintenanceRoutes()
-            ->map(fn (array $route) => [
+            ->map(fn (array $route): array => [
                 'address' => caddySiteAddress($route['scheme'], $route['host'], $route['force_https']),
                 'path' => "{$route['path']}*",
             ])
@@ -184,7 +184,7 @@ trait HasMaintenancePage
         $values = $this->maintenanceLabelValues($labels);
 
         return collect($values)
-            ->filter(fn (string $value, string $key) => preg_match('/^caddy(_\d+)?$/', $key) === 1)
+            ->filter(fn (string $value, string $key): bool => preg_match('/^caddy(_\d+)?$/', $key) === 1)
             ->map(function (string $address, string $key) use ($values): ?array {
                 $address = trim($address);
                 $path = trim($values["{$key}.handle_path"] ?? $values["{$key}.handle"] ?? '') ?: '/*';

@@ -38,8 +38,8 @@ class GetRollbackImages
             $images = str($output)->trim()->explode("\n")
                 ->map(fn (string $line) => explode('#', $line))
                 // Exact repository match only, so other images with a similar name are not listed.
-                ->filter(fn (array $parts) => in_array($parts[0], $repositories, true) && filled($parts[1] ?? null))
-                ->map(fn (array $parts) => [
+                ->filter(fn (array $parts): bool => in_array($parts[0], $repositories, true) && filled($parts[1] ?? null))
+                ->map(fn (array $parts): array => [
                     'tag' => $parts[1],
                     'created_at' => $parts[2] ?? null,
                     'is_current' => $parts[1] === $current,
@@ -91,7 +91,7 @@ class GetRollbackImages
         if ($application->build_pack === 'dockercompose') {
             return collect($application->composeServicesWithoutParse())
                 ->keys()
-                ->map(fn (int|string $service) => "{$application->uuid}_{$service}")
+                ->map(fn (int|string $service): string => "{$application->uuid}_{$service}")
                 ->all();
         }
 
@@ -110,8 +110,8 @@ class GetRollbackImages
     private static function currentTag(Server $server, Application $application, array $repositories): ?string
     {
         $tags = getCurrentApplicationContainerStatus($server, $application, 0)
-            ->filter(fn ($container) => data_get($container, 'State') === 'running')
-            ->map(fn ($container) => (string) data_get($container, 'Image'))
+            ->filter(fn ($container): bool => data_get($container, 'State') === 'running')
+            ->map(fn ($container): string => (string) data_get($container, 'Image'))
             ->filter(fn (string $image) => collect($repositories)->contains(fn (string $repository) => str_starts_with($image, "{$repository}:")))
             ->map(fn (string $image) => self::imageTag($image))
             ->unique();

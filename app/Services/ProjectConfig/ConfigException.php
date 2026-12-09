@@ -11,7 +11,7 @@ class ConfigException extends RuntimeException
      */
     public function __construct(private readonly array $errors)
     {
-        parent::__construct(collect($errors)->map(fn (ConfigError $e) => ($e->path === '' ? '' : "{$e->path}: ").$e->message)->implode(' '));
+        parent::__construct(collect($errors)->map(fn (ConfigError $e): string => ($e->path === '' ? '' : "{$e->path}: ").$e->message)->implode(' '));
     }
 
     public static function at(string $path, string $message): self

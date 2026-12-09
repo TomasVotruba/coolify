@@ -110,7 +110,7 @@ class ResourceStartActivity
             ->latest()
             ->orderByDesc('id')
             ->get()
-            ->groupBy(fn (Activity $activity) => (string) data_get($activity, 'properties.type_uuid'))
+            ->groupBy(fn (Activity $activity): string => (string) data_get($activity, 'properties.type_uuid'))
             ->filter(fn (Collection $group) => self::isRunning($group->first()))
             ->keys()
             ->all();

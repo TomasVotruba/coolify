@@ -33,7 +33,7 @@ class Show extends Component
     {
         $this->privateKeys = PrivateKey::where('team_id', $this->server->team_id)->get()
             ->where('is_git_related', false)
-            ->sortBy(fn (PrivateKey $privateKey) => $privateKey->id !== $this->server->private_key_id)
+            ->sortBy(fn (PrivateKey $privateKey): bool => $privateKey->id !== $this->server->private_key_id)
             ->values();
     }
 

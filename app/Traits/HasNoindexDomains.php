@@ -19,7 +19,7 @@ trait HasNoindexDomains
     public function noindexDomains(): Collection
     {
         return collect($this->noindex_domains ?? [])
-            ->filter(fn ($domain) => is_string($domain) && filled($domain))
+            ->filter(fn ($domain): bool => is_string($domain) && filled($domain))
             ->map(fn (string $domain) => $this->normalizeNoindexDomain($domain))
             ->unique()
             ->values();
@@ -35,7 +35,7 @@ trait HasNoindexDomains
     public function setNoindexDomains(iterable $domains): void
     {
         $this->noindex_domains = collect($domains)
-            ->filter(fn ($domain) => is_string($domain) && filled($domain))
+            ->filter(fn ($domain): bool => is_string($domain) && filled($domain))
             ->map(fn (string $domain) => $this->normalizeNoindexDomain($domain))
             ->intersect($this->currentDomains())
             ->unique()

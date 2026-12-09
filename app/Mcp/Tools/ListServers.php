@@ -58,7 +58,7 @@ class ListServers extends Tool
             ->skip($args['offset'])
             ->take($args['per_page'])
             ->get()
-            ->map(fn ($s) => [
+            ->map(fn ($s): array => [
                 'uuid' => $s->uuid,
                 'name' => $s->name,
                 'ip' => $s->ip,
@@ -70,7 +70,7 @@ class ListServers extends Tool
 
         $extra = array_filter([
             'reachable' => $reachableFilter === null ? null : ($reachableFilter ? 'true' : 'false'),
-        ], fn ($v) => $v !== null);
+        ], fn ($v): bool => $v !== null);
 
         return $this->mcpSuccess($request, $this->respond(
             $summaries,

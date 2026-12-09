@@ -66,7 +66,7 @@ class ListResources extends Tool
             'type' => $typeFilter,
             'project_uuid' => $projectUuid,
             'tag' => $tagName,
-        ], fn ($v) => $v !== null);
+        ], fn ($v): bool => $v !== null);
 
         if ($union === null) {
             return $this->mcpSuccess($request, $this->respond(
@@ -246,7 +246,7 @@ class ListResources extends Tool
      */
     private function mapPageRows(Collection $rows): array
     {
-        $items = $rows->map(fn ($row) => [
+        $items = $rows->map(fn ($row): array => [
             'uuid' => $row->uuid,
             'name' => $row->name,
             'type' => $row->type,

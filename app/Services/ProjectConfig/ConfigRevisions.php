@@ -59,7 +59,7 @@ class ConfigRevisions
             'state_hash' => $plan->stateHash,
             'plan' => $plan->toArray(),
             'status' => $this->statusFor($link, $plan),
-            'error' => $plan->hasErrors() ? collect($plan->errors)->map(fn (ConfigError $e) => "{$e->path}: {$e->message}")->implode(' ') : null,
+            'error' => $plan->hasErrors() ? collect($plan->errors)->map(fn (ConfigError $e): string => "{$e->path}: {$e->message}")->implode(' ') : null,
         ]);
         if ($revision->status === ConfigRevisionStatus::WaitingApproval && $trigger !== 'api') {
             $link->environment->project->team?->notify(new ConfigApprovalNeeded($revision));

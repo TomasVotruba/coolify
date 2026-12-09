@@ -255,7 +255,7 @@ class Show extends Component
             $missing = self::USAGE_LIMIT - $rows->count();
             if ($typeMatches > 0 && $missing > 0) {
                 $rows = $rows->concat($query->orderBy('name')->limit($missing)->get()
-                    ->map(fn ($model) => ['type' => $type, 'name' => $model->name, 'url' => $url($model)]));
+                    ->map(fn ($model): array => ['type' => $type, 'name' => $model->name, 'url' => $url($model)]));
             }
         }
 

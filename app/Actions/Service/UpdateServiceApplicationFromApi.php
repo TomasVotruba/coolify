@@ -151,6 +151,6 @@ class UpdateServiceApplicationFromApi
             ->filter();
 
         return $hosts->contains(fn (string $host) => str_starts_with($host, 'www.'))
-            && $hosts->contains(fn (string $host) => ! str_starts_with($host, 'www.'));
+            && $hosts->contains(fn (string $host): bool => ! str_starts_with($host, 'www.'));
     }
 }

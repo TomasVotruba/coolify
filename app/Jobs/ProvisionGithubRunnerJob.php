@@ -193,14 +193,14 @@ class ProvisionGithubRunnerJob implements ShouldBeEncrypted, ShouldQueue
                 ->lockForUpdate()
                 ->with('server.settings')
                 ->get()
-                ->filter(fn (GithubRunnerConfig $config) => $config->server !== null
+                ->filter(fn (GithubRunnerConfig $config): bool => $config->server !== null
                     && $config->matchesLabels($execution->labels ?? [])
                     && ($config->allow_pull_requests || ! $execution->is_pull_request)
                     && $config->server->canBuildApplications()
                     && ! $config->server->isLocalhost()
                     && $config->server->isFunctional())
-                ->map(fn (GithubRunnerConfig $config) => ['config' => $config, 'occupied' => $config->occupiedRunnerCount()])
-                ->filter(fn (array $candidate) => $candidate['occupied'] < $candidate['config']->max_runners)
+                ->map(fn (GithubRunnerConfig $config): array => ['config' => $config, 'occupied' => $config->occupiedRunnerCount()])
+                ->filter(fn (array $candidate): bool => $candidate['occupied'] < $candidate['config']->max_runners)
                 ->sortBy('occupied')
                 ->first()['config'] ?? null;
 

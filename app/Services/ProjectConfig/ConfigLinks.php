@@ -154,7 +154,7 @@ class ConfigLinks
         }
         $attributes = ['read_server_id' => $server->id];
         if (filled($data['destination_uuid'] ?? null)) {
-            $destination = $server->destinations()->first(fn ($destination) => $destination->uuid === $data['destination_uuid'])
+            $destination = $server->destinations()->first(fn ($destination): bool => $destination->uuid === $data['destination_uuid'])
                 ?? throw ValidationException::withMessages(['destination_uuid' => ['Use a destination of the selected server.']]);
             $attributes += ['destination_type' => $destination->getMorphClass(), 'destination_id' => $destination->id];
         }

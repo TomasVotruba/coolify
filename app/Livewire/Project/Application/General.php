@@ -344,7 +344,7 @@ class General extends Component
         }
         if (isset($this->parsedServices) && ! ManagedResources::canUpdateIgnoringFile(auth()->user(), $this->application)) {
             $this->parsedServices = collect([
-                'services' => collect(data_get($this->parsedServices, 'services', []))->map(fn () => []),
+                'services' => collect(data_get($this->parsedServices, 'services', []))->map(fn (): array => []),
             ]);
         } elseif (isset($this->parsedServices)) {
             $this->parsedServices = redactLockedValuesInGeneratedCompose($this->parsedServices, $this->application);
@@ -661,7 +661,7 @@ class General extends Component
 
             // Convert back to original service names for storage
             $originalDomains = [];
-            $composeServiceNames = collect(data_get($this->parsedServices, 'services', []))->keys()->map(fn ($name) => (string) $name)->values()->all();
+            $composeServiceNames = collect(data_get($this->parsedServices, 'services', []))->keys()->map(fn ($name): string => (string) $name)->values()->all();
             foreach ($this->parsedServiceDomains as $key => $value) {
                 $originalServiceName = findComposeServiceName((string) $key, $composeServiceNames) ?? (string) $key;
                 $originalDomains[$originalServiceName] = $value;

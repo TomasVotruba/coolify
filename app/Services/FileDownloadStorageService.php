@@ -67,7 +67,7 @@ class FileDownloadStorageService
                 $rules = [];
             }
 
-            $rules = array_values(array_filter($rules, fn (array $rule) => ($rule['ID'] ?? null) !== self::LIFECYCLE_RULE_ID));
+            $rules = array_values(array_filter($rules, fn (array $rule): bool => ($rule['ID'] ?? null) !== self::LIFECYCLE_RULE_ID));
             $rules[] = [
                 'ID' => self::LIFECYCLE_RULE_ID,
                 'Filter' => ['Prefix' => self::PREFIX],
@@ -193,7 +193,7 @@ class FileDownloadStorageService
     public static function curlHeaderArgs(array $headers): string
     {
         return collect($headers)
-            ->map(fn (string $value, string $name) => '-H '.escapeshellarg("{$name}: {$value}"))
+            ->map(fn (string $value, string $name): string => '-H '.escapeshellarg("{$name}: {$value}"))
             ->implode(' ');
     }
 

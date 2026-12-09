@@ -248,9 +248,9 @@ class Index extends Component
             ->distinct()
             ->pluck('pull_request_id')
             ->merge($this->application->previews()->pluck('pull_request_id'))
-            ->map(fn ($pullRequestId) => (string) $pullRequestId)
+            ->map(fn ($pullRequestId): string => (string) $pullRequestId)
             ->unique()
-            ->sortByDesc(fn (string $pullRequestId) => (int) $pullRequestId)
+            ->sortByDesc(fn (string $pullRequestId): int => (int) $pullRequestId)
             ->values();
 
         if ($this->pull_request_id && ! $pullRequestIds->contains($this->pull_request_id)) {
@@ -260,7 +260,7 @@ class Index extends Component
         $this->pullRequestOptions = collect([
             ['value' => '', 'label' => 'All deployments'],
         ])
-            ->concat($pullRequestIds->map(fn ($pullRequestId) => [
+            ->concat($pullRequestIds->map(fn ($pullRequestId): array => [
                 'value' => $pullRequestId,
                 'label' => "Pull request #{$pullRequestId}",
             ]))
@@ -285,7 +285,7 @@ class Index extends Component
 
         $this->statusFilterOptions = collect($statusLabels)
             ->filter(fn (string $label, string $status) => $statuses->contains($status))
-            ->map(fn (string $label, string $status) => [
+            ->map(fn (string $label, string $status): array => [
                 'value' => "status:{$status}",
                 'label' => $label,
             ])
@@ -318,7 +318,7 @@ class Index extends Component
 
         $this->sourceFilterOptions = collect($sourceLabels)
             ->filter(fn (string $label, string $source) => $sourceKeys->contains($source))
-            ->map(fn (string $label, string $source) => [
+            ->map(fn (string $label, string $source): array => [
                 'value' => "source:{$source}",
                 'label' => $label,
             ])

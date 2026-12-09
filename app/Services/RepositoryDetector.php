@@ -108,7 +108,7 @@ AWK;
         return new RepositoryDetectionResult(
             dockerfiles: $this->sortByPreference(array_filter($data['dockerfiles'] ?? [], 'is_string'), '/^dockerfile$/i'),
             dockerComposeFiles: $this->sortByPreference(array_filter($data['dockerComposeFiles'] ?? [], 'is_string'), '/^docker-compose\.ya?ml$/i'),
-            envFiles: array_filter($data['envFiles'] ?? [], fn ($content) => is_string($content) || $content === null),
+            envFiles: array_filter($data['envFiles'] ?? [], fn ($content): bool => is_string($content) || $content === null),
             dockerfilePorts: $dockerfilePorts,
             configFile: is_string($data['configFile'] ?? null) ? $data['configFile'] : null,
         );

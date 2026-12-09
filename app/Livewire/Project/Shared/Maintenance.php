@@ -34,7 +34,7 @@ class Maintenance extends Component
      */
     public function getIsSupportedProperty(): bool
     {
-        return $this->resource->maintenanceServers()->contains(fn (Server $server) => ! $server->isSwarm()
+        return $this->resource->maintenanceServers()->contains(fn (Server $server): bool => ! $server->isSwarm()
             && in_array($server->proxyType(), [ProxyTypes::TRAEFIK->value, ProxyTypes::CADDY->value], true));
     }
 

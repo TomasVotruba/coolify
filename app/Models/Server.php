@@ -707,8 +707,8 @@ class Server extends BaseModel
     private static function whereServerRole(Builder $query, ServerRole ...$roles): Builder
     {
         $legacyBuildServerFlags = collect($roles)
-            ->reject(fn (ServerRole $role) => $role === ServerRole::DEPLOYMENT)
-            ->map(fn (ServerRole $role) => $role === ServerRole::BUILD)
+            ->reject(fn (ServerRole $role): bool => $role === ServerRole::DEPLOYMENT)
+            ->map(fn (ServerRole $role): bool => $role === ServerRole::BUILD)
             ->values()
             ->all();
 
@@ -895,7 +895,7 @@ class Server extends BaseModel
    redir $redirect_url
 }";
             }
-            $respond = fn (int $status) => $usesErrorPage
+            $respond = fn (int $status): string => $usesErrorPage
                 // busybox httpd answers 400 to PUT, DELETE, PATCH, and OPTIONS, so every request goes as GET.
                 ? 'reverse_proxy '.self::PROXY_ERROR_PAGE_CONTAINER.":80 {\n            method GET\n            rewrite /cgi-bin/$status\n        }"
                 : "respond $status";
@@ -1091,7 +1091,7 @@ class Server extends BaseModel
 
         $resources = $this->maintenanceResources();
         $path = $this->proxyErrorPagesPath();
-        $keep = $resources->map(fn ($resource) => "! -name '{$resource->maintenancePageFile()}' ")->implode('');
+        $keep = $resources->map(fn ($resource): string => "! -name '{$resource->maintenancePageFile()}' ")->implode('');
 
         instant_remote_process([
             "mkdir -p $path",
@@ -1151,7 +1151,7 @@ class Server extends BaseModel
                     'middlewares' => ['coolify-maintenance-headers', $middleware],
                     'priority' => $route['priority'],
                     'tls' => $route['tls'],
-                ], fn ($value) => $value !== null);
+                ], fn ($value): bool => $value !== null);
             }
         }
 
@@ -2066,7 +2066,7 @@ $siteAddress {
             ->concat($clickhouses)
             ->concat($influxdbs)
             ->concat($sqlites)
-            ->reject(fn ($item) => $item instanceof StandalonePostgresql && $item->isInstanceDatabase());
+            ->reject(fn ($item): bool => $item instanceof StandalonePostgresql && $item->isInstanceDatabase());
     }
 
     /**

@@ -190,7 +190,7 @@ class DatabaseImportS3Upload
                 'Key' => $this->marker['key'],
                 'UploadId' => $this->marker['multipart_upload_id'],
                 'PartNumberMarker' => $partMarker,
-            ], fn ($value) => $value !== null));
+            ], fn ($value): bool => $value !== null));
             foreach ($page['Parts'] ?? [] as $part) {
                 $parts[] = ['PartNumber' => (int) $part['PartNumber'], 'ETag' => (string) $part['ETag']];
             }

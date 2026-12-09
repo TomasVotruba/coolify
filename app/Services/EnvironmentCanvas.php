@@ -101,7 +101,7 @@ class EnvironmentCanvas
      */
     public function graph(Collection $resources, Collection $links, bool $canReadSensitive): array
     {
-        $startingServiceUuids = $this->startingServiceUuids($resources->filter(fn (Model $resource) => $resource instanceof Service));
+        $startingServiceUuids = $this->startingServiceUuids($resources->filter(fn (Model $resource): bool => $resource instanceof Service));
 
         $markers = VulnerabilityMarkers::for($resources->values());
 
@@ -124,15 +124,15 @@ class EnvironmentCanvas
             return $node;
         })->values();
 
-        $uuidByMorphKey = $resources->mapWithKeys(fn (Model $resource) => [$this->morphKey($resource->getMorphClass(), $resource->getKey()) => $resource->uuid]);
+        $uuidByMorphKey = $resources->mapWithKeys(fn (Model $resource): array => [$this->morphKey($resource->getMorphClass(), $resource->getKey()) => $resource->uuid]);
 
         $links = $links
-            ->map(fn (ResourceLink $link) => [
+            ->map(fn (ResourceLink $link): array => [
                 'link' => $link,
                 'source' => $uuidByMorphKey->get($this->morphKey($link->source_type, $link->source_id)),
                 'target' => $uuidByMorphKey->get($this->morphKey($link->target_type, $link->target_id)),
             ])
-            ->filter(fn (array $link) => $link['source'] !== null && $link['target'] !== null)
+            ->filter(fn (array $link): bool => $link['source'] !== null && $link['target'] !== null)
             ->map(fn (array $link) => $this->linkPayload($link['link'], $link['source'], $link['target']))
             ->values();
 
@@ -276,10 +276,10 @@ class EnvironmentCanvas
                 $type = $query->getRelated()->getMorphClass();
 
                 return $query->toBase()->get(['id', 'uuid'])
-                    ->map(fn (object $row) => ['uuid' => $row->uuid, 'type' => $type, 'id' => (int) $row->id]);
+                    ->map(fn (object $row): array => ['uuid' => $row->uuid, 'type' => $type, 'id' => (int) $row->id]);
             })
             ->keyBy('uuid')
-            ->map(fn (array $row) => ['type' => $row['type'], 'id' => $row['id']]);
+            ->map(fn (array $row): array => ['type' => $row['type'], 'id' => $row['id']]);
     }
 
     /**
@@ -293,8 +293,8 @@ class EnvironmentCanvas
     {
         return collect($positions)
             ->only($nodeUuids)
-            ->filter(fn ($position) => is_array($position) && is_numeric($position['x'] ?? null) && is_numeric($position['y'] ?? null))
-            ->map(fn (array $position) => ['x' => (int) $position['x'], 'y' => (int) $position['y']])
+            ->filter(fn ($position): bool => is_array($position) && is_numeric($position['x'] ?? null) && is_numeric($position['y'] ?? null))
+            ->map(fn (array $position): array => ['x' => (int) $position['x'], 'y' => (int) $position['y']])
             ->all();
     }
 
@@ -329,7 +329,7 @@ class EnvironmentCanvas
             'name' => $application->name,
             'status' => (string) $application->status,
             'zone' => $server?->uuid,
-            'extra_zones' => $extraServers->pluck('uuid')->reject(fn ($uuid) => $uuid === $server?->uuid)->unique()->values()->all(),
+            'extra_zones' => $extraServers->pluck('uuid')->reject(fn ($uuid): bool => $uuid === $server?->uuid)->unique()->values()->all(),
             'urls' => $this->splitUrls($application->fqdn),
             'kind' => $buildPack,
             'subtitle' => $this->subtitle([self::BUILD_PACK_NAMES[$buildPack] ?? str($buildPack)->headline()->value(), $detail]),
@@ -347,8 +347,8 @@ class EnvironmentCanvas
     {
         $server = $service->server ?? $service->destination?->server;
         $children = $service->applications
-            ->map(fn ($child) => ['name' => $child->name, 'type' => 'application', 'status' => (string) $child->status])
-            ->concat($service->databases->map(fn ($child) => ['name' => $child->name, 'type' => 'database', 'status' => (string) $child->status]))
+            ->map(fn ($child): array => ['name' => $child->name, 'type' => 'application', 'status' => (string) $child->status])
+            ->concat($service->databases->map(fn ($child): array => ['name' => $child->name, 'type' => 'database', 'status' => (string) $child->status]))
             ->values();
         $containerCount = $children->count();
 

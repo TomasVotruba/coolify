@@ -23,7 +23,7 @@ class Tags implements ChildRecords
 
     public function read(Model $owner): ?array
     {
-        $names = $owner->tags()->pluck('name')->map(fn ($name) => (string) $name)->sort()->values()->all();
+        $names = $owner->tags()->pluck('name')->map(fn ($name): string => (string) $name)->sort()->values()->all();
 
         return $names === [] ? null : $names;
     }

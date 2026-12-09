@@ -39,7 +39,7 @@ class ServerCanvas
         $graph = $this->canvas->graph($resources, $links, $canReadSensitive);
 
         $serverUuids = $servers->pluck('uuid')->all();
-        $context = $resources->map(fn (Model $resource) => [
+        $context = $resources->map(fn (Model $resource): array => [
             'context' => $resource->environment->project->name.' / '.$resource->environment->name,
             'context_link' => route('project.resource.index', ['project_uuid' => $resource->environment->project->uuid, 'environment_uuid' => $resource->environment->uuid]),
             // The canvas filters resources by project and environment.
@@ -47,7 +47,7 @@ class ServerCanvas
             'environment' => ['uuid' => $resource->environment->uuid, 'name' => $resource->environment->name],
         ]);
         $nodes = collect($graph['nodes'])
-            ->filter(fn (array $node) => array_intersect([$node['zone'], ...$node['extra_zones']], $serverUuids) !== [])
+            ->filter(fn (array $node): bool => array_intersect([$node['zone'], ...$node['extra_zones']], $serverUuids) !== [])
             ->map(function (array $node) use ($serverUuids, $context) {
                 // A resource that also runs on a shown server (additional server) sits in that server's zone.
                 if (! in_array($node['zone'], $serverUuids, true)) {
@@ -67,7 +67,7 @@ class ServerCanvas
             ->values();
         // The canvas draws a zone around its cards, so a server without cards gets a placeholder card.
         $filled = $nodes->concat($empty)->pluck('zone')->flip();
-        $bare = $servers->reject(fn (Server $server) => $filled->has($server->uuid))->map(fn (Server $server) => [
+        $bare = $servers->reject(fn (Server $server) => $filled->has($server->uuid))->map(fn (Server $server): array => [
             'id' => 'empty-server:'.$server->uuid,
             'type' => 'empty',
             'name' => 'No resources yet',
@@ -96,7 +96,7 @@ class ServerCanvas
             'can_move_zones' => $canEdit && ! $single,
             // Tells the canvas to group cards by project / environment and place linked cards side by side.
             'layout' => 'server',
-            'zones' => $servers->map(fn (Server $server) => [
+            'zones' => $servers->map(fn (Server $server): array => [
                 ...$this->canvas->zone($server, $canReadSensitive),
                 'details' => $this->details($server),
                 'position' => $single ? null : $this->canvas->zonePosition($server->canvas_position),
@@ -104,7 +104,7 @@ class ServerCanvas
                 ->when($empty->contains('zone', EnvironmentCanvas::EMPTY_ZONE), fn (Collection $zones) => $zones->push($this->canvas->emptyZone()))
                 ->values()->all(),
             'nodes' => $nodes->concat($empty)->concat($bare)->all(),
-            'links' => collect($graph['links'])->filter(fn (array $link) => $shown->has($link['source']) && $shown->has($link['target']))->values()->all(),
+            'links' => collect($graph['links'])->filter(fn (array $link): bool => $shown->has($link['source']) && $shown->has($link['target']))->values()->all(),
             'positions' => [],
         ];
     }
@@ -182,7 +182,7 @@ class ServerCanvas
             ->whereIn('id', $active->concat($recent)->pluck('application_id')->unique())
             ->pluck('uuid', 'id');
         $uuidOf = fn (ApplicationDeploymentQueue $deployment) => $applicationUuids->get((int) $deployment->application_id);
-        $summary = fn (ApplicationDeploymentQueue $deployment) => [
+        $summary = fn (ApplicationDeploymentQueue $deployment): array => [
             'status' => $deployment->status,
             'link' => $deployment->deployment_url,
             'pull_request_id' => (int) $deployment->pull_request_id ?: null,
@@ -190,20 +190,20 @@ class ServerCanvas
         $byUuid = $active
             ->filter($uuidOf)
             ->unique('application_id')
-            ->mapWithKeys(fn (ApplicationDeploymentQueue $deployment) => [$uuidOf($deployment) => $summary($deployment)]);
+            ->mapWithKeys(fn (ApplicationDeploymentQueue $deployment): array => [$uuidOf($deployment) => $summary($deployment)]);
 
         return [
             ...$payload,
             'title' => 'Dashboard',
             'title_link' => route('dashboard'),
             'nodes' => collect($payload['nodes'])
-                ->map(fn (array $node) => $node['type'] === 'application' && $byUuid->has($node['id'])
+                ->map(fn (array $node): array => $node['type'] === 'application' && $byUuid->has($node['id'])
                     ? [...$node, 'deployment' => $byUuid->get($node['id'])]
                     : $node)
                 ->all(),
             // The deployment panel: running and queued deployments first, then the latest finished ones.
             'deployments' => $active->concat($recent)
-                ->map(fn (ApplicationDeploymentQueue $deployment) => [
+                ->map(fn (ApplicationDeploymentQueue $deployment): array => [
                     'id' => $deployment->deployment_uuid,
                     'application' => $uuidOf($deployment),
                     'name' => $deployment->application_name,

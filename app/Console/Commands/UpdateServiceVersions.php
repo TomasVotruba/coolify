@@ -50,7 +50,7 @@ class UpdateServiceVersions extends Command
         $files = glob($pattern);
 
         if ($service = $this->option('service')) {
-            $files = array_filter($files, fn ($file) => basename($file) === "$service.yaml");
+            $files = array_filter($files, fn ($file): bool => basename($file) === "$service.yaml");
         }
 
         return $files;
@@ -385,7 +385,7 @@ class UpdateServiceVersions extends Command
                 }
 
                 $data = $response->json();
-                $tags = array_map(fn ($tag) => ['name' => $tag['name']], $data['tags'] ?? []);
+                $tags = array_map(fn ($tag): array => ['name' => $tag['name']], $data['tags'] ?? []);
 
                 // Cache the tags for this repository
                 $this->registryCache[$repository.'_tags'] = $tags;
@@ -560,7 +560,7 @@ class UpdateServiceVersions extends Command
         // If current tag is a named version (e.g., "stable")
         if (in_array($currentTag, ['stable', 'lts', 'edge'])) {
             // Check if the same tag exists in the list (it's up to date)
-            $exists = array_filter($tags, fn ($tag) => $tag['name'] === $currentTag);
+            $exists = array_filter($tags, fn ($tag): bool => $tag['name'] === $currentTag);
             if (! empty($exists)) {
                 return null; // Tag exists and is current
             }

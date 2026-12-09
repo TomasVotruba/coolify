@@ -56,7 +56,7 @@ trait HasMetrics
         // only has letters, digits and `._-+/=` (ServerSetting::isValidSentinelToken), so it
         // cannot end the heredoc. Responses are separated by a 0x1E record separator.
         $script = implode("\nprintf '\\036'\n", array_map(
-            fn (string $type) => 'curl -sS --connect-timeout 2 --max-time 3 -H @- "'.$this->getMetricsEndpoint($type, $from, $mins)."\" <<'COOLIFY_SENTINEL_AUTH'\nAuthorization: Bearer {$token}\nCOOLIFY_SENTINEL_AUTH",
+            fn (string $type): string => 'curl -sS --connect-timeout 2 --max-time 3 -H @- "'.$this->getMetricsEndpoint($type, $from, $mins)."\" <<'COOLIFY_SENTINEL_AUTH'\nAuthorization: Bearer {$token}\nCOOLIFY_SENTINEL_AUTH",
             $types
         ));
 
@@ -114,7 +114,7 @@ trait HasMetrics
 
         if (array_any($rows, fn ($row) => array_key_exists('mount', $row))) {
             $mount = SentinelMetricsClient::rootMountName($rows);
-            $rows = array_values(array_filter($rows, fn ($row) => ($row['mount'] ?? null) === $mount));
+            $rows = array_values(array_filter($rows, fn ($row): bool => ($row['mount'] ?? null) === $mount));
         }
 
         return $this->mapRows($rows, 'usedPercent', $mins);
@@ -152,7 +152,7 @@ trait HasMetrics
 
         if (isset($spec['groupBy'])) {
             return collect($rows)
-                ->groupBy(fn (array $row) => (string) ($row[$spec['groupBy']] ?? ''))
+                ->groupBy(fn (array $row): string => (string) ($row[$spec['groupBy']] ?? ''))
                 ->map(fn ($group) => $this->mapRows($group->values()->all(), $spec['field'], $mins))
                 ->all();
         }
@@ -267,7 +267,7 @@ trait HasMetrics
         }
         ksort($sums);
 
-        return array_map(fn (int $bucket) => [$bucket, $sums[$bucket] / $counts[$bucket]], array_keys($sums));
+        return array_map(fn (int $bucket): array => [$bucket, $sums[$bucket] / $counts[$bucket]], array_keys($sums));
     }
 
     private function metricsToken(Server $server): string

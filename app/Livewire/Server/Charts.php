@@ -179,7 +179,7 @@ class Charts extends Component
         }
 
         // One second of slack, so a poll that fires slightly early is not dropped.
-        if (RateLimiter::attempt('metrics-poll:'.$this->getId(), 1, fn () => true, $seconds - 1) === false) {
+        if (RateLimiter::attempt('metrics-poll:'.$this->getId(), 1, fn (): bool => true, $seconds - 1) === false) {
             return;
         }
 

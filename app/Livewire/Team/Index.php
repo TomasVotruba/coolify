@@ -105,7 +105,7 @@ class Index extends Component
             $this->is_build_server_fallback_enabled = (bool) ($this->team->is_build_server_fallback_enabled ?? true);
             $this->is_two_factor_required = (bool) $this->team->is_two_factor_required;
             $this->is_terminal_api_enabled = (bool) ($this->team->is_terminal_api_enabled ?? false);
-            $this->loadedToggles = collect(self::TOGGLES)->mapWithKeys(fn (string $toggle) => [$toggle => $this->{$toggle}])->all();
+            $this->loadedToggles = collect(self::TOGGLES)->mapWithKeys(fn (string $toggle): array => [$toggle => $this->{$toggle}])->all();
         }
     }
 

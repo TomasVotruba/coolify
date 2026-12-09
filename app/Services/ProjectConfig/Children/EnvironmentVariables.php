@@ -129,7 +129,7 @@ class EnvironmentVariables implements ChildRecords
         $order = 0;
         foreach ($desired as $name => $entry) {
             $order++;
-            $production = $rows->first(fn ($row) => $row->key === $name && ! $row->is_preview);
+            $production = $rows->first(fn ($row): bool => $row->key === $name && ! $row->is_preview);
             $production = $this->writeRow($owner, $name, $entry, $production, false, $order, $ctx);
             if (! $hasPreview) {
                 continue;
@@ -189,7 +189,7 @@ class EnvironmentVariables implements ChildRecords
             if (! $keep) {
                 $row->value = self::generate($kind, $length);
             }
-            $meta = array_filter(['form' => 'generate', 'generate' => $kind, 'length' => $length, 'rotation' => $rotation], fn ($value) => $value !== null);
+            $meta = array_filter(['form' => 'generate', 'generate' => $kind, 'length' => $length, 'rotation' => $rotation], fn ($value): bool => $value !== null);
         } else {
             $ref = $entry['ref'];
             $row->value = str_starts_with($ref, 'resource.')

@@ -486,10 +486,10 @@ class ByHostinger extends Component
     {
         $priceIds = collect($hostingerService->getCatalogItems())
             ->flatMap(fn (array $item) => collect($item['prices'] ?? [])->pluck('id'));
-        $dataCenterIds = collect($hostingerService->getDataCenters())->pluck('id')->map(fn ($id) => (int) $id);
-        $templateIds = collect($hostingerService->getTemplates())->pluck('id')->map(fn ($id) => (int) $id);
-        $publicKeyIds = collect($this->selected_public_key_ids ? $hostingerService->getPublicKeys() : [])->pluck('id')->map(fn ($id) => (int) $id);
-        $postInstallScriptIds = collect($this->selected_post_install_script_id ? $hostingerService->getPostInstallScripts() : [])->pluck('id')->map(fn ($id) => (int) $id);
+        $dataCenterIds = collect($hostingerService->getDataCenters())->pluck('id')->map(fn ($id): int => (int) $id);
+        $templateIds = collect($hostingerService->getTemplates())->pluck('id')->map(fn ($id): int => (int) $id);
+        $publicKeyIds = collect($this->selected_public_key_ids ? $hostingerService->getPublicKeys() : [])->pluck('id')->map(fn ($id): int => (int) $id);
+        $postInstallScriptIds = collect($this->selected_post_install_script_id ? $hostingerService->getPostInstallScripts() : [])->pluck('id')->map(fn ($id): int => (int) $id);
 
         if (! $priceIds->contains($this->selected_price_id)) {
             $this->addError('selected_price_id', 'The selected Hostinger plan or billing period is no longer available.');
@@ -503,7 +503,7 @@ class ByHostinger extends Component
             $this->addError('selected_template_id', 'The selected Hostinger operating system is no longer available.');
         }
 
-        if (collect($this->selected_public_key_ids)->contains(fn ($id) => ! $publicKeyIds->contains((int) $id))) {
+        if (collect($this->selected_public_key_ids)->contains(fn ($id): bool => ! $publicKeyIds->contains((int) $id))) {
             $this->addError('selected_public_key_ids', 'One or more selected Hostinger SSH keys are no longer available.');
         }
 

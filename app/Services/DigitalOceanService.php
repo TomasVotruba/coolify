@@ -83,7 +83,7 @@ class DigitalOceanService
     {
         return array_values(array_filter(
             $this->requestPaginated('/regions', 'regions'),
-            fn (array $region) => ($region['available'] ?? true) === true
+            fn (array $region): bool => ($region['available'] ?? true) === true
         ));
     }
 
@@ -91,7 +91,7 @@ class DigitalOceanService
     {
         return array_values(array_filter(
             $this->requestPaginated('/sizes', 'sizes'),
-            fn (array $size) => ($size['available'] ?? true) === true
+            fn (array $size): bool => ($size['available'] ?? true) === true
         ));
     }
 
@@ -99,7 +99,7 @@ class DigitalOceanService
     {
         return array_values(array_filter(
             $this->requestPaginated('/images', 'images', ['type' => 'distribution']),
-            fn (array $image) => ($image['public'] ?? true) === true
+            fn (array $image): bool => ($image['public'] ?? true) === true
         ));
     }
 

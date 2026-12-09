@@ -52,7 +52,7 @@ class CommentConfigPlanJob implements ShouldBeEncrypted, ShouldQueue
                 ? "coolify.json was not found at `{$this->link->file_path}`."
                 : $this->planBody($planner->plan($revisions->resolve($this->link, (string) $file->contents), ApplyContext::for($this->link)));
         } catch (ConfigException $e) {
-            $body = "The file is not valid:\n\n".collect($e->errors())->map(fn ($error) => '- '.self::code($error->path ?: 'file').': '.self::text($error->message))->implode("\n");
+            $body = "The file is not valid:\n\n".collect($e->errors())->map(fn ($error): string => '- '.self::code($error->path ?: 'file').': '.self::text($error->message))->implode("\n");
         } catch (Throwable) {
             $body = 'Coolify could not read coolify.json of this pull request.';
         }

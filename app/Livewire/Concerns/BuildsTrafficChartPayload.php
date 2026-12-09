@@ -17,7 +17,7 @@ trait BuildsTrafficChartPayload
      */
     public function requestsSpark(): array
     {
-        return array_map(fn ($b) => (int) ($b['requests'] ?? 0), $this->series);
+        return array_map(fn ($b): int => (int) ($b['requests'] ?? 0), $this->series);
     }
 
     /**
@@ -63,7 +63,7 @@ trait BuildsTrafficChartPayload
      */
     public function uniquesSpark(): array
     {
-        return array_map(fn ($b) => (int) ($b['uniqueVisitors'] ?? 0), $this->series);
+        return array_map(fn ($b): int => (int) ($b['uniqueVisitors'] ?? 0), $this->series);
     }
 
     /**

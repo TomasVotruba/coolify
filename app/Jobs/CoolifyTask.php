@@ -123,7 +123,7 @@ class CoolifyTask implements ShouldBeEncrypted, ShouldQueue
             'status' => ProcessStatus::ERROR->value,
             'error' => $stopRequested ? null : ($message ?? 'Job permanently failed'),
             'failed_at' => now()->toIso8601String(),
-        ], fn ($value) => $value !== null));
+        ], fn ($value): bool => $value !== null));
         $this->activity->save();
 
         // No attempt is left, so the command (which can contain secrets) is no longer needed.

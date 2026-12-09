@@ -47,7 +47,7 @@ final class SbomDocument
                     fn (string $license): array => ['license' => ['name' => $license]],
                     $package->licenses,
                 ),
-            ], fn ($value) => $value !== null), self::packages($sbom)),
+            ], fn ($value): bool => $value !== null), self::packages($sbom)),
         ];
     }
 
@@ -78,7 +78,7 @@ final class SbomDocument
                     'referenceType' => 'purl',
                     'referenceLocator' => $package->purl,
                 ]],
-            ], fn ($value) => $value !== null);
+            ], fn ($value): bool => $value !== null);
             $relationships[] = [
                 'spdxElementId' => 'SPDXRef-DOCUMENT',
                 'relationshipType' => 'DESCRIBES',

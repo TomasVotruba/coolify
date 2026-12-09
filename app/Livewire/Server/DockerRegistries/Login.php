@@ -83,7 +83,7 @@ class Login extends Component
     private function availableServers(): Collection
     {
         return Server::ownedByCurrentTeamCached()
-            ->filter(fn (Server $server) => $server->isFunctional() && auth()->user()->can('update', $server))
+            ->filter(fn (Server $server): bool => $server->isFunctional() && auth()->user()->can('update', $server))
             ->values();
     }
 
@@ -189,7 +189,7 @@ class Login extends Component
             'serverOptions' => $this->server === null ? $this->availableServers() : collect(),
             'preset' => $this->preset(),
             'providerOptions' => collect(self::PROVIDERS)
-                ->map(fn (array $preset, string $value) => ['value' => $value, 'label' => $preset['label']])
+                ->map(fn (array $preset, string $value): array => ['value' => $value, 'label' => $preset['label']])
                 ->values()
                 ->all(),
         ]);

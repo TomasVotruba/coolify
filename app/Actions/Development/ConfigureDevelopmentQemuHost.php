@@ -26,7 +26,7 @@ class ConfigureDevelopmentQemuHost
     private function installDependencies(): void
     {
         $binaries = ['curl', 'docker', 'iptables', 'qemu-img', 'virsh', 'virt-install', 'xorriso'];
-        $check = collect($binaries)->map(fn (string $binary) => 'command -v '.escapeshellarg($binary))->implode(' && ');
+        $check = collect($binaries)->map(fn (string $binary): string => 'command -v '.escapeshellarg($binary))->implode(' && ');
 
         if (Process::run($check)->successful()) {
             return;

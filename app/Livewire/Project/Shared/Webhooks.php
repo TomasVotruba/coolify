@@ -166,7 +166,7 @@ class Webhooks extends Component
     private function secretAttributeNames(): array
     {
         return collect(self::SECRET_FIELDS)
-            ->mapWithKeys(fn (array $field) => [$field['property'] => $field['label']])
+            ->mapWithKeys(fn (array $field): array => [$field['property'] => $field['label']])
             ->all();
     }
 }

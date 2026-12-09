@@ -772,7 +772,7 @@ class Application extends BaseModel
 
         return $urls->map(fn ($url) => trim((string) $url))
             ->filter()
-            ->map(fn (string $url) => ['url' => $url, 'force_https' => $forceHttps])
+            ->map(fn (string $url): array => ['url' => $url, 'force_https' => $forceHttps])
             ->values();
     }
 
@@ -1034,7 +1034,7 @@ class Application extends BaseModel
     public function publishDirectory(): Attribute
     {
         return Attribute::make(
-            set: fn ($value) => $value ? '/'.ltrim($value, '/') : null,
+            set: fn ($value): ?string => $value ? '/'.ltrim($value, '/') : null,
         );
     }
 
@@ -1225,7 +1225,7 @@ class Application extends BaseModel
     public function baseDirectory(): Attribute
     {
         return Attribute::make(
-            set: fn ($value) => '/'.ltrim($value, '/'),
+            set: fn ($value): string => '/'.ltrim($value, '/'),
         );
     }
 
@@ -1620,7 +1620,7 @@ class Application extends BaseModel
 
         // Shared variable references count by their resolved value, so a preview cannot get a production secret through them.
         return $previewVariables
-            ->filter(fn (EnvironmentVariable $env) => $env->is_production_value_copy || $env->hasSameValueAs($productionVariables->get($env->key)))
+            ->filter(fn (EnvironmentVariable $env): bool => $env->is_production_value_copy || $env->hasSameValueAs($productionVariables->get($env->key)))
             ->pluck('id')
             ->all();
     }
@@ -1797,7 +1797,7 @@ class Application extends BaseModel
             ->filter(fn (string $filter) => Str::startsWith($filter, 'server:'))
             ->map(fn (string $filter) => Str::after($filter, 'server:'))
             ->filter(fn (string $serverId) => ctype_digit($serverId))
-            ->map(fn (string $serverId) => (int) $serverId);
+            ->map(fn (string $serverId): int => (int) $serverId);
         if ($serverFilters->isNotEmpty()) {
             $deployments->whereIn('server_id', $serverFilters);
         }
@@ -2058,9 +2058,9 @@ class Application extends BaseModel
         }
 
         return collect($hosts)
-            ->filter(fn (array $host) => preg_match('/\A[A-Za-z0-9._:][A-Za-z0-9._:-]*\z/', $host['host']) === 1
+            ->filter(fn (array $host): bool => preg_match('/\A[A-Za-z0-9._:][A-Za-z0-9._:-]*\z/', $host['host']) === 1
                 && ! in_array(strtolower($host['host']), gitHostsWithPublishedKeys(), true))
-            ->unique(fn (array $host) => strtolower($host['host']).':'.$host['port'])
+            ->unique(fn (array $host): string => strtolower($host['host']).':'.$host['port'])
             ->values()
             ->all();
     }
@@ -2081,11 +2081,11 @@ class Application extends BaseModel
         $image = escapeshellarg(coolifyHelperImage().':'.getHelperVersion());
         $server = $this->destination->server;
         $targets = $this->buildServerCandidates($server)
-            ->map(fn (Server $buildServer) => [$buildServer, ''])
+            ->map(fn (Server $buildServer): array => [$buildServer, ''])
             ->push([$server, '--network '.escapeshellarg($this->destination->network).' ']);
         foreach ($targets as [$target, $network]) {
             $commands = array_map(
-                fn (array $host) => "docker run --rm {$network}--entrypoint ssh-keyscan {$image} -T 10 -p {$host['port']} -- ".escapeshellarg($host['host']).' 2>/dev/null || true',
+                fn (array $host): string => "docker run --rm {$network}--entrypoint ssh-keyscan {$image} -T 10 -p {$host['port']} -- ".escapeshellarg($host['host']).' 2>/dev/null || true',
                 $hosts,
             );
             $lines = gitKnownHostsLines(instant_remote_process($commands, $target, false));
@@ -3063,7 +3063,7 @@ class Application extends BaseModel
         }
 
         return collect(is_array($networks) ? $networks : [])
-            ->contains(fn ($network) => filled(data_get($network, 'name')) || (bool) data_get($network, 'external'));
+            ->contains(fn ($network): bool => filled(data_get($network, 'name')) || (bool) data_get($network, 'external'));
     }
 
     /**
@@ -3360,7 +3360,7 @@ class Application extends BaseModel
     private function reconcileDockerComposeDomains(mixed $parsedServices): void
     {
         $services = collect(data_get($parsedServices, 'services', []));
-        $serviceNames = $services->keys()->map(fn ($name) => (string) $name)->all();
+        $serviceNames = $services->keys()->map(fn ($name): string => (string) $name)->all();
 
         if ($serviceNames === []) {
             return;
@@ -3373,7 +3373,7 @@ class Application extends BaseModel
         );
 
         $domains = collect($rekeyed)->filter(
-            fn ($value, $key) => findComposeServiceName((string) $key, $serviceNames) !== null
+            fn ($value, $key): bool => findComposeServiceName((string) $key, $serviceNames) !== null
         );
 
         $this->docker_compose_domains = $domains->isNotEmpty()
@@ -3506,7 +3506,7 @@ class Application extends BaseModel
             // If no patterns matched and we only have exclusion patterns, include by default
             if ($shouldInclude === null) {
                 // Check if we only have exclusion patterns
-                $hasInclusionPatterns = $watch_paths->contains(fn ($p) => ! str_starts_with(trim($p), '!'));
+                $hasInclusionPatterns = $watch_paths->contains(fn ($p): bool => ! str_starts_with(trim($p), '!'));
 
                 return ! $hasInclusionPatterns;
             }

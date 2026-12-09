@@ -65,7 +65,7 @@ class GetEnvironment extends Tool
         $applications = $appQuery
             ->limit($samplePerType)
             ->get()
-            ->map(fn ($app) => [
+            ->map(fn ($app): array => [
                 'uuid' => $app->uuid,
                 'name' => $app->name,
                 'status' => $app->status,
@@ -79,7 +79,7 @@ class GetEnvironment extends Tool
         $services = $serviceQuery
             ->limit($samplePerType)
             ->get()
-            ->map(fn ($svc) => [
+            ->map(fn ($svc): array => [
                 'uuid' => $svc->uuid,
                 'name' => $svc->name,
                 'status' => $svc->status ?? null,
@@ -94,7 +94,7 @@ class GetEnvironment extends Tool
         $databaseCount = $allDatabases->count();
         $databases = $allDatabases
             ->take($samplePerType)
-            ->map(fn ($db) => [
+            ->map(fn ($db): array => [
                 'uuid' => $db->uuid,
                 'name' => $db->name,
                 'status' => $db->status ?? null,

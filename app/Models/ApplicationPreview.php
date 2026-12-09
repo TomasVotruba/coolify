@@ -374,9 +374,9 @@ class ApplicationPreview extends BaseModel
         // Canonical compose names first; collapse leftover domain-map twins when parse is empty/missing.
         $domainKeys = collect(array_keys($applicationDomains))
             ->merge(array_keys($previewDomains))
-            ->map(fn ($name) => (string) $name);
+            ->map(fn ($name): string => (string) $name);
         $unmappedDomainKeys = $domainKeys
-            ->reject(fn (string $key) => findComposeServiceName($key, $composeServiceNames) !== null)
+            ->reject(fn (string $key): bool => findComposeServiceName($key, $composeServiceNames) !== null)
             ->all();
         $knownServiceNames = collect($composeServiceNames)
             ->merge(preferredComposeServiceNamesFromDomainKeys(
@@ -398,7 +398,7 @@ class ApplicationPreview extends BaseModel
 
         $serviceNames = collect(array_keys($applicationDomains))
             ->merge($composeServiceNames)
-            ->map(fn ($name) => (string) $name)
+            ->map(fn ($name): string => (string) $name)
             ->unique()
             ->values()
             ->all();
@@ -474,7 +474,7 @@ class ApplicationPreview extends BaseModel
         // Populate fqdn from generated domains so webhook notifications can read it
         $allDomains = collect($docker_compose_domains)
             ->map(fn ($entry) => composeDomainEntryString($entry))
-            ->filter(fn ($d) => ! empty($d))
+            ->filter(fn ($d): bool => ! empty($d))
             ->flatMap(fn ($d) => explode(',', $d))
             ->implode(',');
 

@@ -42,7 +42,7 @@ class ExplainFailedDeploy extends Prompt
 
         $numbered = collect($steps)
             ->values()
-            ->map(fn (string $step, int $i) => ($i + 1).'. '.$step)
+            ->map(fn (string $step, int $i): string => ($i + 1).'. '.$step)
             ->implode("\n");
 
         $body = "You are explaining a failed Coolify deployment for the authenticated team.\n\n{$numbered}";

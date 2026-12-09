@@ -33,7 +33,7 @@ class SmtpPresets
     {
         $host = strtolower(trim((string) $host));
 
-        return $host !== '' && collect(self::PRESETS)->contains(fn (array $preset) => $preset['host'] === $host);
+        return $host !== '' && collect(self::PRESETS)->contains(fn (array $preset): bool => $preset['host'] === $host);
     }
 
     /**
@@ -44,7 +44,7 @@ class SmtpPresets
     public static function options(): array
     {
         return collect(self::PRESETS)
-            ->map(fn (array $preset, string $key) => ['value' => $key, 'label' => $preset['label']])
+            ->map(fn (array $preset, string $key): array => ['value' => $key, 'label' => $preset['label']])
             ->values()
             ->all();
     }

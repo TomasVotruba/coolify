@@ -62,7 +62,7 @@ class UploadStorageService
             }
             $ownRule = ['AllowedOrigins' => [$origin], 'AllowedMethods' => ['PUT'], 'AllowedHeaders' => ['*']];
             // Some providers drop the rule ID, so an equal rule also counts as the rule of Coolify.
-            $rules = array_values(array_filter($rules, fn (array $rule) => ($rule['ID'] ?? null) !== self::CORS_RULE_ID
+            $rules = array_values(array_filter($rules, fn (array $rule): bool => ($rule['ID'] ?? null) !== self::CORS_RULE_ID
                 && array_intersect_key($rule, $ownRule) != $ownRule));
             $rules[] = ['ID' => self::CORS_RULE_ID, ...$ownRule, 'MaxAgeSeconds' => 3600];
             $client->putBucketCors(['Bucket' => $storage->bucket, 'CORSConfiguration' => ['CORSRules' => $rules]]);
@@ -79,7 +79,7 @@ class UploadStorageService
                 }
                 $rules = [];
             }
-            $rules = array_values(array_filter($rules, fn (array $rule) => ($rule['ID'] ?? null) !== self::LIFECYCLE_RULE_ID));
+            $rules = array_values(array_filter($rules, fn (array $rule): bool => ($rule['ID'] ?? null) !== self::LIFECYCLE_RULE_ID));
             $rules[] = [
                 'ID' => self::LIFECYCLE_RULE_ID,
                 'Filter' => ['Prefix' => self::PREFIX],

@@ -155,7 +155,7 @@ class DnsRecordHints
             return '@';
         }
 
-        $labels = array_values(array_filter(explode('.', $fqdn), fn (string $p) => $p !== ''));
+        $labels = array_values(array_filter(explode('.', $fqdn), fn (string $p): bool => $p !== ''));
         if (count($labels) <= 2) {
             return '@';
         }

@@ -443,7 +443,7 @@ class ApplicationAdapter implements ResourceAdapter
         if ($domains !== []) {
             $values['domains'] = implode(',', $domains);
         }
-        $rules = array_intersect_key(sharedDataApplications(), array_filter($values, fn ($value) => $value !== null));
+        $rules = array_intersect_key(sharedDataApplications(), array_filter($values, fn ($value): bool => $value !== null));
         unset($rules['manual_webhook_secret_github'], $rules['manual_webhook_secret_gitlab'], $rules['manual_webhook_secret_bitbucket'], $rules['manual_webhook_secret_gitea']);
         $validator = Validator::make($values, $rules);
         foreach ($validator->errors()->messages() as $column => $messages) {
@@ -476,7 +476,7 @@ class ApplicationAdapter implements ResourceAdapter
         $errors = [...$errors, ...StorageBackups::errors($base, $desired['storage_backups'] ?? null, $ctx->teamId, $volumes)];
         foreach (array_values((array) ($desired['additional_servers'] ?? [])) as $index => $entry) {
             $name = is_array($entry) ? ($entry['server'] ?? null) : $entry;
-            $matches = Server::query()->where('team_id', $ctx->teamId)->get()->filter(fn (Server $server) => $server->name === $name);
+            $matches = Server::query()->where('team_id', $ctx->teamId)->get()->filter(fn (Server $server): bool => $server->name === $name);
             if ($matches->count() !== 1) {
                 $errors[] = new ConfigError("{$base}.additional_servers.{$index}.server", 'Use the name of exactly one server of this team.');
             }
@@ -600,7 +600,7 @@ class ApplicationAdapter implements ResourceAdapter
     private function fillSource(Application $application, array $source, ApplyContext $ctx): void
     {
         $application->private_key_id = null;
-        $kind = collect(['github_app', 'gitlab_app', 'gitea_app', 'deploy_key'])->first(fn ($candidate) => isset($source[$candidate]));
+        $kind = collect(['github_app', 'gitlab_app', 'gitea_app', 'deploy_key'])->first(fn ($candidate): bool => isset($source[$candidate]));
 
         if ($kind === 'deploy_key') {
             $application->source_type = null;

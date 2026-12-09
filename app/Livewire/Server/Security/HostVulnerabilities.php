@@ -163,7 +163,7 @@ class HostVulnerabilities extends Component
     {
         try {
             $this->authorize('update', $this->server);
-            $isFinding = collect($this->server->hostScan()->first()?->findingList() ?? [])->contains(fn ($finding) => $finding->package === $package);
+            $isFinding = collect($this->server->hostScan()->first()?->findingList() ?? [])->contains(fn ($finding): bool => $finding->package === $package);
             $packages = array_column(CheckUpdates::fixingUpdates($package, $this->server->settings->patch_check_result), 'package');
             if (! $isFinding || $packages === []) {
                 $this->dispatch('error', message: 'This package has no update in the last check. Run "Check for updates" on the Patching page.');

@@ -40,17 +40,17 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->scoped(ConfigPushRouter::class);
-        $this->app->singleton(AdapterRegistry::class, fn () => new AdapterRegistry([
+        $this->app->singleton(AdapterRegistry::class, fn (): AdapterRegistry => new AdapterRegistry([
             new ApplicationAdapter,
             new ServiceAdapter,
-            ...array_map(fn (string $type) => new StandaloneDatabaseAdapter($type), array_keys(StandaloneDatabaseAdapter::TYPES)),
+            ...array_map(fn (string $type): StandaloneDatabaseAdapter => new StandaloneDatabaseAdapter($type), array_keys(StandaloneDatabaseAdapter::TYPES)),
         ]));
         $this->app->scoped(AccessResolver::class);
-        $this->app->bind(StripeClient::class, fn () => new StripeClient(config('subscription.stripe_api_key')));
+        $this->app->bind(StripeClient::class, fn (): StripeClient => new StripeClient(config('subscription.stripe_api_key')));
 
         // Requests must never read a partly written cache file. See AtomicFilesystem.
-        $this->app->extend(ConfigCacheCommand::class, fn () => new ConfigCacheCommand(new AtomicFilesystem));
-        $this->app->extend(RouteCacheCommand::class, fn () => new RouteCacheCommand(new AtomicFilesystem));
+        $this->app->extend(ConfigCacheCommand::class, fn (): ConfigCacheCommand => new ConfigCacheCommand(new AtomicFilesystem));
+        $this->app->extend(RouteCacheCommand::class, fn (): RouteCacheCommand => new RouteCacheCommand(new AtomicFilesystem));
     }
 
     public function boot(): void

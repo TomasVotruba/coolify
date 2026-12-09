@@ -48,7 +48,7 @@ class PlanEnvironmentConfigJob implements ShouldBeEncrypted, ShouldQueue
         if ($link === null) {
             return;
         }
-        $heldDeployments = array_map(fn (string $uuid) => ['application_uuid' => $uuid, 'commit_sha' => $this->commit], $this->heldApplicationUuids);
+        $heldDeployments = array_map(fn (string $uuid): array => ['application_uuid' => $uuid, 'commit_sha' => $this->commit], $this->heldApplicationUuids);
 
         if ($this->replacedByNewerPush($link)) {
             return;

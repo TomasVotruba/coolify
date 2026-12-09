@@ -35,7 +35,7 @@ class CloudProviderApiException extends Exception
         $this->errorCode = $errorCode !== null && preg_match('/^[a-z_]{1,64}$/', $errorCode) ? $errorCode : null;
         $this->invalidFields = array_values(array_filter(
             $invalidFields,
-            fn ($name) => is_string($name) && preg_match('/^[a-z0-9_.\[\]]{1,64}$/i', $name)
+            fn ($name): bool => is_string($name) && preg_match('/^[a-z0-9_.\[\]]{1,64}$/i', $name)
         ));
     }
 

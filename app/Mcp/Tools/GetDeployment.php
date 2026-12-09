@@ -142,7 +142,7 @@ class GetDeployment extends Tool
         }
 
         $outputs = collect($entries)
-            ->filter(fn ($e) => is_array($e) && ! ($e['hidden'] ?? false))
+            ->filter(fn ($e): bool => is_array($e) && ! ($e['hidden'] ?? false))
             ->map(function ($e) {
                 $type = $e['type'] ?? 'stdout';
                 $output = (string) ($e['output'] ?? '');
@@ -150,7 +150,7 @@ class GetDeployment extends Tool
 
                 return $prefix.$this->redactLogText($output);
             })
-            ->filter(fn ($line) => trim($line) !== '')
+            ->filter(fn ($line): bool => trim($line) !== '')
             ->values();
 
         $tail = $outputs->slice(max(0, $outputs->count() - $lines))->values();

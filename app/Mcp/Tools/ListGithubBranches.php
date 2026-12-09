@@ -126,7 +126,7 @@ class ListGithubBranches extends Tool
                 $page++;
             }
 
-            $summaries = $branches->map(fn ($branch) => [
+            $summaries = $branches->map(fn ($branch): array => [
                 'name' => data_get($branch, 'name'),
                 'protected' => data_get($branch, 'protected'),
                 'commit_sha' => data_get($branch, 'commit.sha'),

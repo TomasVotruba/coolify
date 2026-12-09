@@ -139,21 +139,21 @@ class LocalFileVolume extends BaseModel
     protected function isBinary(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->content === self::BINARY_PLACEHOLDER
+            get: fn (): bool => $this->content === self::BINARY_PLACEHOLDER
         );
     }
 
     protected function isTooLarge(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->content === self::TOO_LARGE_PLACEHOLDER
+            get: fn (): bool => $this->content === self::TOO_LARGE_PLACEHOLDER
         );
     }
 
     protected function isDetachedFromCompose(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->compose_status === self::COMPOSE_STATUS_DETACHED
+            get: fn (): bool => $this->compose_status === self::COMPOSE_STATUS_DETACHED
         );
     }
 
@@ -833,7 +833,7 @@ class LocalFileVolume extends BaseModel
                 // mounts of this source. A source that Coolify cannot resolve (a variable) matches by target only.
                 $compose = $resource->docker_compose_raw ? parseDockerComposeYaml($resource->docker_compose_raw) : [];
                 $allVolumes = collect(data_get($compose, 'services', []))
-                    ->flatMap(fn ($service) => (array) data_get($service, 'volumes', []));
+                    ->flatMap(fn ($service): array => (array) data_get($service, 'volumes', []));
                 $sourceVolumes = $allVolumes->filter(function ($volume) {
                     try {
                         $source = is_string($volume) ? data_get(parseDockerVolumeString($volume), 'source') : data_get($volume, 'source');

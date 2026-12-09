@@ -32,7 +32,7 @@ class ProjectCanvas
         $links = ResourceLink::query()->whereIn('environment_id', $environments->pluck('id'))->orderBy('id')->get();
         $graph = $this->canvas->graph($resources, $links, $canReadSensitive);
 
-        $grouping = $resources->map(fn (Model $resource) => [
+        $grouping = $resources->map(fn (Model $resource): array => [
             'zone' => $resource->environment->project->uuid,
             'extra_zones' => [],
             'context' => $resource->environment->name,
@@ -52,14 +52,14 @@ class ProjectCanvas
             'can_move_zones' => $canEdit,
             // Same grouped layout as the server canvas, with projects as the zones.
             'layout' => 'server',
-            'zones' => $projects->map(fn (Project $project) => [
+            'zones' => $projects->map(fn (Project $project): array => [
                 'id' => $project->uuid,
                 'name' => $project->name,
                 'icon' => 'projects',
                 'link' => route('project.show', ['project_uuid' => $project->uuid]),
                 'position' => $this->canvas->zonePosition($project->canvas_position),
             ])->values()->all(),
-            'nodes' => collect($graph['nodes'])->map(fn (array $node) => [...$node, ...$grouping->get($node['id'])])
+            'nodes' => collect($graph['nodes'])->map(fn (array $node): array => [...$node, ...$grouping->get($node['id'])])
                 ->concat($projects->flatMap(fn (Project $project) => $this->emptyNodes($project, $environments->where('project_id', $project->id), $resources, $project->uuid, $canEdit)))
                 ->values()->all(),
             'links' => $graph['links'],
@@ -77,12 +77,12 @@ class ProjectCanvas
         $links = ResourceLink::query()->whereIn('environment_id', $environments->pluck('id'))->orderBy('id')->get();
         $graph = $this->canvas->graph($resources, $links, $canReadSensitive);
 
-        $context = $resources->map(fn (Model $resource) => [
+        $context = $resources->map(fn (Model $resource): array => [
             'context' => $resource->environment->name,
             'context_link' => route('project.resource.index', ['project_uuid' => $project->uuid, 'environment_uuid' => $resource->environment->uuid]),
             ...$this->owner($resource),
         ]);
-        $nodes = collect($graph['nodes'])->map(fn (array $node) => [...$node, ...$context->get($node['id'])]);
+        $nodes = collect($graph['nodes'])->map(fn (array $node): array => [...$node, ...$context->get($node['id'])]);
         // Placeholder cards sit on the server of the project's other environments.
         $zone = $this->canvas->projectZones($nodes, $graph['zones'][0]['id'] ?? EnvironmentCanvas::EMPTY_ZONE)($project);
         $empty = $this->emptyNodes($project, $environments, $resources, $zone, $canEdit);

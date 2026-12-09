@@ -354,12 +354,12 @@ class ApplicationsController extends Controller
         $application->loadMissing(['destination.server', 'additional_servers']);
         $servers = collect([$application->destination?->server])
             ->merge($application->additional_servers)
-            ->filter(fn ($server) => $server !== null && (int) $server->team_id === $teamId)
+            ->filter(fn ($server): bool => $server !== null && (int) $server->team_id === $teamId)
             ->unique('id')
             ->values();
 
         if ($requestedServerUuid !== '') {
-            $servers = $servers->filter(fn ($server) => $server->uuid === $requestedServerUuid)->values();
+            $servers = $servers->filter(fn ($server): bool => $server->uuid === $requestedServerUuid)->values();
             if ($servers->isEmpty()) {
                 return response()->json(['message' => 'Server not found for this application.'], 404);
             }
@@ -395,7 +395,7 @@ class ApplicationsController extends Controller
             }
 
             $containers
-                ->filter(fn ($container) => data_get($container, 'State') === 'running')
+                ->filter(fn ($container): bool => data_get($container, 'State') === 'running')
                 ->each(function ($container) use ($runningContainers, $server) {
                     $runningContainers->push([
                         'server' => $server,
@@ -424,7 +424,7 @@ class ApplicationsController extends Controller
             if ($matchingTargets->count() > 1) {
                 return response()->json([
                     'message' => 'Multiple servers contain this container. Specify a server_uuid.',
-                    'containers' => $matchingTargets->map(fn ($target) => [
+                    'containers' => $matchingTargets->map(fn ($target): array => [
                         'server_uuid' => $target['server']->uuid,
                         'container' => $target['container'],
                     ]),
@@ -437,7 +437,7 @@ class ApplicationsController extends Controller
         if ($runningContainers->count() > 1) {
             return response()->json([
                 'message' => 'Multiple running containers found. Specify a container.',
-                'containers' => $runningContainers->map(fn ($target) => [
+                'containers' => $runningContainers->map(fn ($target): array => [
                     'server_uuid' => $target['server']->uuid,
                     'container' => $target['container'],
                 ])->values(),
@@ -6158,7 +6158,7 @@ class ApplicationsController extends Controller
                 return response()->json([
                     'message' => 'Validation failed.',
                     'errors' => collect($typeSpecificInvalidFields)
-                        ->mapWithKeys(fn ($field) => [$field => "Field '{$field}' is not valid for type '{$request->type}'."]),
+                        ->mapWithKeys(fn ($field): array => [$field => "Field '{$field}' is not valid for type '{$request->type}'."]),
                 ], 422);
             }
         }
@@ -6319,7 +6319,7 @@ class ApplicationsController extends Controller
                 return response()->json([
                     'message' => 'Validation failed.',
                     'errors' => collect($typeSpecificInvalidFields)
-                        ->mapWithKeys(fn ($field) => [$field => "Field '{$field}' is not valid for type 'persistent'."]),
+                        ->mapWithKeys(fn ($field): array => [$field => "Field '{$field}' is not valid for type 'persistent'."]),
                 ], 422);
             }
 
@@ -6343,7 +6343,7 @@ class ApplicationsController extends Controller
             return response()->json([
                 'message' => 'Validation failed.',
                 'errors' => collect($typeSpecificInvalidFields)
-                    ->mapWithKeys(fn ($field) => [$field => "Field '{$field}' is not valid for type 'file'."]),
+                    ->mapWithKeys(fn ($field): array => [$field => "Field '{$field}' is not valid for type 'file'."]),
             ], 422);
         }
 

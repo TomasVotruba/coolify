@@ -222,7 +222,7 @@ class Domains extends Component
 
         $noindex = $indexing === true || $indexing === 'noindex';
         $domains = $application->noindexDomains();
-        $domains = $noindex ? $domains->push($domain) : $domains->reject(fn (string $item) => $item === $domain);
+        $domains = $noindex ? $domains->push($domain) : $domains->reject(fn (string $item): bool => $item === $domain);
 
         $application->setNoindexDomains($domains);
         $changedFields = auditChangedFields($application);
@@ -283,17 +283,17 @@ class Domains extends Component
         $this->serverIp = $addresses->address;
 
         $this->forceHttpsRedirects = $this->service->applications
-            ->mapWithKeys(fn (ServiceApplication $app) => [$app->id => $app->isForceHttpsEnabled()])
+            ->mapWithKeys(fn (ServiceApplication $app): array => [$app->id => $app->isForceHttpsEnabled()])
             ->all();
 
         $this->permanentRedirects = $this->service->applications
-            ->mapWithKeys(fn (ServiceApplication $app) => [$app->id => $app->isPermanentRedirectEnabled()])
+            ->mapWithKeys(fn (ServiceApplication $app): array => [$app->id => $app->isPermanentRedirectEnabled()])
             ->all();
 
         $this->serviceApps = $this->service->applications
             ->sortBy(fn (ServiceApplication $app) => strtolower($app->human_name ?: $app->name))
             ->values()
-            ->map(fn (ServiceApplication $app) => [
+            ->map(fn (ServiceApplication $app): array => [
                 'id' => $app->id,
                 'name' => $app->human_name ?: $app->name,
                 'image' => $app->image,
@@ -1157,7 +1157,7 @@ class Domains extends Component
             }
 
             $serviceApplicationId = (int) $app->id;
-            $dnsChecks = collect($addedUrls)->map(fn (string $url) => [
+            $dnsChecks = collect($addedUrls)->map(fn (string $url): array => [
                 'url' => $url,
                 'check_id' => new_public_id(),
             ]);
@@ -1428,7 +1428,7 @@ class Domains extends Component
             }
 
             $url = $this->domainRows[$index]['url'];
-            $updated = collect($this->splitDomains($app->fqdn))->reject(fn (string $item) => $item === $url)->values();
+            $updated = collect($this->splitDomains($app->fqdn))->reject(fn (string $item): bool => $item === $url)->values();
 
             $this->forceSaveDomains = true;
             $this->forceRemovePort = true;

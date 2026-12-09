@@ -48,8 +48,8 @@ final class TagSelector
             }
         }
 
-        $sameShape = array_filter($sameKind, fn (array $parts) => count($parts) === count($current['parts']));
-        $line = $this->newest(array_filter($sameShape, fn (array $parts) => $parts[0] === $current['parts'][0]
+        $sameShape = array_filter($sameKind, fn (array $parts): bool => count($parts) === count($current['parts']));
+        $line = $this->newest(array_filter($sameShape, fn (array $parts): bool => $parts[0] === $current['parts'][0]
             && $this->compare($parts, $current['parts']) >= 0));
         if ($line === $currentTag && ! $floating) {
             $line = null;
@@ -57,12 +57,12 @@ final class TagSelector
 
         $patch = null;
         if (! $floating && count($current['parts']) >= 3) {
-            $patch = $this->newest(array_filter($sameShape, fn (array $parts) => $parts[0] === $current['parts'][0]
+            $patch = $this->newest(array_filter($sameShape, fn (array $parts): bool => $parts[0] === $current['parts'][0]
                 && $parts[1] === $current['parts'][1] && $this->compare($parts, $current['parts']) > 0));
             $patch = $patch === $line ? null : $patch;
         }
 
-        $higherMajor = fn (array $parts) => $parts[0] > $current['parts'][0];
+        $higherMajor = fn (array $parts): bool => $parts[0] > $current['parts'][0];
         $major = $this->newest(array_filter($sameShape, $higherMajor)) ?? $this->newest(array_filter($sameKind, $higherMajor));
 
         return ['line' => $line, 'patch' => $patch, 'major' => $major, 'floating' => $floating];

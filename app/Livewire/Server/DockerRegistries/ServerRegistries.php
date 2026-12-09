@@ -67,7 +67,7 @@ class ServerRegistries extends Component
     {
         $this->authorize('update', $this->server);
         $registry = DockerRegistryLogins::normalizeRegistry($registry);
-        $isLoggedIn = collect($this->registries)->contains(fn (array $row) => $row['registry'] === $registry && $row['logged_in']);
+        $isLoggedIn = collect($this->registries)->contains(fn (array $row): bool => $row['registry'] === $registry && $row['logged_in']);
         if (! $isLoggedIn || ! preg_match(DockerRegistryLogins::REGISTRY_PATTERN, $registry)) {
             return;
         }

@@ -196,7 +196,7 @@ class StartSentinel
         }
         $envFile = devHostDockerPath($server, base_configuration_dir().'/sentinel.env');
         $envFileContent = self::envFileContent($environments);
-        $dockerLabels = implode(' ', array_map(fn ($key, $value) => "$key=$value", array_keys($labels), $labels));
+        $dockerLabels = implode(' ', array_map(fn ($key, $value): string => "$key=$value", array_keys($labels), $labels));
         $trafficLogDirectory = self::trafficLogDirectory($server);
         $trafficMount = self::collectsTraffic($server)
             ? '-v '.escapeshellarg("{$trafficLogDirectory}:{$trafficLogDirectory}:ro").' '

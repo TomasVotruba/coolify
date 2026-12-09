@@ -58,7 +58,7 @@ class ListEnvKeys extends Tool
 
         $keys = $envs
             ->unique(fn ($env) => $env->uuid ?? ($env->key.'|'.((int) $env->is_preview)))
-            ->map(fn ($env) => [
+            ->map(fn ($env): array => [
                 'uuid' => $env->uuid,
                 'key' => $env->key,
                 'is_preview' => (bool) $env->is_preview,

@@ -121,7 +121,7 @@ class AccessResolver
         }
 
         return array_map(
-            fn (Grant $scope) => new Grant($scope->scope, $scope->uuid, $levels),
+            fn (Grant $scope): Grant => new Grant($scope->scope, $scope->uuid, $levels),
             Grant::listFrom($scopes),
         );
     }
@@ -146,7 +146,7 @@ class AccessResolver
             return self::defaultMemberGrants();
         }
 
-        return array_values(array_filter(Grant::listFrom($stored), fn (Grant $grant) => $grant->scope !== AccessScope::Server));
+        return array_values(array_filter(Grant::listFrom($stored), fn (Grant $grant): bool => $grant->scope !== AccessScope::Server));
     }
 
     private function isMember(User $user, int $teamId): bool
@@ -273,7 +273,7 @@ class AccessResolver
 
         $layers = array_values(array_filter(
             $this->layersFor($user, $teamId),
-            fn (AccessGrants $layer) => ! $layer->allowsServer($level, $server->uuid),
+            fn (AccessGrants $layer): bool => ! $layer->allowsServer($level, $server->uuid),
         ));
         if ($layers === []) {
             return true;

@@ -79,7 +79,7 @@ class InfisicalService
     private function keyValues(array $secrets): array
     {
         return collect($secrets)
-            ->mapWithKeys(fn ($secret) => [(string) data_get($secret, 'secretKey') => (string) data_get($secret, 'secretValue', '')])
+            ->mapWithKeys(fn ($secret): array => [(string) data_get($secret, 'secretKey') => (string) data_get($secret, 'secretValue', '')])
             ->all();
     }
 

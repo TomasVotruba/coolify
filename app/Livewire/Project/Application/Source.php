@@ -154,7 +154,7 @@ class Source extends Component
     public function knownHostFingerprints(): array
     {
         return array_map(
-            fn (string $line) => ['id' => sha1($line), 'published' => false, ...gitKnownHostFingerprint($line)],
+            fn (string $line): array => ['id' => sha1($line), 'published' => false, ...gitKnownHostFingerprint($line)],
             gitKnownHostsLines($this->application->git_ssh_known_hosts),
         );
     }
@@ -171,7 +171,7 @@ class Source extends Component
         $lines = array_filter(gitProviderHostKeys(), fn (string $line) => in_array($host, gitKnownHostsLineHosts($line), true));
 
         return array_map(
-            fn (string $line) => ['id' => 'published-'.sha1($line), 'published' => true, ...gitKnownHostFingerprint($line), 'host' => $host],
+            fn (string $line): array => ['id' => 'published-'.sha1($line), 'published' => true, ...gitKnownHostFingerprint($line), 'host' => $host],
             array_values($lines),
         );
     }
@@ -185,7 +185,7 @@ class Source extends Component
             $this->authorize('update', $this->application);
             $lines = array_filter(
                 gitKnownHostsLines($this->application->git_ssh_known_hosts),
-                fn (string $line) => sha1($line) !== $id,
+                fn (string $line): bool => sha1($line) !== $id,
             );
             $this->application->update(['git_ssh_known_hosts' => implode("\n", $lines) ?: null]);
             $this->syncKnownHostsFromModel();
@@ -228,11 +228,11 @@ class Source extends Component
             $builtInHostKeys = collect(gitProviderHostKeys())->flatMap(function (string $line) {
                 [$hosts, $key] = explode(' ', $line, 2);
 
-                return array_map(fn (string $host) => "{$host} {$key}", explode(',', $hosts));
+                return array_map(fn (string $host): string => "{$host} {$key}", explode(',', $hosts));
             })->all();
             $this->fetchedHostKeys = array_values(array_diff($fetchedHostKeys, $builtInHostKeys));
             if ($fetchedHostKeys === []) {
-                $names = implode(', ', array_map(fn (array $host) => "{$host['host']} (port {$host['port']})", $hosts));
+                $names = implode(', ', array_map(fn (array $host): string => "{$host['host']} (port {$host['port']})", $hosts));
                 $this->dispatch('error', "Could not read the host keys of {$names}. To add a key, click Edit manually and paste it.");
             } elseif ($this->fetchedHostKeys === []) {
                 $this->dispatch('success', 'The host sends the built-in published keys. Nothing to accept.');
@@ -338,15 +338,15 @@ class Source extends Component
             }
             $knownHostsLines = collect(preg_split('/\R/', (string) $this->gitSshKnownHosts))
                 ->map(fn (string $line) => preg_replace('/\s+/', ' ', trim($line)))
-                ->filter(fn (string $line) => $line !== '');
-            if ($knownHostsLines->contains(fn (string $line) => ! isValidGitKnownHostsLine($line))) {
+                ->filter(fn (string $line): bool => $line !== '');
+            if ($knownHostsLines->contains(fn (string $line): bool => ! isValidGitKnownHostsLine($line))) {
                 throw ValidationException::withMessages(['gitSshKnownHosts' => 'Each line must be "host key-type key" (for example "[git.example.com]:2222 ssh-ed25519 AAAA..."). Hashed hosts and comments are not supported.']);
             }
             if (filled($this->gitHttpsUsername) && blank($this->gitHttpsPassword) && ! $this->hasGitHttpsPassword) {
                 throw ValidationException::withMessages(['gitHttpsPassword' => 'Enter the password or token for this username.']);
             }
             $loadedKnownHostsLines = array_map(fn (string $line) => preg_replace('/\s+/', ' ', trim($line)), preg_split('/\R/', (string) $this->loadedGitSshKnownHosts));
-            if ($knownHostsLines->contains(fn (string $line) => gitKnownHostsLineHasHostWithPublishedKeys($line) && ! in_array($line, $loadedKnownHostsLines, true))) {
+            if ($knownHostsLines->contains(fn (string $line): bool => gitKnownHostsLineHasHostWithPublishedKeys($line) && ! in_array($line, $loadedKnownHostsLines, true))) {
                 throw ValidationException::withMessages(['gitSshKnownHosts' => 'Coolify always uses the published host keys of '.implode(', ', gitHostsWithPublishedKeys()).'. Remove the lines of these hosts.']);
             }
             $this->syncData(true);

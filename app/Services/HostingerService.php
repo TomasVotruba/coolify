@@ -23,7 +23,7 @@ class HostingerService
             ->retry(
                 $method === 'get' ? 3 : 1,
                 fn (int $attempt) => $attempt * 100,
-                fn (\Exception $exception) => ! $exception instanceof RequestException || $exception->response->serverError(),
+                fn (\Exception $exception): bool => ! $exception instanceof RequestException || $exception->response->serverError(),
                 throw: false
             )
             ->{$method}($this->baseUrl.$endpoint, $data);
@@ -62,7 +62,7 @@ class HostingerService
     public function getCatalogItems(): array
     {
         return collect($this->request('get', '/api/billing/v1/catalog', ['category' => 'VPS']))
-            ->filter(fn ($item) => is_array($item) && preg_match('/-vps-kvm\d+$/', (string) ($item['id'] ?? '')) === 1)
+            ->filter(fn ($item): bool => is_array($item) && preg_match('/-vps-kvm\d+$/', (string) ($item['id'] ?? '')) === 1)
             ->values()
             ->all();
     }
@@ -123,7 +123,7 @@ class HostingerService
     {
         try {
             return collect($this->getVirtualMachines())
-                ->first(fn (array $virtualMachine) => ! in_array($virtualMachine['id'] ?? null, $existingVirtualMachineIds, true));
+                ->first(fn (array $virtualMachine): bool => ! in_array($virtualMachine['id'] ?? null, $existingVirtualMachineIds, true));
         } catch (\Throwable) {
             return null;
         }

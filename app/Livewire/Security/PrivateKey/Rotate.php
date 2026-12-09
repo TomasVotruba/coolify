@@ -101,7 +101,7 @@ class Rotate extends Component
 
         // One row per server: the servers that still use this key, and the servers of the last rotation.
         $rows = collect(data_get($state, 'servers', []))
-            ->map(fn (array $result) => [...$result, 'reachable' => true]);
+            ->map(fn (array $result): array => [...$result, 'reachable' => true]);
         foreach ($servers as $server) {
             $rows[$server->uuid] ??= [
                 'name' => $server->name,

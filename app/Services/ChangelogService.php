@@ -30,7 +30,7 @@ class ChangelogService
 
                     return (object) $entry;
                 })
-                ->filter(fn ($entry) => $entry->published_at <= now())
+                ->filter(fn ($entry): bool => $entry->published_at <= now())
                 ->sortBy('published_at')
                 ->reverse()
                 ->values();
@@ -147,7 +147,7 @@ class ChangelogService
 
                 return (object) $entry;
             })
-            ->filter(fn ($entry) => $entry->published_at <= now())
+            ->filter(fn ($entry): bool => $entry->published_at <= now())
             ->sortBy('published_at')
             ->reverse()
             ->values();

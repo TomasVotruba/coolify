@@ -32,7 +32,7 @@ class InternalAccess extends Component
                 0
             );
             $currentContainer = $containers->first(
-                fn ($container) => data_get($container, 'State') === 'running'
+                fn ($container): bool => data_get($container, 'State') === 'running'
             ) ?? $containers->first();
 
             $this->currentInternalHostname = data_get($currentContainer, 'Names');

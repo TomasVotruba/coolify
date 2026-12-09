@@ -389,7 +389,7 @@ class DeleteResourceJob implements ShouldBeEncrypted, ShouldQueue
                     ->filter(fn (LocalFileVolume $storage) => $storage->isForPullRequest())
                     ->map(fn (LocalFileVolume $storage) => $storage->resolvedFsPath($application->workdir())->value())
                     ->filter(fn (string $path) => str_starts_with($path, $application->workdir().'/'))
-                    ->map(fn (string $path) => 'rm -rf '.escapeshellarg($path));
+                    ->map(fn (string $path): string => 'rm -rf '.escapeshellarg($path));
                 instant_remote_process([
                     'rm -rf '.escapeshellarg($application->deploymentWorkdir($pull_request_id)),
                     'rm -f '.escapeshellarg($legacyComposeFile),
