@@ -373,10 +373,8 @@ class RunRemoteProcess
 
     /**
      * Determines if it's time to write again to database.
-     *
-     * @return bool
      */
-    protected function isAfterLastThrottle()
+    protected function isAfterLastThrottle(): bool
     {
         // If DB was never written, then we immediately decide we have to write.
         if ($this->last_write_at === 0) {

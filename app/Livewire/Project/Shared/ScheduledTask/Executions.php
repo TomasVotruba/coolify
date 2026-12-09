@@ -174,7 +174,7 @@ class Executions extends Component
         return $resource && auth()->user()?->can('update', $resource);
     }
 
-    public function hasMoreLogs()
+    public function hasMoreLogs(): bool
     {
         if (! $this->selectedExecution || ! $this->selectedExecution->message || ! $this->canReadOutput()) {
             return false;

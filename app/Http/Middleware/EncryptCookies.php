@@ -20,7 +20,7 @@ class EncryptCookies extends Middleware
      * Encryption makes each of these per-user, per-page cookies about 330 bytes, and the
      * browser sends all of them on the Reverb WebSocket handshake too.
      */
-    public function isDisabled($name)
+    public function isDisabled($name): bool
     {
         return parent::isDisabled($name) || preg_match('/^coolify_\d+_[a-z_]+_view$/', $name) === 1;
     }

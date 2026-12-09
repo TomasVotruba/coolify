@@ -596,7 +596,7 @@ class Application extends BaseModel
     /**
      * Check if a string is a valid JSON
      */
-    private function isJson($string)
+    private function isJson($string): bool
     {
         if (! is_string($string)) {
             return false;

@@ -105,7 +105,7 @@ class EmailNotificationSettings extends Model
         return $this->belongsTo(Team::class);
     }
 
-    public function isEnabled()
+    public function isEnabled(): bool
     {
         return filled(enabled_email_provider($this)) || $this->use_instance_email_settings;
     }

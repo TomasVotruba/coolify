@@ -134,7 +134,7 @@ class SwarmDocker extends BaseModel
         return $postgresqls->concat($redis)->concat($mongodbs)->concat($mysqls)->concat($mariadbs)->concat($keydbs)->concat($dragonflies)->concat($clickhouses)->concat($influxdbs)->concat($sqlites);
     }
 
-    public function attachedTo()
+    public function attachedTo(): bool
     {
         return $this->applications()->exists() || $this->databases()->count() > 0 || $this->services()->exists();
     }
