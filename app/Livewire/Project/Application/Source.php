@@ -273,7 +273,7 @@ class Source extends Component
         return Gate::allows('useTeamCredentials', $this->application);
     }
 
-    private function getPrivateKeys()
+    private function getPrivateKeys(): void
     {
         if (! $this->canUseTeamCredentials()) {
             $this->privateKeys = collect();
@@ -286,7 +286,7 @@ class Source extends Component
         });
     }
 
-    private function getSources()
+    private function getSources(): void
     {
         if (! $this->canUseTeamCredentials()) {
             $this->sources = collect();

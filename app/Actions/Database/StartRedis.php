@@ -351,7 +351,7 @@ class StartRedis
         return ['CMD', 'redis-cli', ...$port, '-a', $this->resolvedRedisPassword, '--no-auth-warning', ...$exitOnError, 'ping'];
     }
 
-    private function add_custom_redis()
+    private function add_custom_redis(): void
     {
         if (is_null($this->database->redis_conf) || empty($this->database->redis_conf)) {
             return;

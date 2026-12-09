@@ -360,7 +360,7 @@ class StartMongodb
         return implode(' ', array_map('escapeshellarg', $command));
     }
 
-    private function add_custom_mongo_conf()
+    private function add_custom_mongo_conf(): void
     {
         if (is_null($this->database->mongo_conf) || empty($this->database->mongo_conf)) {
             return;
@@ -373,7 +373,7 @@ class StartMongodb
         $this->commands[] = "chmod 644 $this->configuration_dir/{$filename}";
     }
 
-    private function add_default_database()
+    private function add_default_database(): void
     {
         $dbJson = json_encode($this->resolvedMongoDatabase, JSON_UNESCAPED_SLASHES);
         $userJson = json_encode($this->resolvedMongoUsername, JSON_UNESCAPED_SLASHES);

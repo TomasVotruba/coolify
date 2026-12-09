@@ -282,7 +282,7 @@ class StartMysql
         return $environment_variables->all();
     }
 
-    private function add_custom_mysql()
+    private function add_custom_mysql(): void
     {
         if (is_null($this->database->mysql_conf) || empty($this->database->mysql_conf)) {
             return;

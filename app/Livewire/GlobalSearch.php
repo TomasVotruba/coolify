@@ -265,7 +265,7 @@ class GlobalSearch extends Component
         return false;
     }
 
-    private function loadSearchableItems()
+    private function loadSearchableItems(): void
     {
         $teamWide = $this->actorCoversWholeTeam();
 
@@ -1023,7 +1023,7 @@ class GlobalSearch extends Component
         return $navigation;
     }
 
-    private function search()
+    private function search(): void
     {
         if (strlen($this->searchQuery) < 1) {
             $this->searchResults = [];
@@ -1187,7 +1187,7 @@ class GlobalSearch extends Component
         $this->searchResults = $results;
     }
 
-    private function loadCreatableItems()
+    private function loadCreatableItems(): void
     {
         $items = collect();
         $user = auth()->user();
@@ -1497,7 +1497,7 @@ class GlobalSearch extends Component
         }
     }
 
-    private function navigateToResourceCreation($type)
+    private function navigateToResourceCreation($type): void
     {
         // Start the selection flow
         $this->selectedResourceType = $type;
@@ -1666,7 +1666,7 @@ class GlobalSearch extends Component
         }
     }
 
-    private function completeResourceCreation()
+    private function completeResourceCreation(): void
     {
         // All selections made - navigate to resource creation
         if ($this->selectedProjectUuid && $this->selectedEnvironmentUuid && $this->selectedResourceType && $this->selectedServerId !== null && $this->selectedDestinationUuid) {

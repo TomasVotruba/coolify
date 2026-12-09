@@ -168,7 +168,7 @@ trait ExecuteRemoteCommand
      * over SSH stdin, so its secrets are not in a command line on the Coolify host. With $input, the command
      * is the SSH argument and the content goes to it over SSH stdin.
      */
-    private function executeCommandWithProcess($command, $hidden, $customType, $append, $ignore_errors, $command_hidden = false, $skip_command_log = false, ?string $input = null)
+    private function executeCommandWithProcess($command, $hidden, $customType, $append, $ignore_errors, $command_hidden = false, $skip_command_log = false, ?string $input = null): void
     {
         if ($command_hidden && ! $skip_command_log && isset($this->application_deployment_queue)) {
             $this->application_deployment_queue->addLogEntry('[CMD]: '.$this->redact_sensitive_info($command), hidden: true);
@@ -373,7 +373,7 @@ trait ExecuteRemoteCommand
     /**
      * Add a log entry for SSH retry attempts
      */
-    private function addRetryLogEntry(int $attempt, int $maxRetries, int $delay, string $errorMessage)
+    private function addRetryLogEntry(int $attempt, int $maxRetries, int $delay, string $errorMessage): void
     {
         $retryMessage = "SSH connection failed. Retrying... (Attempt {$attempt}/{$maxRetries}, waiting {$delay}s)\nError: {$errorMessage}";
 

@@ -203,7 +203,7 @@ class PublicGitRepository extends Component
         );
     }
 
-    private function getGitSource()
+    private function getGitSource(): void
     {
         $this->git_branch = 'main';
         $this->base_directory = '/';
@@ -237,7 +237,7 @@ class PublicGitRepository extends Component
         $this->git_source = 'other';
     }
 
-    private function getBranch()
+    private function getBranch(): void
     {
         if ($this->git_source === 'other') {
             $this->branchFound = true;

@@ -235,7 +235,7 @@ class Index extends Component
         $this->resetPagination();
     }
 
-    private function updateCurrentPage()
+    private function updateCurrentPage(): void
     {
         $this->currentPage = intval($this->skip / $this->defaultTake) + 1;
     }

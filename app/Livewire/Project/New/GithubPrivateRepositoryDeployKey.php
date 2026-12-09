@@ -245,7 +245,7 @@ class GithubPrivateRepositoryDeployKey extends Component
         }
     }
 
-    private function get_git_source()
+    private function get_git_source(): void
     {
         // Validate repository URL before parsing
         $validator = validator(['repository_url' => $this->repository_url], [

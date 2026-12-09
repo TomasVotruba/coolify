@@ -106,7 +106,7 @@ class Show extends Component
         }
     }
 
-    private function handleBulkSubmit(array $variables)
+    private function handleBulkSubmit(array $variables): void
     {
         $changesMade = false;
 

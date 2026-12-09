@@ -324,7 +324,7 @@ class StartPostgresql
         return $environment_variables->all();
     }
 
-    private function generate_init_scripts()
+    private function generate_init_scripts(): void
     {
         // find instead of a shell glob: a non-root SSH user cannot read the directory to expand it.
         $this->commands[] = "find $this->configuration_dir/docker-entrypoint-initdb.d -mindepth 1 -maxdepth 1 -exec rm -rf {} + 2>/dev/null || true";
@@ -353,7 +353,7 @@ class StartPostgresql
         }
     }
 
-    private function add_custom_conf()
+    private function add_custom_conf(): void
     {
         $filename = 'custom-postgres.conf';
         $config_file_path = "$this->configuration_dir/$filename";

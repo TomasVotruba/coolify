@@ -175,7 +175,7 @@ class ApiTokens extends Component
         $this->getTokens();
     }
 
-    private function getTokens()
+    private function getTokens(): void
     {
         $this->tokens = auth()->user()->tokens()
             ->where('team_id', currentTeam()->id)

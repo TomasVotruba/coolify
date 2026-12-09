@@ -592,7 +592,7 @@ class PushServerUpdateJob implements ShouldBeEncrypted, ShouldQueue, Silenced
         });
     }
 
-    private function aggregateMultiContainerStatuses()
+    private function aggregateMultiContainerStatuses(): void
     {
         if ($this->applicationContainerStatuses->isEmpty()) {
             return;
@@ -689,7 +689,7 @@ class PushServerUpdateJob implements ShouldBeEncrypted, ShouldQueue, Silenced
         }
     }
 
-    private function aggregateServiceContainerStatuses()
+    private function aggregateServiceContainerStatuses(): void
     {
         if ($this->serviceContainerStatuses->isEmpty()) {
             return;
@@ -761,7 +761,7 @@ class PushServerUpdateJob implements ShouldBeEncrypted, ShouldQueue, Silenced
         }
     }
 
-    private function updateApplicationStatus(string $applicationId, string $containerStatus)
+    private function updateApplicationStatus(string $applicationId, string $containerStatus): void
     {
         $application = $this->applicationsById->get((string) $applicationId);
         if (! $application) {
@@ -773,7 +773,7 @@ class PushServerUpdateJob implements ShouldBeEncrypted, ShouldQueue, Silenced
         }
     }
 
-    private function updateApplicationPreviewStatus(string $applicationId, string $pullRequestId, string $containerStatus)
+    private function updateApplicationPreviewStatus(string $applicationId, string $pullRequestId, string $containerStatus): void
     {
         $application = $this->previewsByKey->get($applicationId.':'.$pullRequestId);
         if (! $application) {
@@ -785,7 +785,7 @@ class PushServerUpdateJob implements ShouldBeEncrypted, ShouldQueue, Silenced
         }
     }
 
-    private function updateNotFoundApplicationStatus()
+    private function updateNotFoundApplicationStatus(): void
     {
         $notFoundApplicationIds = $this->allApplicationIds->diff($this->foundApplicationIds);
         if ($notFoundApplicationIds->isEmpty()) {
@@ -801,7 +801,7 @@ class PushServerUpdateJob implements ShouldBeEncrypted, ShouldQueue, Silenced
             ]);
     }
 
-    private function updateNotFoundApplicationPreviewStatus()
+    private function updateNotFoundApplicationPreviewStatus(): void
     {
         $notFoundApplicationPreviewsIds = $this->allApplicationPreviewsIds->diff($this->foundApplicationPreviewsIds);
         if ($notFoundApplicationPreviewsIds->isEmpty()) {
@@ -833,7 +833,7 @@ class PushServerUpdateJob implements ShouldBeEncrypted, ShouldQueue, Silenced
         }
     }
 
-    private function updateProxyStatus()
+    private function updateProxyStatus(): void
     {
         // If proxy is not found, start it
         if ($this->server->isProxyShouldRun() && ! $this->server->isProxyTransitionInProgress()) {
@@ -922,7 +922,7 @@ class PushServerUpdateJob implements ShouldBeEncrypted, ShouldQueue, Silenced
             });
     }
 
-    private function updateNotFoundDatabaseStatus()
+    private function updateNotFoundDatabaseStatus(): void
     {
         $notFoundDatabaseUuids = $this->allDatabaseUuids->diff($this->foundDatabaseUuids);
         if ($notFoundDatabaseUuids->isEmpty()) {
@@ -947,7 +947,7 @@ class PushServerUpdateJob implements ShouldBeEncrypted, ShouldQueue, Silenced
         });
     }
 
-    private function updateNotFoundServiceStatus()
+    private function updateNotFoundServiceStatus(): void
     {
         $notFoundServiceApplicationIds = $this->allServiceApplicationIds->diff($this->foundServiceApplicationIds);
         $notFoundServiceDatabaseIds = $this->allServiceDatabaseIds->diff($this->foundServiceDatabaseIds);
@@ -968,7 +968,7 @@ class PushServerUpdateJob implements ShouldBeEncrypted, ShouldQueue, Silenced
         }
     }
 
-    private function updateAdditionalServersStatus()
+    private function updateAdditionalServersStatus(): void
     {
         $this->allApplicationsWithAdditionalServers->each(function ($application) {
             ComplexStatusCheck::run($application);
@@ -997,7 +997,7 @@ class PushServerUpdateJob implements ShouldBeEncrypted, ShouldQueue, Silenced
                str($containerStatus)->contains('paused');
     }
 
-    private function checkLogDrainContainer()
+    private function checkLogDrainContainer(): void
     {
         if (! $this->server->isFluentBitLogDrainEnabled()) {
             return;

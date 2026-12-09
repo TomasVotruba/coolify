@@ -77,7 +77,7 @@ class Create extends Component
         }
     }
 
-    private function validatePrivateKey()
+    private function validatePrivateKey(): void
     {
         $error = PrivateKey::validationError($this->value);
         $this->publicKey = $error ? '' : PrivateKey::extractPublicKeyFromPrivate($this->value);

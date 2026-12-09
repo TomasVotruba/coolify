@@ -209,7 +209,7 @@ class Index extends Component
         }
     }
 
-    private function updateServerDetails()
+    private function updateServerDetails(): void
     {
         if ($this->createdServer) {
             $this->remoteServerPort = $this->createdServer->port;
@@ -515,7 +515,7 @@ class Index extends Component
         $this->validateServer();
     }
 
-    private function createNewPrivateKey()
+    private function createNewPrivateKey(): void
     {
         $this->privateKeyName = generate_random_name();
         $this->privateKeyDescription = 'Created by Coolify';

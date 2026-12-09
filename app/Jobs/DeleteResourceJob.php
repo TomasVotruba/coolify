@@ -412,7 +412,7 @@ class DeleteResourceJob implements ShouldBeEncrypted, ShouldQueue
         });
     }
 
-    private function stopPreviewContainers(array $containers, $server, int $timeout = 30)
+    private function stopPreviewContainers(array $containers, $server, int $timeout = 30): void
     {
         if (empty($containers)) {
             return;

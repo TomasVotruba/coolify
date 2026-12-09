@@ -749,7 +749,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
         }
     }
 
-    private function decide_what_to_do()
+    private function decide_what_to_do(): void
     {
         if ($this->restart_only) {
             $this->just_restart();
@@ -779,7 +779,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
         $this->post_deployment();
     }
 
-    private function post_deployment()
+    private function post_deployment(): void
     {
         // Mark deployment as complete FIRST, before any other operations
         // This ensures the deployment status is FINISHED even if subsequent operations fail
@@ -822,7 +822,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
         $this->imageScan()->refreshSecurity();
     }
 
-    private function deploy_simple_dockerfile()
+    private function deploy_simple_dockerfile(): void
     {
         if ($this->use_build_server) {
             $this->server = $this->build_server;
@@ -904,7 +904,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
         return true;
     }
 
-    private function deploy_dockerimage_buildpack()
+    private function deploy_dockerimage_buildpack(): void
     {
         $this->dockerImage = $this->application->docker_registry_image_name;
         $this->dockerImageTag = $this->resolveDockerImageTag();
@@ -941,7 +941,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
         return 'latest';
     }
 
-    private function deploy_docker_compose_buildpack()
+    private function deploy_docker_compose_buildpack(): void
     {
         if (data_get($this->application, 'docker_compose_location')) {
             $this->docker_compose_location = $this->validatePathField($this->application->docker_compose_location, 'docker_compose_location');
@@ -1652,7 +1652,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
         );
     }
 
-    private function deploy_dockerfile_buildpack()
+    private function deploy_dockerfile_buildpack(): void
     {
         $this->application_deployment_queue->addLogEntry("Starting deployment of {$this->customRepository}:{$this->application->git_branch} to {$this->server->name}.");
         if ($this->use_build_server) {
@@ -1691,7 +1691,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
         $this->rolling_update();
     }
 
-    private function deploy_nixpacks_buildpack()
+    private function deploy_nixpacks_buildpack(): void
     {
         if ($this->use_build_server) {
             $this->server = $this->build_server;
@@ -1757,7 +1757,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
         $this->rolling_update();
     }
 
-    private function deploy_static_buildpack()
+    private function deploy_static_buildpack(): void
     {
         if ($this->use_build_server) {
             $this->server = $this->build_server;
@@ -1821,7 +1821,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
      * A deployment of an upload has its own archive and always builds. Any other deployment (redeploy,
      * restart, rollback, additional server) never builds and runs the image of the version.
      */
-    private function deploy_static_archive()
+    private function deploy_static_archive(): void
     {
         if ($this->pull_request_id !== 0) {
             throw new DeploymentException('Preview deployments are not available for sites deployed from an uploaded archive.');
@@ -1874,7 +1874,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
         $this->rolling_update();
     }
 
-    private function run_static_archive_image()
+    private function run_static_archive_image(): void
     {
         if ($this->use_build_server) {
             $this->server = $this->build_server;
@@ -1898,7 +1898,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
      * Downloads an archive from an S3 storage into the helper container with a presigned URL, so it does not go
      * through Coolify. The archive was inspected when it was published, so its SHA-256 must still match.
      */
-    private function extract_static_archive_from_s3(S3Storage $storage, string $key, StaticSiteArchive $archive)
+    private function extract_static_archive_from_s3(S3Storage $storage, string $key, StaticSiteArchive $archive): void
     {
         $this->application_deployment_queue->addLogEntry("Downloading the site archive ({$archive->fileCount} files) from S3 storage {$storage->name} to {$this->server->name}.");
 
@@ -1936,7 +1936,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
         }
     }
 
-    private function extract_static_archive(string $localPath)
+    private function extract_static_archive(string $localPath): void
     {
         try {
             $archive = StaticSiteArchive::inspect($localPath);
@@ -1980,7 +1980,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
         }
     }
 
-    private function write_deployment_configurations()
+    private function write_deployment_configurations(): void
     {
         if ($this->preserveRepository) {
             if ($this->use_build_server) {
@@ -2043,7 +2043,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
         }
     }
 
-    private function push_to_docker_registry()
+    private function push_to_docker_registry(): void
     {
         if (str($this->application->docker_registry_image_name)->isEmpty()) {
             return;
@@ -2113,7 +2113,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
         }
     }
 
-    private function generate_image_names()
+    private function generate_image_names(): void
     {
         if ($this->application->dockerfile) {
             if ($this->application->docker_registry_image_name) {
@@ -2178,7 +2178,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
         return "{$prefix}{$commit}{$suffix}";
     }
 
-    private function just_restart()
+    private function just_restart(): void
     {
         $this->application_deployment_queue->addLogEntry("Restarting {$this->customRepository}:{$this->application->git_branch} on {$this->server->name}.");
 
@@ -2362,7 +2362,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
             ->contains(fn (EnvironmentVariable $environmentVariable) => $this->uses_remote_secret_references($environmentVariable));
     }
 
-    private function check_image_locally_or_remotely()
+    private function check_image_locally_or_remotely(): void
     {
         $this->execute_remote_command([
             "docker images -q {$this->production_image_name} 2>/dev/null",
@@ -3565,7 +3565,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
         return $variables->reject(fn ($value, $key): bool => str_contains((string) $key, '.'));
     }
 
-    private function save_buildtime_environment_variables(?Collection $environment_variables = null)
+    private function save_buildtime_environment_variables(?Collection $environment_variables = null): void
     {
         $environment_variables ??= $this->generate_buildtime_environment_variables();
         [$shell_environment_variables, $dotted_environment_variables] = $environment_variables->partition(function (string $environmentVariable): bool {
@@ -3635,7 +3635,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
         ]);
     }
 
-    private function elixir_finetunes()
+    private function elixir_finetunes(): void
     {
         if ($this->pull_request_id === 0) {
             $envType = 'environment_variables';
@@ -3715,7 +3715,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
         return Str::after($this->container_name, "{$this->composeProjectName()}-");
     }
 
-    private function rolling_update()
+    private function rolling_update(): void
     {
         $this->imageScan()->applyStartPin();
         $this->imageScan()->checkGate($this->production_image_name);
@@ -3870,7 +3870,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
         return collect($labels)->keys()->contains(fn (string $key) => str_starts_with($key, 'traefik.http.middlewares.retry-') && str_ends_with($key, '.retry.attempts'));
     }
 
-    private function health_check()
+    private function health_check(): void
     {
         try {
             if ($this->server->isSwarm()) {
@@ -3993,7 +3993,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
         return Cache::has("deployment-new-version-healthy:{$this->deployment_uuid}");
     }
 
-    private function query_logs(string $containerName)
+    private function query_logs(string $containerName): void
     {
         $escapedContainerName = escapeshellarg($containerName);
         $this->application_deployment_queue->addLogEntry('----------------------------------------');
@@ -4008,7 +4008,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
         $this->application_deployment_queue->addLogEntry('----------------------------------------');
     }
 
-    private function deploy_pull_request()
+    private function deploy_pull_request(): void
     {
         if ($this->application->build_pack === 'dockerimage') {
             $this->deploy_dockerimage_buildpack();
@@ -4061,7 +4061,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
         };
     }
 
-    private function create_workdir()
+    private function create_workdir(): void
     {
         if ($this->use_build_server) {
             $this->server = $this->mainServer;
@@ -4134,7 +4134,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
         return null;
     }
 
-    private function prepare_builder_image(bool $firstTry = true)
+    private function prepare_builder_image(bool $firstTry = true): void
     {
         $this->checkForCancellation();
         $helperImage = coolifyHelperImage();
@@ -4202,7 +4202,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
         $this->run_pre_deployment_command();
     }
 
-    private function restart_builder_container_with_actual_commit()
+    private function restart_builder_container_with_actual_commit(): void
     {
         // Clear cached env_args to force regeneration with actual SOURCE_COMMIT value
         $this->env_args = null;
@@ -4298,7 +4298,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
         return $queued;
     }
 
-    private function set_coolify_variables()
+    private function set_coolify_variables(): void
     {
         $this->coolify_variables = '';
 
@@ -4387,7 +4387,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
         }
     }
 
-    private function check_git_if_build_needed()
+    private function check_git_if_build_needed(): void
     {
         if (is_object($this->source) && $this->source->getMorphClass() === GithubApp::class && $this->source->is_public === false) {
             $this->update_repository_project_id();
@@ -4538,7 +4538,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
         return $commit === '' || $commit === 'HEAD';
     }
 
-    private function clone_repository()
+    private function clone_repository(): void
     {
         $this->application_deployment_queue->addLogEntry("\n----------------------------------------");
         $this->application_deployment_queue->addLogEntry("Importing {$this->customRepository}:{$this->application->git_branch} (commit sha {$this->commit}) to {$this->basedir}.");
@@ -4852,14 +4852,14 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
         }
     }
 
-    private function cleanup_git()
+    private function cleanup_git(): void
     {
         $this->execute_remote_command(
             [executeInDocker($this->deployment_uuid, "rm -fr {$this->basedir}/.git")],
         );
     }
 
-    private function generate_nixpacks_confs()
+    private function generate_nixpacks_confs(): void
     {
         $nixpacks_command = $this->nixpacks_build_cmd();
         $this->application_deployment_queue->addLogEntry("Generating nixpacks configuration with: $nixpacks_command");
@@ -4958,7 +4958,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
         return $nixpacks_command;
     }
 
-    private function generate_nixpacks_env_variables()
+    private function generate_nixpacks_env_variables(): void
     {
         $this->env_nixpacks_args = collect([]);
         if ($this->pull_request_id === 0) {
@@ -5567,7 +5567,7 @@ COPY ./nginx.conf /etc/nginx/conf.d/default.conf");
         return $coolify_envs;
     }
 
-    private function generate_env_variables()
+    private function generate_env_variables(): void
     {
         $this->env_args = collect([]);
 
@@ -5634,7 +5634,7 @@ COPY ./nginx.conf /etc/nginx/conf.d/default.conf");
         }
     }
 
-    private function generate_compose_file()
+    private function generate_compose_file(): void
     {
         $this->checkForCancellation();
         $this->create_workdir();
@@ -6114,7 +6114,7 @@ COPY ./nginx.conf /etc/nginx/conf.d/default.conf");
         );
     }
 
-    private function build_static_image()
+    private function build_static_image(): void
     {
         $this->application_deployment_queue->addLogEntry('----------------------------------------');
         $this->application_deployment_queue->addLogEntry('Static deployment. Copying static assets to the image.');
@@ -6189,7 +6189,7 @@ COPY ./nginx.conf /etc/nginx/conf.d/default.conf");
         return "cd {$this->workdir} && bash ".self::BUILD_TIME_ENV_LAUNCHER_PATH." /bin/bash -c {$escapedBuildCommand}";
     }
 
-    private function build_image()
+    private function build_image(): void
     {
         // Add Coolify related variables to the build args/secrets
         if (! $this->dockerSecretsSupported) {
@@ -6514,7 +6514,7 @@ COPY ./nginx.conf /etc/nginx/conf.d/default.conf");
         $this->application_deployment_queue->addLogEntry('Building docker image completed.');
     }
 
-    private function graceful_shutdown_container(string $containerName, bool $skipRemove = false, ?int $timeout = null)
+    private function graceful_shutdown_container(string $containerName, bool $skipRemove = false, ?int $timeout = null): void
     {
         try {
             $timeout ??= $this->application->settings->deploymentStopGracePeriodSeconds();
@@ -6565,7 +6565,7 @@ COPY ./nginx.conf /etc/nginx/conf.d/default.conf");
             ->delay(now()->addMinutes(5));
     }
 
-    private function stop_running_container(bool $force = false, bool $stopImmediately = false)
+    private function stop_running_container(bool $force = false, bool $stopImmediately = false): void
     {
         try {
             $this->application_deployment_queue->addLogEntry('Removing old containers.');
@@ -6642,7 +6642,7 @@ COPY ./nginx.conf /etc/nginx/conf.d/default.conf");
      * `docker compose up` creates a missing bind source as an empty directory, so content files are
      * written first. This also gives a server that was added later the files it does not have.
      */
-    private function start_by_compose_file()
+    private function start_by_compose_file(): void
     {
         $this->write_missing_content_files();
 
@@ -6708,7 +6708,7 @@ COPY ./nginx.conf /etc/nginx/conf.d/default.conf");
         }
     }
 
-    private function analyzeBuildTimeVariables($variables)
+    private function analyzeBuildTimeVariables($variables): void
     {
         $userDefinedVariables = collect([]);
 
@@ -6752,7 +6752,7 @@ COPY ./nginx.conf /etc/nginx/conf.d/default.conf");
         $this->application_deployment_queue->addLogEntry('   3. Consider using multi-stage Docker builds to separate build and runtime environments', type: 'info');
     }
 
-    private function generate_build_env_variables()
+    private function generate_build_env_variables(): void
     {
         if ($this->application->build_pack === 'nixpacks') {
             $variables = collect($this->nixpacks_plan_json->get('variables'));
@@ -6871,7 +6871,7 @@ COPY ./nginx.conf /etc/nginx/conf.d/default.conf");
         return 'unset '.implode(' ', $this->helperBuildSecretEnvironmentKeys)."; {$command}";
     }
 
-    private function generate_build_secrets(Collection $variables)
+    private function generate_build_secrets(Collection $variables): void
     {
         if ($variables->isEmpty()) {
             $this->build_secrets = '';
@@ -6983,7 +6983,7 @@ COPY ./nginx.conf /etc/nginx/conf.d/default.conf");
         return $instructions;
     }
 
-    private function add_build_env_variables_to_dockerfile()
+    private function add_build_env_variables_to_dockerfile(): void
     {
         if ($this->dockerSecretsSupported) {
             // We dont need to add ARG declarations when using Docker build secrets, as variables are passed with --secret flag
@@ -7129,7 +7129,7 @@ COPY ./nginx.conf /etc/nginx/conf.d/default.conf");
         }
     }
 
-    private function modify_dockerfile_for_secrets($dockerfile_path, ?string $composeServiceName = null)
+    private function modify_dockerfile_for_secrets($dockerfile_path, ?string $composeServiceName = null): void
     {
         // Only process if build secrets are enabled and we have secrets to mount
         if (empty($this->build_secrets)) {
@@ -7210,7 +7210,7 @@ COPY ./nginx.conf /etc/nginx/conf.d/default.conf");
         }
     }
 
-    private function modify_dockerfiles_for_compose($composeFile)
+    private function modify_dockerfiles_for_compose($composeFile): void
     {
         if ($this->application->build_pack !== 'dockercompose') {
             return;
@@ -7648,7 +7648,7 @@ COPY ./nginx.conf /etc/nginx/conf.d/default.conf");
         return null;
     }
 
-    private function run_pre_deployment_command()
+    private function run_pre_deployment_command(): void
     {
         if (empty($this->application->pre_deployment_command)) {
             return;
@@ -7690,7 +7690,7 @@ COPY ./nginx.conf /etc/nginx/conf.d/default.conf");
         );
     }
 
-    private function run_post_deployment_command()
+    private function run_post_deployment_command(): void
     {
         if (empty($this->application->post_deployment_command)) {
             return;

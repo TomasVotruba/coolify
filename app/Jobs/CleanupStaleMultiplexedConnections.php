@@ -222,7 +222,7 @@ class CleanupStaleMultiplexedConnections implements ShouldQueue
         return $processes;
     }
 
-    private function cleanupStaleConnections()
+    private function cleanupStaleConnections(): void
     {
         $muxFiles = Storage::disk('ssh-mux')->files();
 
@@ -243,7 +243,7 @@ class CleanupStaleMultiplexedConnections implements ShouldQueue
         }
     }
 
-    private function cleanupNonExistentServerConnections()
+    private function cleanupNonExistentServerConnections(): void
     {
         $muxFiles = Storage::disk('ssh-mux')->files();
         $existingServerUuids = Server::pluck('uuid')->toArray();

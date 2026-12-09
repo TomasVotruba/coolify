@@ -40,7 +40,7 @@ class CheckApplicationDeploymentQueue extends Command
         }
     }
 
-    private function cancelDeployment(ApplicationDeploymentQueue $deployment)
+    private function cancelDeployment(ApplicationDeploymentQueue $deployment): void
     {
         $deployment->update(['status' => ApplicationDeploymentStatus::FAILED]);
         if ($deployment->server?->isFunctional()) {

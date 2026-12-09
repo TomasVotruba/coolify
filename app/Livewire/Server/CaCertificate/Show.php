@@ -122,7 +122,7 @@ class Show extends Component
         }
     }
 
-    private function writeCertificateToServer()
+    private function writeCertificateToServer(): void
     {
         $commands = SslHelper::caCertificateFileCommands($this->certificateContent);
 

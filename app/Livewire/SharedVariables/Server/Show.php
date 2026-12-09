@@ -104,7 +104,7 @@ class Show extends Component
         }
     }
 
-    private function handleBulkSubmit(array $variables)
+    private function handleBulkSubmit(array $variables): void
     {
         $changesMade = DB::transaction(function () use ($variables) {
             // Delete removed variables

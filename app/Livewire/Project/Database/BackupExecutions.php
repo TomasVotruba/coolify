@@ -183,7 +183,7 @@ class BackupExecutions extends Component
         $this->loadExecutions();
     }
 
-    private function loadExecutions()
+    private function loadExecutions(): void
     {
         if ($this->backup && $this->backup->exists) {
             ['executions' => $executions, 'count' => $count] = $this->backup->executionsPaginated($this->skip, $this->defaultTake);
@@ -196,7 +196,7 @@ class BackupExecutions extends Component
         $this->showMore();
     }
 
-    private function showMore()
+    private function showMore(): void
     {
         if ($this->executions->count() !== 0) {
             $this->showNext = true;
@@ -208,7 +208,7 @@ class BackupExecutions extends Component
         }
     }
 
-    private function updateCurrentPage()
+    private function updateCurrentPage(): void
     {
         $this->currentPage = intval($this->skip / $this->defaultTake) + 1;
     }

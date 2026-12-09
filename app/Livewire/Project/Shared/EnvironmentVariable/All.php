@@ -1244,7 +1244,7 @@ class All extends Component
         }
     }
 
-    private function updateOrder()
+    private function updateOrder(): void
     {
         $variables = $this->normalizeEnvironmentVariables(parseEnvFormatToArray($this->variables));
         $order = 1;
@@ -1271,7 +1271,7 @@ class All extends Component
         }
     }
 
-    private function handleBulkSubmit(array $variables, array $previewVariables)
+    private function handleBulkSubmit(array $variables, array $previewVariables): void
     {
         $changesMade = false;
         $errorOccurred = false;
@@ -1312,7 +1312,7 @@ class All extends Component
         }
     }
 
-    private function handleSingleSubmit($data)
+    private function handleSingleSubmit($data): void
     {
         $data['key'] = ValidationPatterns::validatedEnvironmentVariableKey($data['key']);
         $found = EnvironmentVariable::query()

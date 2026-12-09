@@ -161,7 +161,7 @@ class UpdateCoolify
         }
     }
 
-    private function update(?string $registryUrl = null)
+    private function update(?string $registryUrl = null): void
     {
         $latestHelperImageVersion = getHelperVersion();
         $upgradeScriptUrl = $this->upgradeScriptUrl ?? config('constants.coolify.upgrade_script_url');

@@ -274,7 +274,7 @@ class StartKeydb
         return $environment_variables->all();
     }
 
-    private function add_custom_keydb()
+    private function add_custom_keydb(): void
     {
         if (is_null($this->database->keydb_conf) || empty($this->database->keydb_conf)) {
             return;

@@ -38,7 +38,7 @@ class CleanupStuckedResources extends Command
         $this->cleanup_stucked_resources();
     }
 
-    private function cleanup_stucked_resources()
+    private function cleanup_stucked_resources(): void
     {
         try {
             $teams = Team::query()

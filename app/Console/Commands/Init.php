@@ -239,12 +239,12 @@ class Init extends Command
         }
     }
 
-    private function pullHelperImage()
+    private function pullHelperImage(): void
     {
         CheckHelperImageJob::dispatch();
     }
 
-    private function pullTemplatesFromCDN()
+    private function pullTemplatesFromCDN(): void
     {
         $url = service_templates_cdn_url();
         if ($url === null) {
@@ -259,7 +259,7 @@ class Init extends Command
         }
     }
 
-    private function pullChangelogFromGitHub()
+    private function pullChangelogFromGitHub(): void
     {
         try {
             PullChangelog::dispatch();
@@ -269,7 +269,7 @@ class Init extends Command
         }
     }
 
-    private function updateUserEmails()
+    private function updateUserEmails(): void
     {
         try {
             User::whereRaw('email ~ \'[A-Z]\'')->get()->each(function (User $user) {
@@ -280,7 +280,7 @@ class Init extends Command
         }
     }
 
-    private function updateTraefikLabels()
+    private function updateTraefikLabels(): void
     {
         try {
             Server::where('proxy->type', 'TRAEFIK_V2')->update(['proxy->type' => 'TRAEFIK']);
@@ -289,7 +289,7 @@ class Init extends Command
         }
     }
 
-    private function cleanupUnusedNetworkFromCoolifyProxy()
+    private function cleanupUnusedNetworkFromCoolifyProxy(): void
     {
         foreach ($this->servers as $server) {
             if (! $server->isFunctional()) {
@@ -329,7 +329,7 @@ class Init extends Command
         }
     }
 
-    private function restoreCoolifyDbBackup()
+    private function restoreCoolifyDbBackup(): void
     {
         if (version_compare('4.0.0-beta.179', config('constants.coolify.version'), '<=')) {
             try {
@@ -353,7 +353,7 @@ class Init extends Command
         }
     }
 
-    private function sendAliveSignal()
+    private function sendAliveSignal(): void
     {
         $id = config('app.id');
         $version = config('constants.coolify.version');
@@ -364,7 +364,7 @@ class Init extends Command
         }
     }
 
-    private function replaceSlashInEnvironmentName()
+    private function replaceSlashInEnvironmentName(): void
     {
         if (version_compare('4.0.0-beta.298', config('constants.coolify.version'), '<=')) {
             $environments = Environment::all();

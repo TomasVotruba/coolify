@@ -744,7 +744,7 @@ class CloudFixSubscription extends Command
     /**
      * Fix a subscription based on its status
      */
-    private function fixSubscription($team, $subscription, $status)
+    private function fixSubscription($team, $subscription, $status): void
     {
         $message = "Fixing subscription for Team ID: {$team->id} (Status: {$status})\n";
         $message .= "Team Name: {$team->name}\n";

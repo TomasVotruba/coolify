@@ -415,7 +415,7 @@ class Previews extends Component
         $this->manualDockerTag = null;
     }
 
-    private function stopContainers(array $containers, $server)
+    private function stopContainers(array $containers, $server): void
     {
         $containersToStop = collect($containers)->pluck('Names')->toArray();
         $timeout = $this->application->settings->stopGracePeriodSeconds();

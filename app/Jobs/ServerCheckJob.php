@@ -109,7 +109,7 @@ class ServerCheckJob implements ShouldBeEncrypted, ShouldQueue
         }
     }
 
-    private function checkLogDrainContainer()
+    private function checkLogDrainContainer(): void
     {
         $foundLogDrainContainer = $this->containers->filter(function ($value, $key) {
             return data_get($value, 'Name') === '/coolify-log-drain';

@@ -227,7 +227,7 @@ class Advanced extends Component
         }
     }
 
-    private function resetDefaultLabels()
+    private function resetDefaultLabels(): void
     {
         if ($this->application->settings->is_container_label_readonly_enabled === false) {
             return;

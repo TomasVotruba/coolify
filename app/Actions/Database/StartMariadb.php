@@ -270,7 +270,7 @@ class StartMariadb
         return $environment_variables->all();
     }
 
-    private function add_custom_mysql()
+    private function add_custom_mysql(): void
     {
         if (is_null($this->database->mariadb_conf) || empty($this->database->mariadb_conf)) {
             return;

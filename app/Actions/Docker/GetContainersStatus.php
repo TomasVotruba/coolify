@@ -572,7 +572,7 @@ class GetContainersStatus implements ShouldBeUnique
         return (new ContainerStatusAggregator)->aggregateForCompose($containerStatuses, data_get($application, 'docker_compose_raw'), $maxRestartCount);
     }
 
-    private function aggregateServiceContainerStatuses($services)
+    private function aggregateServiceContainerStatuses($services): void
     {
         if (! isset($this->serviceContainerStatuses) || $this->serviceContainerStatuses->isEmpty()) {
             return;

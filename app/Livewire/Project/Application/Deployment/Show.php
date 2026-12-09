@@ -215,7 +215,7 @@ class Show extends Component
         $this->application_deployment_queue->refresh();
     }
 
-    private function isKeepAliveOn()
+    private function isKeepAliveOn(): void
     {
         if (in_array(data_get($this->application_deployment_queue, 'status'), [ApplicationDeploymentStatus::FINISHED->value, ApplicationDeploymentStatus::FAILED->value, ApplicationDeploymentStatus::SKIPPED->value], true)) {
             $this->isKeepAliveOn = false;

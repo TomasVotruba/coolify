@@ -196,7 +196,7 @@ class User extends Authenticatable implements PasskeyUser, SendsEmail
     /**
      * Finalize team deletion by cleaning up all associated resources
      */
-    private static function finalizeTeamDeletion(User $user, Team $team)
+    private static function finalizeTeamDeletion(User $user, Team $team): void
     {
         $servers = $team->servers;
         foreach ($servers as $server) {
