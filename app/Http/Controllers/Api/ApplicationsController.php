@@ -1833,7 +1833,7 @@ class ApplicationsController extends Controller
         return $this->create_application($request, 'dockerimage');
     }
 
-    private function create_application(Request $request, $type)
+    private function create_application(Request $request, string $type)
     {
         $teamId = getTeamIdFromToken();
         if (is_null($teamId)) {
