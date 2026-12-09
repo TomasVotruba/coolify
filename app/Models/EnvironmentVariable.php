@@ -157,7 +157,7 @@ class EnvironmentVariable extends BaseModel
      */
     public ?bool $copyValueToPreview = null;
 
-    protected static function booted()
+    protected static function booted(): void
     {
         static::deleting(fn (ModelsEnvironmentVariable $environmentVariable) => ManagedResources::guardVariable($environmentVariable, deleting: true));
         static::creating(function (ModelsEnvironmentVariable $environment_variable) {

@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 abstract class BaseModel extends Model
 {
-    protected static function boot()
+    protected static function boot(): void
     {
         parent::boot();
 

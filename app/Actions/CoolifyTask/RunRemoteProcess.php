@@ -230,7 +230,7 @@ class RunRemoteProcess
         return [SshMultiplexingHelper::generateSshBatchCommand($server), SshMultiplexingHelper::sshBatchInput($command)];
     }
 
-    protected function handleOutput(string $type, string $output)
+    protected function handleOutput(string $type, string $output): void
     {
         if ($this->hide_from_output) {
             return;

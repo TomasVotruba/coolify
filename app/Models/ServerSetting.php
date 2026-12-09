@@ -300,7 +300,7 @@ class ServerSetting extends Model
     /** @var list<string>|null */
     private static ?array $columnsWithoutPatchCheckResult = null;
 
-    protected static function booted()
+    protected static function booted(): void
     {
         static::creating(function ($setting) {
             try {
