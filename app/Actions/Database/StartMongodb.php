@@ -262,7 +262,7 @@ class StartMongodb
         return $this->executeDatabaseStartCommands($this->commands, $database, $activity);
     }
 
-    private function generate_local_persistent_volumes()
+    private function generate_local_persistent_volumes(): array
     {
         $local_persistent_volumes = [];
         foreach ($this->database->persistentStorages as $persistentStorage) {
@@ -277,7 +277,7 @@ class StartMongodb
         return $local_persistent_volumes;
     }
 
-    private function generate_local_persistent_volumes_only_volume_names()
+    private function generate_local_persistent_volumes_only_volume_names(): array
     {
         $local_persistent_volumes_names = [];
         foreach ($this->database->persistentStorages as $persistentStorage) {

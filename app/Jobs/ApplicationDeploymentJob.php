@@ -5908,7 +5908,7 @@ COPY ./nginx.conf /etc/nginx/conf.d/default.conf");
         ]);
     }
 
-    private function generate_local_persistent_volumes()
+    private function generate_local_persistent_volumes(): array
     {
         $local_persistent_volumes = [];
         foreach ($this->application->persistentStorages as $persistentStorage) {
@@ -5927,7 +5927,7 @@ COPY ./nginx.conf /etc/nginx/conf.d/default.conf");
         return $local_persistent_volumes;
     }
 
-    private function generate_local_persistent_volumes_only_volume_names()
+    private function generate_local_persistent_volumes_only_volume_names(): array
     {
         $local_persistent_volumes_names = [];
         foreach ($this->application->persistentStorages as $persistentStorage) {
