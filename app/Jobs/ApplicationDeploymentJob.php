@@ -2201,7 +2201,7 @@ class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue
         $this->imageScan()->linkReusedScans();
     }
 
-    private function should_skip_build()
+    private function should_skip_build(): bool
     {
         if (str($this->saved_outputs->get('local_image_found'))->isNotEmpty()) {
             if ($this->is_this_additional_server) {

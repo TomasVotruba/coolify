@@ -69,7 +69,7 @@ class CleanupRedis extends Command
         }
     }
 
-    private function shouldDeleteHashKey($redis, $keyWithoutPrefix, $dryRun)
+    private function shouldDeleteHashKey($redis, $keyWithoutPrefix, $dryRun): bool
     {
         $data = $redis->command('hgetall', [$keyWithoutPrefix]);
         $status = data_get($data, 'status');
@@ -86,7 +86,7 @@ class CleanupRedis extends Command
         return false;
     }
 
-    private function shouldDeleteOtherKey($redis, $keyWithoutPrefix, $fullKey, $dryRun)
+    private function shouldDeleteOtherKey($redis, $keyWithoutPrefix, $fullKey, $dryRun): bool
     {
         // Clean up various Horizon data structures
         $patterns = [
