@@ -18,7 +18,7 @@ class Index extends Component
 
     public string $search = '';
 
-    public function mount()
+    public function mount(): void
     {
         if (! isCloud() && ! isDev()) {
             abort(403);
@@ -41,7 +41,7 @@ class Index extends Component
         }
     }
 
-    public function submitSearch()
+    public function submitSearch(): void
     {
         $this->authorizeAdminAccess();
         if ($this->search !== '') {

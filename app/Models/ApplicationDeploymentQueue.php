@@ -245,7 +245,7 @@ class ApplicationDeploymentQueue extends Model
         );
     }
 
-    public function setStatus(string $status)
+    public function setStatus(string $status): void
     {
         $this->update([
             'status' => $status,

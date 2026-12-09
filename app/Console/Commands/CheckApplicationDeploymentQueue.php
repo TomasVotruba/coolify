@@ -12,7 +12,7 @@ class CheckApplicationDeploymentQueue extends Command
 
     protected $description = 'Check application deployment queue.';
 
-    public function handle()
+    public function handle(): void
     {
         $seconds = $this->option('seconds');
         $deployments = ApplicationDeploymentQueue::whereIn('status', [

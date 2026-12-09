@@ -210,7 +210,7 @@ class Show extends Component
         ];
     }
 
-    public function refreshQueue()
+    public function refreshQueue(): void
     {
         $this->application_deployment_queue->refresh();
     }
@@ -224,7 +224,7 @@ class Show extends Component
         }
     }
 
-    public function polling()
+    public function polling(): void
     {
         $this->application_deployment_queue->refresh();
         $this->horizon_job_status = $this->application_deployment_queue->getHorizonJobStatus();

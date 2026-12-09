@@ -304,7 +304,7 @@ class Select extends Component
         ];
     }
 
-    public function instantSave()
+    public function instantSave(): void
     {
         if ($this->includeSwarm) {
             $this->servers = $this->allServers;
@@ -531,7 +531,7 @@ class Select extends Component
         }
     }
 
-    public function loadServers()
+    public function loadServers(): void
     {
         $this->servers = Server::isUsable()->get()->filter(fn (Server $server) => Gate::allows('placeResource', $server))->sortBy('name');
         $this->buildServers = Server::isUsableBuildServer()->get()->sortBy('name');

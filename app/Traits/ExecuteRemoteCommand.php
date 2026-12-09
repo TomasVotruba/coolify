@@ -63,7 +63,7 @@ trait ExecuteRemoteCommand
         }
     }
 
-    public function execute_remote_command(...$commands)
+    public function execute_remote_command(...$commands): void
     {
         static::$batch_counter++;
         if ($commands instanceof Collection) {

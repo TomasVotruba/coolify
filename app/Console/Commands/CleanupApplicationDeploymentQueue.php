@@ -11,7 +11,7 @@ class CleanupApplicationDeploymentQueue extends Command
 
     protected $description = 'Cleanup application deployment queue.';
 
-    public function handle()
+    public function handle(): void
     {
         $team_id = $this->option('team-id');
         $servers = \App\Models\Server::where('team_id', $team_id)->get();

@@ -30,27 +30,27 @@ class SettingsDropdown extends Component
         return 'v'.config('constants.coolify.version');
     }
 
-    public function openWhatsNewModal()
+    public function openWhatsNewModal(): void
     {
         $this->showWhatsNewModal = true;
     }
 
-    public function closeWhatsNewModal()
+    public function closeWhatsNewModal(): void
     {
         $this->showWhatsNewModal = false;
     }
 
-    public function markAsRead($identifier)
+    public function markAsRead($identifier): void
     {
         app(ChangelogService::class)->markAsReadForUser($identifier, Auth::user());
     }
 
-    public function markAllAsRead()
+    public function markAllAsRead(): void
     {
         app(ChangelogService::class)->markAllAsReadForUser(Auth::user());
     }
 
-    public function manualFetchChangelog()
+    public function manualFetchChangelog(): void
     {
         if (! isDev()) {
             return;

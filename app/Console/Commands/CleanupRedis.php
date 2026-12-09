@@ -11,7 +11,7 @@ class CleanupRedis extends Command
 
     protected $description = 'Cleanup Redis (Horizon jobs, metrics, overlapping queues, cache locks, and related data)';
 
-    public function handle()
+    public function handle(): void
     {
         $redis = Redis::connection('horizon');
         $prefix = config('horizon.prefix');

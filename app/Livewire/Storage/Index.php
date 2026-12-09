@@ -9,7 +9,7 @@ class Index extends Component
 {
     public $s3;
 
-    public function mount()
+    public function mount(): void
     {
         $this->s3 = S3Storage::ownedByCurrentTeam()->get();
     }

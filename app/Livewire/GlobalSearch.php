@@ -74,7 +74,7 @@ class GlobalSearch extends Component
 
     public $loadingDestinations = false;
 
-    public function mount()
+    public function mount(): void
     {
         $this->searchQuery = '';
         $this->isModalOpen = false;
@@ -86,7 +86,7 @@ class GlobalSearch extends Component
         $this->isSelectingResource = false;
     }
 
-    public function openSearchModal()
+    public function openSearchModal(): void
     {
         $this->isModalOpen = true;
         $this->loadSearchableItems();
@@ -94,7 +94,7 @@ class GlobalSearch extends Component
         $this->dispatch('search-modal-opened');
     }
 
-    public function closeSearchModal()
+    public function closeSearchModal(): void
     {
         $this->isModalOpen = false;
         $this->searchQuery = '';
@@ -107,12 +107,12 @@ class GlobalSearch extends Component
         return 'global_search_items_'.$teamId;
     }
 
-    public static function clearTeamCache($teamId)
+    public static function clearTeamCache($teamId): void
     {
         Cache::forget(self::getCacheKey($teamId));
     }
 
-    public function updatedSearchQuery()
+    public function updatedSearchQuery(): void
     {
         $trimmedQuery = trim($this->searchQuery);
 
@@ -1516,7 +1516,7 @@ class GlobalSearch extends Component
         $this->loadServers();
     }
 
-    public function loadServers()
+    public function loadServers(): void
     {
         if (! auth()->user()->can('createAnyResource')) {
             return;
@@ -1536,7 +1536,7 @@ class GlobalSearch extends Component
         }
     }
 
-    public function selectServer($serverId, $shouldProgress = true)
+    public function selectServer($serverId, $shouldProgress = true): void
     {
         $this->selectedServerId = $serverId;
 
@@ -1581,7 +1581,7 @@ class GlobalSearch extends Component
         }
     }
 
-    public function selectDestination($destinationUuid, $shouldProgress = true)
+    public function selectDestination($destinationUuid, $shouldProgress = true): void
     {
         $this->selectedDestinationUuid = $destinationUuid;
 
@@ -1616,7 +1616,7 @@ class GlobalSearch extends Component
         }
     }
 
-    public function selectProject($projectUuid, $shouldProgress = true)
+    public function selectProject($projectUuid, $shouldProgress = true): void
     {
         $this->selectedProjectUuid = $projectUuid;
 
@@ -1657,7 +1657,7 @@ class GlobalSearch extends Component
         }
     }
 
-    public function selectEnvironment($environmentUuid, $shouldProgress = true)
+    public function selectEnvironment($environmentUuid, $shouldProgress = true): void
     {
         $this->selectedEnvironmentUuid = $environmentUuid;
 
@@ -1683,7 +1683,7 @@ class GlobalSearch extends Component
         }
     }
 
-    public function cancelResourceSelection()
+    public function cancelResourceSelection(): void
     {
         $this->isSelectingResource = false;
         $this->selectedResourceType = null;
@@ -1698,7 +1698,7 @@ class GlobalSearch extends Component
         $this->autoOpenResource = null;
     }
 
-    public function goBack()
+    public function goBack(): void
     {
         // From Environment Selection → go back to Project (if multiple) or further
         if ($this->selectedProjectUuid !== null) {

@@ -16,7 +16,7 @@ class LayoutPopups extends Component
         ]);
     }
 
-    public function testEvent()
+    public function testEvent(): void
     {
         $this->dispatch('success', 'Realtime events configured!');
     }

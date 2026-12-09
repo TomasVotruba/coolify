@@ -36,7 +36,7 @@ class Metrics extends Component
         }
     }
 
-    public function setInterval()
+    public function setInterval(): void
     {
         $this->loadData();
     }

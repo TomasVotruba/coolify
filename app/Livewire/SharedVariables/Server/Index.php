@@ -10,7 +10,7 @@ class Index extends Component
 {
     public Collection $servers;
 
-    public function mount()
+    public function mount(): void
     {
         $this->servers = Server::ownedByCurrentTeamCached();
     }

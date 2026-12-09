@@ -16,7 +16,7 @@ class Dev extends Command
 
     protected $description = 'Helper commands for development.';
 
-    public function handle()
+    public function handle(): void
     {
         if ($this->option('init')) {
             $this->init();
@@ -25,7 +25,7 @@ class Dev extends Command
         }
     }
 
-    public function init()
+    public function init(): void
     {
         // Generate APP_KEY if not exists
 

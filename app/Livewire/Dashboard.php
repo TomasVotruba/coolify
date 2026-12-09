@@ -36,7 +36,7 @@ class Dashboard extends Component
     #[Locked]
     public bool $showsTeamSections = true;
 
-    public function mount()
+    public function mount(): void
     {
         $this->showsTeamSections = app(AccessResolver::class)->coversWholeTeam(auth()->user(), currentTeam()->id);
 

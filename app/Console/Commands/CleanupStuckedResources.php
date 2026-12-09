@@ -33,7 +33,7 @@ class CleanupStuckedResources extends Command
 
     protected $description = 'Cleanup Stucked Resources';
 
-    public function handle()
+    public function handle(): void
     {
         $this->cleanup_stucked_resources();
     }

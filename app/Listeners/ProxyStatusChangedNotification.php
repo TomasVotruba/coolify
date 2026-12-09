@@ -14,7 +14,7 @@ class ProxyStatusChangedNotification implements ShouldQueueAfterCommit
 {
     public function __construct() {}
 
-    public function handle(ProxyStatusChanged $event)
+    public function handle(ProxyStatusChanged $event): void
     {
         $serverId = data_get($event->data, 'server_id');
         $teamId = data_get($event->data, 'team_id');

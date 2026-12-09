@@ -40,7 +40,7 @@ class ShowHardcoded extends Component
     #[Locked]
     public ?int $resourceableId = null;
 
-    public function mount()
+    public function mount(): void
     {
         $this->key = $this->env['key'];
         $this->value = $this->env['value'] ?? null;

@@ -11,7 +11,7 @@ class Index extends Component
 {
     public Collection $projects;
 
-    public function mount()
+    public function mount(): void
     {
         $this->projects = Project::ownedByCurrentTeamCached()
             ->each(fn (Project $project) => $project->setRelation('environments', $project->environments

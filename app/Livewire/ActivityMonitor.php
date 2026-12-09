@@ -51,7 +51,7 @@ class ActivityMonitor extends Component
         'processDialogClosed' => 'clearActivity',
     ];
 
-    public function newMonitorActivity($activityId, $eventToDispatch = 'activityFinished', $eventData = null, $header = null)
+    public function newMonitorActivity($activityId, $eventToDispatch = 'activityFinished', $eventData = null, $header = null): void
     {
         // Reset event dispatched flag for new activity
         self::$eventDispatched = false;
@@ -80,7 +80,7 @@ class ActivityMonitor extends Component
         self::$eventDispatched = false;
     }
 
-    public function hydrateActivity()
+    public function hydrateActivity(): void
     {
         if ($this->activityId === null) {
             $this->activity = null;
@@ -129,7 +129,7 @@ class ActivityMonitor extends Component
         return $server !== null && $user->can('update', $server);
     }
 
-    public function polling()
+    public function polling(): void
     {
         $this->hydrateActivity();
         $exit_code = data_get($this->activity, 'properties.exitCode');

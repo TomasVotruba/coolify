@@ -533,7 +533,7 @@ class ScheduledJobDeliveryService
                 parent::__construct($key);
             }
 
-            public function handle($job, $next)
+            public function handle($job, $next): void
             {
                 $started = false;
                 parent::handle($job, function ($job) use ($next, &$started) {

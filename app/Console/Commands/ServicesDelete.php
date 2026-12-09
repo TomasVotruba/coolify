@@ -41,7 +41,7 @@ class ServicesDelete extends Command
     /**
      * Execute the console command.
      */
-    public function handle()
+    public function handle(): void
     {
         $resource = select(
             'What service do you want to delete?',

@@ -34,7 +34,7 @@ class Init extends Command
 
     public InstanceSettings $settings;
 
-    public function handle()
+    public function handle(): void
     {
         Artisan::call('optimize:clear');
         Artisan::call('optimize');

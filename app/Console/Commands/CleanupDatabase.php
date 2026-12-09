@@ -17,7 +17,7 @@ class CleanupDatabase extends Command
 
     private const DELETE_BATCH_SIZE = 1000;
 
-    public function handle()
+    public function handle(): void
     {
         if ($this->option('yes')) {
             $this->line('Running database cleanup...');

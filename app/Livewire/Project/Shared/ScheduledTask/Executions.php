@@ -105,7 +105,7 @@ class Executions extends Component
         }
     }
 
-    public function polling()
+    public function polling(): void
     {
         if ($this->selectedExecution && $this->isPollingActive) {
             $this->selectedExecution->refresh();
@@ -115,12 +115,12 @@ class Executions extends Component
         }
     }
 
-    public function loadMoreLogs()
+    public function loadMoreLogs(): void
     {
         $this->currentPage++;
     }
 
-    public function loadAllLogs()
+    public function loadAllLogs(): void
     {
         if (! $this->selectedExecution || ! $this->selectedExecution->message) {
             return;

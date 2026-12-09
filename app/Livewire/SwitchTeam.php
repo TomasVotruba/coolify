@@ -14,12 +14,12 @@ class SwitchTeam extends Component
         'team-updated' => '$refresh',
     ];
 
-    public function mount()
+    public function mount(): void
     {
         $this->selectedTeamId = auth()->user()->currentTeam()->id;
     }
 
-    public function updatedSelectedTeamId()
+    public function updatedSelectedTeamId(): void
     {
         $this->switch_to($this->selectedTeamId);
     }

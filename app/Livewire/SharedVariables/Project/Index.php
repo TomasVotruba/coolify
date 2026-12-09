@@ -10,7 +10,7 @@ class Index extends Component
 {
     public Collection $projects;
 
-    public function mount()
+    public function mount(): void
     {
         $this->projects = Project::ownedByCurrentTeamCached()
             ->filter(fn (Project $project) => auth()->user()->can('viewSharedVariables', $project))

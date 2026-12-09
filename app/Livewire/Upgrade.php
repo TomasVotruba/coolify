@@ -26,7 +26,7 @@ class Upgrade extends Component
 
     protected $listeners = ['updateAvailable' => 'checkUpdate'];
 
-    public function mount()
+    public function mount(): void
     {
         $this->refreshUpgradeState();
     }

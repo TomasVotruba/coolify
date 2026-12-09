@@ -207,7 +207,7 @@ class Index extends Component
         $this->resetPagination();
     }
 
-    public function updatedPullRequestId($value)
+    public function updatedPullRequestId($value): void
     {
         // Sanitize and validate the pull request ID
         if ($value !== null && $value !== '') {
@@ -228,7 +228,7 @@ class Index extends Component
         $this->resetPagination();
     }
 
-    public function clearFilter()
+    public function clearFilter(): void
     {
         $this->pull_request_id = null;
         $this->deploymentFilters = [];

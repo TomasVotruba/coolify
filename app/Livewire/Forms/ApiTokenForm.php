@@ -62,7 +62,7 @@ class ApiTokenForm extends Form
         ];
     }
 
-    public function updatedPermissions($permissionToUpdate)
+    public function updatedPermissions($permissionToUpdate): void
     {
         // Re-evaluate policies fresh — never trust stored snapshot booleans.
         if ($permissionToUpdate == 'root' && ! auth()->user()->can('useRootPermissions', PersonalAccessToken::class)) {

@@ -7,7 +7,7 @@ trait HasSafeStringAttribute
     /**
      * Set the name attribute - strip any HTML tags for safety
      */
-    public function setNameAttribute($value)
+    public function setNameAttribute($value): void
     {
         $sanitized = strip_tags($value);
         $this->attributes['name'] = $this->customizeName($sanitized);
@@ -18,7 +18,7 @@ trait HasSafeStringAttribute
         return $value; // Default: no customization
     }
 
-    public function setDescriptionAttribute($value)
+    public function setDescriptionAttribute($value): void
     {
         $this->attributes['description'] = $value === null ? null : strip_tags($value);
     }

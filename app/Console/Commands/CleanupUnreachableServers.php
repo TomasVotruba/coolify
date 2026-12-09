@@ -12,7 +12,7 @@ class CleanupUnreachableServers extends Command
 
     protected $description = 'Cleanup Unreachable Servers (7 days)';
 
-    public function handle()
+    public function handle(): void
     {
         echo "Running unreachable server cleanup...\n";
         // The localhost server is the Coolify host itself, so the cleanup never touches it.
