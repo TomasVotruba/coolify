@@ -88,7 +88,7 @@ class ScheduledDatabaseBackup extends BaseModel
         return $this->belongsToMany(S3Storage::class, 'scheduled_database_backup_s3_storage')->withTimestamps();
     }
 
-    public function executionsPaginated(int $skip = 0, int $take = 10)
+    public function executionsPaginated(int $skip = 0, int $take = 10): array
     {
         $executions = $this->hasMany(ScheduledDatabaseBackupExecution::class)->with('s3Replicas.s3')->orderBy('created_at', 'desc');
         $count = $executions->count();

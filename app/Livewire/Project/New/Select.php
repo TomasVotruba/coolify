@@ -114,7 +114,7 @@ class Select extends Component
         ]);
     }
 
-    public function loadServices()
+    public function loadServices(): array
     {
         $services = get_service_templates();
         $templateLastUpdatedMap = $this->serviceTemplateLastUpdatedMap($services);

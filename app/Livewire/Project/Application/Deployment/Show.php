@@ -33,7 +33,7 @@ class Show extends Component
 
     private bool $deploymentFinishedDispatched = false;
 
-    public function getListeners()
+    public function getListeners(): array
     {
         return [
             'refreshQueue',

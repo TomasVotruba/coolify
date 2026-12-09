@@ -33,7 +33,7 @@ class ResetPassword extends Notification
         static::$toMailCallback = $callback;
     }
 
-    public function via($notifiable)
+    public function via($notifiable): array
     {
         $type = set_transanctional_email_settings();
         if (blank($type)) {
