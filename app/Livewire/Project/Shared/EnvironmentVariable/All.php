@@ -1136,7 +1136,7 @@ class All extends Component
         }
     }
 
-    private function formatEnvironmentVariables($variables)
+    private function formatEnvironmentVariables(Collection $variables)
     {
         $canViewValues = $this->canViewEnvironmentValues();
         $withContainers = composeServiceNamesForEnvironmentScope($this->resource) !== [];
