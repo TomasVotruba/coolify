@@ -1352,7 +1352,7 @@ class All extends Component
         return $environment;
     }
 
-    private function deleteRemovedVariables(bool $isPreview, $variables)
+    private function deleteRemovedVariables(bool $isPreview, array $variables)
     {
         $method = $isPreview ? 'environment_variables_preview' : 'environment_variables';
 
@@ -1407,7 +1407,7 @@ class All extends Component
         return $normalizedVariables;
     }
 
-    private function updateOrCreateVariables(bool $isPreview, $variables)
+    private function updateOrCreateVariables(bool $isPreview, array $variables)
     {
         $count = 0;
         foreach ($variables as $key => $data) {
