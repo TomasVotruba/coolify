@@ -296,6 +296,9 @@ class ByVultr extends Component
         return '$'.number_format((float) $monthlyCost, 2);
     }
 
+    /**
+     * @return string[]
+     */
     public function getAdvancedVultrOptionsSummaryProperty(): array
     {
         $summary = [];

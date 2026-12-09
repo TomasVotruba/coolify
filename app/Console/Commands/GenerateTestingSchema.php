@@ -184,6 +184,9 @@ class GenerateTestingSchema extends Command
         return $default;
     }
 
+    /**
+     * @return string[]
+     */
     private function getIndexes(string $connection, array $tables): array
     {
         $results = [];

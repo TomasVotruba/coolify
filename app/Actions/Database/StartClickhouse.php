@@ -130,6 +130,9 @@ class StartClickhouse
         return $this->executeDatabaseStartCommands($this->commands, $database, $activity);
     }
 
+    /**
+     * @return string[]
+     */
     private function generate_local_persistent_volumes(): array
     {
         $local_persistent_volumes = [];

@@ -5908,6 +5908,9 @@ COPY ./nginx.conf /etc/nginx/conf.d/default.conf");
         ]);
     }
 
+    /**
+     * @return string[]
+     */
     private function generate_local_persistent_volumes(): array
     {
         $local_persistent_volumes = [];

@@ -376,6 +376,9 @@ class ByDigitalOcean extends Component
         $this->show_cloud_init_script = true;
     }
 
+    /**
+     * @return string[]
+     */
     public function getAdvancedDigitalOceanOptionsSummaryProperty(): array
     {
         $summary = [];

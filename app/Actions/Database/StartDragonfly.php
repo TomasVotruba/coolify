@@ -218,6 +218,9 @@ class StartDragonfly
         return $command;
     }
 
+    /**
+     * @return string[]
+     */
     private function generate_local_persistent_volumes(): array
     {
         $local_persistent_volumes = [];

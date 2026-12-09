@@ -176,6 +176,7 @@ class ValidationPatterns
 
     /**
      * Get validation rules for environment variable keys.
+     * @return string[]
      */
     public static function environmentVariableKeyRules(bool $required = true, int $maxLength = 255): array
     {
@@ -294,6 +295,7 @@ class ValidationPatterns
 
     /**
      * Get validation rules for Docker image repository names without tags.
+     * @return string[]
      */
     public static function dockerImageNameRules(bool $required = false, int $maxLength = 255): array
     {
@@ -314,6 +316,7 @@ class ValidationPatterns
 
     /**
      * Get validation rules for Docker image tags.
+     * @return string[]
      */
     public static function dockerImageTagRules(bool $required = false, int $maxLength = 128): array
     {
@@ -394,6 +397,7 @@ class ValidationPatterns
      * Set $enforcePattern to false to skip the regex check (for example when
      * re-validating a legacy value on an existing record that has not been
      * changed by the user). The length and type rules are always applied.
+     * @return string[]
      */
     public static function databaseIdentifierRules(bool $required = true, int $minLength = 1, int $maxLength = 63, bool $enforcePattern = true): array
     {
@@ -458,6 +462,7 @@ class ValidationPatterns
      * Set $enforcePattern to false to skip the regex check (for example when
      * re-validating a legacy value on an existing record that has not been
      * changed by the user). The length and type rules are always applied.
+     * @return string[]
      */
     public static function databasePasswordRules(bool $required = true, int $minLength = 1, int $maxLength = 128, bool $enforcePattern = true): array
     {
@@ -506,6 +511,7 @@ class ValidationPatterns
      * Get validation rules for name fields
      *
      * Set $nullable to false for optional fields that may be left out but not set to null.
+     * @return string[]
      */
     public static function nameRules(bool $required = true, int $minLength = 3, int $maxLength = 255, bool $nullable = true): array
     {
@@ -527,6 +533,7 @@ class ValidationPatterns
 
     /**
      * Get validation rules for description fields
+     * @return string[]
      */
     public static function descriptionRules(bool $required = false, int $maxLength = 255): array
     {
@@ -788,6 +795,7 @@ class ValidationPatterns
 
     /**
      * Get validation rules for Docker volume name fields
+     * @return string[]
      */
     public static function volumeNameRules(bool $required = true, int $maxLength = 255): array
     {
@@ -872,6 +880,7 @@ class ValidationPatterns
 
     /**
      * Get validation rules for Docker network name fields
+     * @return string[]
      */
     public static function dockerNetworkRules(bool $required = true, int $maxLength = 255): array
     {
