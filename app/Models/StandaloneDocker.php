@@ -33,7 +33,7 @@ class StandaloneDocker extends BaseModel
         'network',
     ];
 
-    protected static function boot()
+    protected static function boot(): void
     {
         parent::boot();
         static::created(function ($newStandaloneDocker) {
