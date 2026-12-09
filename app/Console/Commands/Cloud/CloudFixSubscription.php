@@ -885,6 +885,7 @@ class CloudFixSubscription extends Command
 
     /**
      * Handle missing subscription
+     * @return array<string, mixed>
      */
     private function handleMissingSubscription($team, $subscription, $status, $isDryRun, $shouldFix, &$stats): array
     {

@@ -67,6 +67,9 @@ class InstallPrerequisites
         return remote_process($command, $server);
     }
 
+    /**
+     * @return array<int, string>
+     */
     private function getAlpinePrerequisiteCommands(): array
     {
         return [

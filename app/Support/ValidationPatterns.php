@@ -554,6 +554,7 @@ class ValidationPatterns
 
     /**
      * Get validation messages for name fields
+     * @return array<string, string>
      */
     public static function nameMessages(): array
     {
@@ -566,6 +567,7 @@ class ValidationPatterns
 
     /**
      * Get validation messages for description fields
+     * @return array<string, string>
      */
     public static function descriptionMessages(): array
     {

@@ -2456,6 +2456,9 @@ class Application extends BaseModel
         return "{$scheme}://{$url['host']}{$port}/";
     }
 
+    /**
+     * @return array<string, bool|string>
+     */
     private function gitCommand(string $command): array
     {
         return [
