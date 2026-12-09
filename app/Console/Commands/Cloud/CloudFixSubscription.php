@@ -760,7 +760,7 @@ class CloudFixSubscription extends Command
     /**
      * Search for subscriptions by customer ID
      */
-    private function searchSubscriptionsByCustomer(StripeClient $stripe, $customerId, $requireActive = false)
+    private function searchSubscriptionsByCustomer(StripeClient $stripe, $customerId, bool $requireActive = false)
     {
         try {
             $subscriptions = $stripe->subscriptions->all([
