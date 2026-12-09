@@ -79,7 +79,7 @@ class GithubRunnerConfig extends BaseModel
      */
     public function matchesLabels(array $requestedLabels): bool
     {
-        $requested = array_map(fn ($label) => strtolower((string) $label), $requestedLabels);
+        $requested = array_map(fn (string $label) => strtolower((string) $label), $requestedLabels);
         $custom = array_map('strtolower', $this->labels ?? []);
 
         if (array_intersect($requested, $custom) === []) {

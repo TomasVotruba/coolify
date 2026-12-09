@@ -713,7 +713,7 @@ class SentinelTrafficClient
             return;
         }
 
-        $misses = array_values(array_filter($urls, fn ($url) => ! Cache::has($this->cacheKey($url))));
+        $misses = array_values(array_filter($urls, fn (string $url) => ! Cache::has($this->cacheKey($url))));
         if ($misses === []) {
             return;
         }
@@ -845,7 +845,7 @@ class SentinelTrafficClient
     protected function buildBatchCommand(string $token, array $urls): string
     {
         $script = implode("\n", array_map(
-            fn ($url) => 'curl -s '.self::CURL_TIMEOUT_OPTIONS." -H @- \"{$url}\"".$this->authorizationHeredoc($token)."\nprintf '\\036'",
+            fn (string $url) => 'curl -s '.self::CURL_TIMEOUT_OPTIONS." -H @- \"{$url}\"".$this->authorizationHeredoc($token)."\nprintf '\\036'",
             $urls
         ));
 

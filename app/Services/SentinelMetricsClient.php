@@ -426,7 +426,7 @@ class SentinelMetricsClient
      */
     private static function rootMount(array $mounts): array
     {
-        if (array_any($mounts, fn ($mount) => array_key_exists('mount', $mount))) {
+        if (array_any($mounts, fn (array $mount) => array_key_exists('mount', $mount))) {
             $root = collect($mounts)->firstWhere('mount', self::rootMountName($mounts));
         } else {
             $root = $mounts[0] ?? null;

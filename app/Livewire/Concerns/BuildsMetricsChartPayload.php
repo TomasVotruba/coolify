@@ -130,6 +130,6 @@ trait BuildsMetricsChartPayload
             $map[(int) $ts] = $value;
         }
 
-        return array_map(fn ($ts) => $map[$ts] ?? null, $categories);
+        return array_map(fn (int $ts) => $map[$ts] ?? null, $categories);
     }
 }

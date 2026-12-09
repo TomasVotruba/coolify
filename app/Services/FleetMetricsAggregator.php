@@ -12,7 +12,7 @@ class FleetMetricsAggregator
      */
     public static function fleetKpis(array $rows): array
     {
-        $online = array_values(array_filter($rows, fn ($r) => $r['online'] === true));
+        $online = array_values(array_filter($rows, fn (array $r) => $r['online'] === true));
         // Only servers whose Sentinel returned current metrics give values.
         $reporting = array_values(array_filter($online, fn ($r) => $r['reporting'] === true));
 
@@ -116,7 +116,7 @@ class FleetMetricsAggregator
     {
         return array_values(array_map(
             fn ($r) => (float) $r[$key],
-            array_filter($rows, fn ($r) => $r[$key] !== null)
+            array_filter($rows, fn (array $r) => $r[$key] !== null)
         ));
     }
 
@@ -125,7 +125,7 @@ class FleetMetricsAggregator
      */
     private static function sum(array $rows, string $key): float
     {
-        return array_sum(array_map(fn ($r) => $r[$key] ?? 0, $rows));
+        return array_sum(array_map(fn (array $r) => $r[$key] ?? 0, $rows));
     }
 
     private static function percent(int|float|null $used, int|float|null $total): float
